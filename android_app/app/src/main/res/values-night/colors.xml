@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================ -->
+    <!-- OKX 스타일 다크 테마 색상 (지갑 페이지용) -->
+    <!-- ============================================ -->
+    
+    <!-- ============================================ -->
+    <!-- Brand Colors (다크 테마) -->
+    <!-- ============================================ -->
+    <color name="colorPrimary">#2C2C2C</color>
+    <color name="colorPrimaryDark">#1E1E1E</color>
+    <color name="colorPrimaryLight">#3A3A3A</color>
+    <color name="colorPrimaryVariant">#3A3A3A</color>
+    
+    <color name="colorSecondary">#4A4A4A</color>
+    <color name="colorSecondaryDark">#3A3A3A</color>
+    <color name="colorSecondaryLight">#5A5A5A</color>
+    
+    <color name="colorAccent">#D4AF37</color>
+    <color name="colorAccentDark">#B8941F</color>
+    <color name="colorAccentLight">#F4D03F</color>
+    <color name="colorAccentGold">#FFD700</color>
+
+    <!-- ============================================ -->
+    <!-- Semantic Colors (OKX 스타일) -->
+    <!-- ============================================ -->
+    <color name="colorSuccess">#4CAF50</color>
+    <color name="colorSuccessLight">#66BB6A</color>
+    <color name="colorSuccessDark">#388E3C</color>
+    
+    <color name="colorWarning">#FFC107</color>
+    <color name="colorWarningLight">#FFD54F</color>
+    <color name="colorWarningDark">#F57C00</color>
+    
+    <color name="colorError">#F44336</color>
+    <color name="colorErrorLight">#E57373</color>
+    <color name="colorErrorDark">#D32F2F</color>
+    
+    <color name="colorInfo">#2196F3</color>
+    <color name="colorInfoLight">#42A5F5</color>
+    <color name="colorInfoDark">#1976D2</color>
+
+    <!-- ============================================ -->
+    <!-- OKX Background Colors -->
+    <!-- ============================================ -->
+    <color name="background">#000000</color>
+    <color name="backgroundSecondary">#121212</color>
+    <color name="backgroundTertiary">#1E1E1E</color>
+    
+    <color name="pageColor">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- ============================================ -->
+    <!-- OKX Surface Colors (카드) -->
+    <!-- ============================================ -->
+    <color name="surface">#1E1E1E</color>
+    <color name="surfaceVariant">#2C2C2C</color>
+    <color name="surfaceElevated">#2C2C2C</color>
+    <color name="card_background">#1E1E1E</color>
+    
+    <!-- Surface with elevation -->
+    <color name="surface_1">#1E1E1E</color>
+    <color name="surface_2">#242424</color>
+    <color name="surface_3">#282828</color>
+    <color name="surface_4">#2C2C2C</color>
+    <color name="surface_5">#303030</color>
+
+    <!-- ============================================ -->
+    <!-- OKX Text Colors -->
+    <!-- ============================================ -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#E0E0E0</color>
+    <color name="text_tertiary">#B0B0B0</color>
+    <color name="text_disabled">#757575</color>
+    <color name="text_hint">#616161</color>
+    
+    <!-- Legacy text colors -->
+    <color name="text_title">#FFFFFF</color>
+    <color name="text_content">#E0E0E0</color>
+    <color name="text_sub">#B0B0B0</color>
+    <color name="text_black">#FFFFFF</color>
+
+    <!-- ============================================ -->
+    <!-- OKX Divider & Border Colors -->
+    <!-- ============================================ -->
+    <color name="divider">#3A3A3A</color>
+    <color name="divider_line">#3A3A3A</color>
+    <color name="border">#484848</color>
+    <color name="borderLight">#3A3A3A</color>
+
+    <!-- ============================================ -->
+    <!-- Tab Bar Colors -->
+    <!-- ============================================ -->
+    <color name="tab_sel">#4CAF50</color>
+    <color name="tab_nor">#757575</color>
+    <color name="tab_indicator">#4CAF50</color>
+
+    <!-- ============================================ -->
+    <!-- Theme Colors -->
+    <!-- ============================================ -->
+    <color name="theme">#2C2C2C</color>
+    <color name="cklick_theme">#1E1E1E</color>
+
+    <!-- ============================================ -->
+    <!-- Accent Colors -->
+    <!-- ============================================ -->
+    <color name="color_ec6925">#D4AF37</color>
+    <color name="color_ffb338">#F4D03F</color>
+    <color name="color_ff6720">#B8941F</color>
+    <color name="color_f19149">#FFD700</color>
+
+    <!-- ============================================ -->
+    <!-- Legacy Colors -->
+    <!-- ============================================ -->
+    <color name="color_white">#FFFFFF</color>
+    <color name="color_a0a0a0">#9E9E9E</color>
+    <color name="color_595959">#9E9E9E</color>
+    <color name="color_727272">#B0B0B0</color>
+    <color name="color_353535">#E0E0E0</color>
+    <color name="color_999999">#9E9E9E</color>
+    <color name="color_f1f1f1">#1E1E1E</color>
+
+    <!-- ============================================ -->
+    <!-- Chat Colors (다크 테마) -->
+    <!-- ============================================ -->
+    <color name="chat_background">#000000</color>
+    <color name="chat_toolbar_text">#FFFFFF</color>
+    <color name="chat_toolbar_subtle">#B0B0B0</color>
+    <color name="chat_bubble_left">#2C2C2C</color>
+    <color name="chat_bubble_left_text">#FFFFFF</color>
+    <color name="chat_bubble_right">#4CAF50</color>
+    <color name="chat_bubble_right_text">#FFFFFF</color>
+    <color name="chat_time_text">#757575</color>
+    <color name="chat_badge_background">#F44336</color>
+    <color name="chat_badge_text">#FFFFFF</color>
+
+    <!-- ============================================ -->
+    <!-- Bottom Navigation Colors -->
+    <!-- ============================================ -->
+    <color name="bottom_nav_background">#1E1E1E</color>
+    <color name="bottom_nav_selected">#4CAF50</color>
+    <color name="bottom_nav_unselected">#757575</color>
+    <color name="bottom_nav_indicator">#4CAF50</color>
+
+    <!-- ============================================ -->
+    <!-- Input Field Colors -->
+    <!-- ============================================ -->
+    <color name="input_background">#2C2C2C</color>
+    <color name="input_border">#3A3A3A</color>
+    <color name="input_border_focused">#4CAF50</color>
+    <color name="input_text">#FFFFFF</color>
+    <color name="input_hint">#757575</color>
+    <color name="input_error">#F44336</color>
+
+    <!-- ============================================ -->
+    <!-- Button Colors (OKX 스타일) -->
+    <!-- ============================================ -->
+    <color name="button_primary">#4CAF50</color>
+    <color name="button_primary_pressed">#388E3C</color>
+    <color name="button_primary_text">#FFFFFF</color>
+    
+    <color name="button_secondary">#2C2C2C</color>
+    <color name="button_secondary_pressed">#3A3A3A</color>
+    <color name="button_secondary_text">#FFFFFF</color>
+    
+    <color name="button_text">#4CAF50</color>
+    <color name="button_text_pressed">#66BB6A</color>
+    
+    <!-- OKX 스타일 버튼 -->
+    <color name="okx_button_green">#4CAF50</color>
+    <color name="okx_button_yellow">#FFC107</color>
+    <color name="okx_button_blue">#2196F3</color>
+
+    <!-- ============================================ -->
+    <!-- Overlay Colors -->
+    <!-- ============================================ -->
+    <color name="overlay_dark">#CC000000</color>
+    <color name="overlay_light">#80FFFFFF</color>
+    <color name="overlay_primary">#804CAF50</color>
+
+    <!-- ============================================ -->
+    <!-- Shadow Colors -->
+    <!-- ============================================ -->
+    <color name="shadow_light">#33000000</color>
+    <color name="shadow_medium">#4D000000</color>
+    <color name="shadow_dark">#66000000</color>
+
+</resources>

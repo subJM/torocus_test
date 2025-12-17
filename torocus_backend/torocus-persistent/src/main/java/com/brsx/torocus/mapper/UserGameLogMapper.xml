@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserGameLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserGameLog" id="userGameLogMap">
+        <result property="id" column="id"/>
+        <result property="msgId" column="msg_id"/>
+        <result property="startUid" column="start_uid"/>
+        <result property="recUid" column="rec_uid"/>
+        <result property="type" column="type"/>
+        <result property="depositAmount" column="deposit_amount"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="title" column="title"/>
+        <result property="startUidScore" column="start_uid_score"/>
+        <result property="recUidScore" column="rec_uid_score"/>
+        <result property="winUid" column="win_uid"/>
+        <result property="lossUid" column="loss_uid"/>
+        <result property="status" column="status"/>
+        <result property="gameName" column="game_name"/>
+        <result property="created" column="created"/>
+        <result property="modified" column="modified"/>
+        <result property="expTime" column="exp_time"/>
+    </resultMap>
+    <resultMap id="UserGameDtoMap" type="com.brsx.torocus.dto.UserGameDto">
+        <result property="id" column="id"/>
+        <result property="winMan" column="winMan"/>
+        <result property="startMan" column="startMan"/>
+        <result property="joinMan" column="joinMan"/>
+        <!--        <result property="depositAmount" column="deposit_amount"/>-->
+        <result property="startTime" column="start_time"/>
+        <result property="gameName" column="game_name"/>
+    </resultMap>
+    <sql id="_table">
+        user_game_log
+    </sql>
+
+    <sql id="_fields">
+        id
+        ,msg_id,start_uid,rec_uid,deposit_amount,start_time,end_time,title,start_uid_score,rec_uid_score,win_uid,loss_uid,status,game_name,type,created,modified,exp_time
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userGameLogMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="uid != null ">
+                AND (msg_id = #{uid} OR start_uid = #{uid})
+            </if>
+            <if test="msgId != null ">
+                AND msg_id = #{msgId}
+            </if>
+            <if test="startUid != null ">
+                AND start_uid = #{startUid}
+            </if>
+            <if test="recUid != null ">
+                AND rec_uid = #{recUid}
+            </if>
+            <if test="depositAmount != null ">
+                AND deposit_amount = #{depositAmount}
+            </if>
+            <if test="startTime != null ">
+                AND start_time = #{startTime}
+            </if>
+            <if test="endTime != null ">
+                AND end_time = #{endTime}
+            </if>
+            <if test="title != null ">
+                AND title = #{title}
+            </if>
+            <if test="startUidScore != null ">
+                AND start_uid_score = #{startUidScore}
+            </if>
+            <if test="recUidScore != null ">
+                AND rec_uid_score = #{recUidScore}
+            </if>
+            <if test="winUid != null ">
+                AND win_uid = #{winUid}
+            </if>
+            <if test="lossUid != null ">
+                AND loss_uid = #{lossUid}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="gameName != null ">
+                AND game_name = #{gameName}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modified != null ">
+                AND modified = #{modified}
+            </if>
+            <if test="expTime != null ">
+                AND exp_time = #{expTime}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserGameLog" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="msgId != null ">
+                msg_id,
+            </if>
+            <if test="startUid != null ">
+                start_uid,
+            </if>
+            <if test="recUid != null ">
+                rec_uid,
+            </if>
+            <if test="depositAmount != null ">
+                deposit_amount,
+            </if>
+            <if test="startTime != null ">
+                start_time,
+            </if>
+            <if test="endTime != null ">
+                end_time,
+            </if>
+            <if test="title != null ">
+                title,
+            </if>
+            <if test="startUidScore != null ">
+                start_uid_score,
+            </if>
+            <if test="recUidScore != null ">
+                rec_uid_score,
+            </if>
+            <if test="winUid != null ">
+                win_uid,
+            </if>
+            <if test="lossUid != null ">
+                loss_uid,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="gameName != null ">
+                game_name,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modified != null ">
+                modified,
+            </if>
+            <if test="expTime != null ">
+                exp_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="msgId != null ">
+                #{msgId},
+            </if>
+            <if test="startUid != null ">
+                #{startUid},
+            </if>
+            <if test="recUid != null ">
+                #{recUid},
+            </if>
+            <if test="depositAmount != null ">
+                #{depositAmount},
+            </if>
+            <if test="startTime != null ">
+                #{startTime},
+            </if>
+            <if test="endTime != null ">
+                #{endTime},
+            </if>
+            <if test="title != null ">
+                #{title},
+            </if>
+            <if test="startUidScore != null ">
+                #{startUidScore},
+            </if>
+            <if test="recUidScore != null ">
+                #{recUidScore},
+            </if>
+            <if test="winUid != null ">
+                #{winUid},
+            </if>
+            <if test="lossUid != null ">
+                #{lossUid},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="gameName != null ">
+                #{gameName},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modified != null ">
+                #{modified},
+            </if>
+            <if test="expTime != null ">
+                #{expTime},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.UserGameLog">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="msgId != null ">
+                msg_id = #{msgId},
+            </if>
+            <if test="startUid != null ">
+                start_uid = #{startUid},
+            </if>
+            <if test="recUid != null ">
+                rec_uid = #{recUid},
+            </if>
+            <if test="depositAmount != null ">
+                deposit_amount = #{depositAmount},
+            </if>
+            <if test="startTime != null ">
+                start_time = #{startTime},
+            </if>
+            <if test="endTime != null ">
+                end_time = #{endTime},
+            </if>
+            <if test="title != null ">
+                title = #{title},
+            </if>
+            <if test="startUidScore != null ">
+                start_uid_score = #{startUidScore},
+            </if>
+            <if test="recUidScore != null ">
+                rec_uid_score = #{recUidScore},
+            </if>
+            <if test="winUid != null ">
+                win_uid = #{winUid},
+            </if>
+            <if test="lossUid != null ">
+                loss_uid = #{lossUid},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="gameName != null ">
+                game_name = #{gameName},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modified != null ">
+                modified = #{modified},
+            </if>
+            <if test="expTime != null ">
+                exp_time = #{expTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="userGameLogMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="getByUid" resultMap="userGameLogMap" parameterType="java.util.Map">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where (start_uid = #{uid} or rec_uid = #{uid})
+        and status in (3)
+        <if test="gameName != null ">
+            and game_name = #{gameName}
+        </if>
+        order by created desc
+    </select>
+    <select id="getWaitObjByUserId" resultMap="userGameLogMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where (start_uid = #{uid} or rec_uid = #{uid}) and status = 0
+    </select>
+    <select id="selectExpireGameLog" resultMap="userGameLogMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where type = 'invite' and status = 1 and end_time <![CDATA[<=]]> now()
+        UNION
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where type = 'rdmatch' and status = 1 and DATE_ADD(start_time, INTERVAL 10 MINUTE)  <![CDATA[<]]>  now()
+    </select>
+
+    <select id="selectObjByMsgId" resultMap="userGameLogMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where msg_id = #{msgId}
+    </select>
+
+    <select id="selectByUidList" resultMap="UserGameDtoMap">
+        SELECT
+        t1.id,
+        t2.nickname AS startMan,
+        t3.nickname AS joinMan,
+        CASE
+        WHEN t4.nickname IS NULL THEN
+        "무승부" ELSE t4.nickname
+        END AS winMan,
+        t1.deposit_amount,
+        t1.game_name,
+        t1.start_time
+        FROM
+        user_game_log t1
+        INNER JOIN `user` t2 ON t1.start_uid = t2.id
+        INNER JOIN `user` t3 ON t1.rec_uid = t3.id
+        LEFT JOIN `user` t4 ON t1.win_uid = t4.id
+        <where>
+            <if test="phone !=null and '' != phone">
+                AND t2.phone like CONCAT('%',#{phone},'%')
+            </if>
+            AND t1.rec_uid != -1
+        </where>
+        order by t1.id desc
+    </select>
+
+    <select id="selectAll" resultMap="UserGameDtoMap">
+        SELECT t1.id,
+               t2.nickname AS startMan,
+               t3.nickname AS joinMan,
+               CASE
+                   WHEN t4.nickname IS NULL THEN
+                       "무승부"
+                   ELSE t4.nickname
+                   END     AS winMan,
+               t1.deposit_amount,
+               t1.game_name,
+               t1.start_time
+        FROM user_game_log t1
+                 LEFT JOIN `user` t2 ON t1.start_uid = t2.id
+                 LEFT JOIN `user` t3 ON t1.rec_uid = t3.id
+                 LEFT JOIN `user` t4 ON t1.win_uid = t4.id
+        where t1.rec_uid != -1
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

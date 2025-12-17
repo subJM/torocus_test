@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.AdvertMediaMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.AdvertMedia" id="advertMediaMap">
+        <result property="id" column="id"/>
+        <result property="advertId" column="advert_id"/>
+        <result property="title" column="title"/>
+        <result property="seq" column="seq"/>
+        <result property="dataUrl" column="data_url"/>
+        <result property="linkUrl" column="link_url"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="scope" column="scope"/>
+        <result property="jumpType" column="jump_type"/>
+        <result property="clickCount" column="click_count"/>
+        <result property="jumpParams" column="jump_params"/>
+        <result property="isDelete" column="is_delete"/>
+    </resultMap>
+
+    <sql id="_table">
+        advert_media
+	</sql>
+
+    <sql id="_fields">
+        id,advert_id,title,seq,data_url,link_url,gmt_create,start_time,end_time,scope,jump_type,click_count,jump_params,is_delete,gmt_modified
+	</sql>
+
+    <sql id="_condition">
+        <trim prefix="WHERE" prefixOverrides="AND|OR">
+            <if test="id!=null">
+                AND id = #{id}
+            </if>
+            <if test="advertId!=null">
+                AND advert_id = #{advertId}
+            </if>
+            <if test="title!=null">
+                AND title = #{title}
+            </if>
+            <if test="seq!=null">
+                AND seq = #{seq}
+            </if>
+            <if test="dataUrl!=null">
+                AND data_url = #{dataUrl}
+            </if>
+            <if test="linkUrl!=null">
+                AND link_url = #{linkUrl}
+            </if>
+            <if test="gmtCreate!=null">
+                AND gmt_create = #{gmtCreate}
+            </if>
+            <if test="gmtModified!=null">
+                AND gmt_modified = #{gmtModified},
+            </if>
+            <if test="endTime!=null">
+                AND end_time = #{endTime}
+            </if>
+            <if test="startTime!=null">
+                AND start_time = #{startTime}
+            </if>
+            <if test="scope!=null">
+                AND scope = #{scope}
+            </if>
+
+            <if test="jumpType!=null">
+                AND jump_type = #{jumpType}
+            </if>
+            <if test="clickCount!=null">
+                AND click_count = #{clickCount}
+            </if>
+            <if test="jumpParams!=null">
+                AND jump_params = #{jumpParams}
+            </if>
+            <if test="isDelete!=null">
+                AND is_delete = #{isDelete}
+            </if>
+        </trim>
+    </sql>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.AdvertMedia">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id!=null">
+                id,
+            </if>
+            <if test="advertId!=null">
+                advert_id,
+            </if>
+            <if test="title!=null">
+                title,
+            </if>
+            <if test="seq!=null">
+                seq,
+            </if>
+            <if test="dataUrl!=null">
+                data_url,
+            </if>
+            <if test="linkUrl!=null">
+                link_url,
+            </if>
+            <if test="gmtCreate!=null">
+                gmt_create,
+            </if>
+            <if test="gmtModified!=null">
+                gmt_modified,
+            </if>
+
+            <if test="startTime!=null">
+                start_time,
+            </if>
+
+            <if test="endTime!=null">
+                end_time,
+            </if>
+            <if test="scope!=null">
+                scope,
+            </if>
+            <if test="jumpType!=null">
+                jump_type,
+            </if>
+            <if test="clickCount!=null">
+                click_count,
+            </if>
+            <if test="jumpParams!=null">
+                jump_params,
+            </if>
+            <if test="isDelete!=null">
+                is_delete,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id!=null">
+                #{id},
+            </if>
+            <if test="advertId!=null">
+                #{advertId},
+            </if>
+            <if test="title!=null">
+                #{title},
+            </if>
+            <if test="seq!=null">
+                #{seq},
+            </if>
+            <if test="dataUrl!=null">
+                #{dataUrl},
+            </if>
+            <if test="linkUrl!=null">
+                #{linkUrl},
+            </if>
+            <if test="gmtCreate!=null">
+                #{gmtCreate},
+            </if>
+            <if test="gmtModified!=null">
+                #{gmtModified},
+            </if>
+
+            <if test="startTime!=null">
+                #{startTime},
+            </if>
+
+            <if test="endTime!=null">
+                #{endTime},
+            </if>
+            <if test="scope!=null">
+                #{scope},
+            </if>
+            <if test="jumpType!=null">
+                #{jumpType},
+            </if>
+            <if test="clickCount!=null">
+                #{clickCount},
+            </if>
+            <if test="jumpParams!=null">
+                #{jumpParams},
+            </if>
+            <if test="isDelete!=null">
+                #{isDelete},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.AdvertMedia">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="advertId!=null">
+                advert_id = #{advertId},
+            </if>
+            <if test="title!=null">
+                title = #{title},
+            </if>
+            <if test="seq!=null">
+                seq = #{seq},
+            </if>
+            <if test="dataUrl!=null">
+                data_url = #{dataUrl},
+            </if>
+            <if test="linkUrl!=null">
+                link_url = #{linkUrl},
+            </if>
+            <if test="gmtCreate!=null">
+                gmt_create = #{gmtCreate},
+            </if>
+            <if test="gmtModified!=null">
+                gmt_modified = #{gmtModified},
+            </if>
+            <if test="startTime!=null">
+                start_time = #{startTime},
+            </if>
+            <if test="endTime!=null">
+                end_time = #{endTime},
+            </if>
+            <if test="scope!=null">
+                scope = #{scope},
+            </if>
+            <if test="jumpType!=null">
+                jump_type = #{jumpType},
+            </if>
+            <if test="clickCount!=null">
+                click_count = #{clickCount},
+            </if>
+            <if test="jumpParams!=null">
+                jump_params = #{jumpParams},
+            </if>
+            <if test="isDelete!=null">
+                is_delete = #{isDelete},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="get" resultMap="advertMediaMap" parameterType="java.lang.Long">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <delete id="remove" parameterType="java.lang.Long">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+
+    <select id="getByParams" resultMap="advertMediaMap" parameterType="java.util.Map">
+        SELECT
+        b.*
+        FROM
+        advert a
+        LEFT JOIN advert_media b ON a.id = b.advert_id
+        <where>
+            <if test="advertType != null and advertType != ''">
+                AND a.type = #{advertType}
+            </if>
+            <if test="isDelete != null">
+                AND a.is_delete = #{isDelete}
+            </if>
+            <if test="isDeleteMedia != null">
+                AND b.is_delete = #{isDeleteMedia}
+            </if>
+            <if test="advertStatus != null">
+                AND a.`status` = #{advertStatus}
+            </if>
+            <if test="advertId != null">
+                AND b.advert_id = #{advertId}
+            </if>
+            <if test="mediaDelete != null">
+                AND b.is_delete = #{mediaDelete}
+            </if>
+        </where>
+        ORDER BY seq ASC, gmt_create desc
+    </select>
+
+    <select id="getList" resultMap="advertMediaMap" parameterType="java.util.Map">
+        SELECT
+        b.*
+        FROM
+        advert a
+        LEFT JOIN advert_media b ON a.id = b.advert_id
+        <where>
+            <if test="advertType != null and advertType != ''">
+                AND a.type = #{advertType}
+            </if>
+            <if test="isDelete != null">
+                AND a.is_delete = #{isDelete}
+            </if>
+            <if test="advertStatus != null">
+                AND a.`status` = #{advertStatus}
+            </if>
+            <if test="advertId != null">
+                AND b.advert_id = #{advertId}
+            </if>
+        </where>
+        ORDER BY seq ASC , gmt_create desc
+    </select>
+
+    <delete id="logicDelete" parameterType="java.lang.Long">
+        UPDATE
+        <include refid="_table"/>
+        SET is_delete = 1 WHERE id = #{id}
+    </delete>
+
+    <update id="updateAdvertMediaCount" parameterType="java.lang.Long">
+        UPDATE <include refid="_table"/> 
+            SET click_count = click_count + 1
+        WHERE  `id` = #{id}
+    </update>
+</mapper>

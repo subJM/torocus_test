@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.OutGameOglBillMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.OutGameOglBill" id="outGameOglBillMap">
+        <result property="id" column="id"/>
+        <result property="matchid" column="matchid"/>
+        <result property="matchname" column="matchname"/>
+        <result property="gameId" column="game_id"/>
+        <result property="gameSn" column="game_sn"/>
+        <result property="userId" column="user_id"/>
+        <result property="consume" column="consume"/>
+        <result property="win" column="win"/>
+        <result property="mstatus" column="mstatus"/>
+        <result property="state" column="state"/>
+        <result property="gmtCreateYdstr" column="gmt_create_ydstr"/>
+        <result property="gmtCreateYdmstr" column="gmt_create_ydmstr"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtModified" column="gmt_modified"/>
+    </resultMap>
+    <resultMap id="UserGameDtoMap" type="com.brsx.torocus.dto.UserGameDto">
+        <result property="id" column="id"/>
+        <result property="winMan" column="winMan"/>
+        <result property="startMan" column="startMan"/>
+        <result property="joinMan" column="joinMan"/>
+        <!--        <result property="depositAmount" column="deposit_amount"/>-->
+        <result property="startTime" column="start_time"/>
+        <result property="gameName" column="game_name"/>
+    </resultMap>
+    <resultMap id="OutGameOglBillDtoMap" type="com.brsx.torocus.dto.OutGameOglBillDto">
+        <result property="id" column="id"/>
+        <result property="startUid" column="startUid"/>
+        <result property="depositAmount" column="depositAmount"/>
+        <result property="startTime" column="startTime"/>
+        <result property="endTime" column="endTime"/>
+        <result property="winAmount" column="winAmount"/>
+        <result property="status" column="status"/>
+        <result property="gameName" column="gameName"/>
+    </resultMap>
+    <sql id="_table">
+        out_game_ogl_bill
+    </sql>
+
+    <sql id="_fields">
+        id,matchid,matchname,game_id,game_sn,user_id,consume,win,mstatus,state,gmt_create_ydstr,gmt_create_ydmstr,gmt_create,gmt_modified
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="outGameOglBillMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="matchid != null ">
+                AND matchid = #{matchid}
+            </if>
+            <if test="matchname != null ">
+                AND matchname = #{matchname}
+            </if>
+            <if test="gameId != null ">
+                AND game_id = #{gameId}
+            </if>
+            <if test="gameSn != null ">
+                AND game_sn = #{gameSn}
+            </if>
+            <if test="userId != null ">
+                AND user_id = #{userId}
+            </if>
+            <if test="consume != null ">
+                AND consume = #{consume}
+            </if>
+            <if test="win != null ">
+                AND win = #{win}
+            </if>
+            <if test="mstatus != null ">
+                AND mstatus = #{mstatus}
+            </if>
+            <if test="state != null ">
+                AND state = #{state}
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                AND gmt_create_ydstr = #{gmtCreateYdstr}
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                AND gmt_create_ydmstr = #{gmtCreateYdmstr}
+            </if>
+            <if test="gmtCreate != null ">
+                AND gmt_create = #{gmtCreate}
+            </if>
+            <if test="gmtModified != null ">
+                AND gmt_modified = #{gmtModified}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectUserCountByMap" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) from
+        <include refid="_table"/>
+        <where>
+            <if test="matchid != null ">
+                AND matchid = #{matchid}
+            </if>
+            <if test="userId != null ">
+                AND user_id = #{userId}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.OutGameOglBill" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="matchid != null ">
+                matchid,
+            </if>
+            <if test="matchname != null ">
+                matchname,
+            </if>
+            <if test="gameId != null ">
+                game_id,
+            </if>
+            <if test="gameSn != null ">
+                game_sn,
+            </if>
+            <if test="userId != null ">
+                user_id,
+            </if>
+            <if test="consume != null ">
+                consume,
+            </if>
+            <if test="win != null ">
+                win,
+            </if>
+            <if test="mstatus != null ">
+                mstatus,
+            </if>
+            <if test="state != null ">
+                state,
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                gmt_create_ydstr,
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                gmt_create_ydmstr,
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create,
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="matchid != null ">
+                #{matchid},
+            </if>
+            <if test="matchname != null ">
+                #{matchname},
+            </if>
+            <if test="gameId != null ">
+                #{gameId},
+            </if>
+            <if test="gameSn != null ">
+                #{gameSn},
+            </if>
+            <if test="userId != null ">
+                #{userId},
+            </if>
+            <if test="consume != null ">
+                #{consume},
+            </if>
+            <if test="win != null ">
+                #{win},
+            </if>
+            <if test="mstatus != null ">
+                #{mstatus},
+            </if>
+            <if test="state != null ">
+                #{state},
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                #{gmtCreateYdstr},
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                #{gmtCreateYdmstr},
+            </if>
+            <if test="gmtCreate != null ">
+                #{gmtCreate},
+            </if>
+            <if test="gmtModified != null ">
+                #{gmtModified},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.OutGameOglBill">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="matchid != null ">
+                matchid = #{matchid},
+            </if>
+            <if test="matchname != null ">
+                matchname = #{matchname},
+            </if>
+            <if test="gameId != null ">
+                game_id = #{gameId},
+            </if>
+            <if test="gameSn != null ">
+                game_sn = #{gameSn},
+            </if>
+            <if test="userId != null ">
+                user_id = #{userId},
+            </if>
+            <if test="consume != null ">
+                consume = #{consume},
+            </if>
+            <if test="win != null ">
+                win = #{win},
+            </if>
+            <if test="mstatus != null ">
+                mstatus = #{mstatus},
+            </if>
+            <if test="state != null ">
+                state = #{state},
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                gmt_create_ydstr = #{gmtCreateYdstr},
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                gmt_create_ydmstr = #{gmtCreateYdmstr},
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create = #{gmtCreate},
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified = #{gmtModified},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="outGameOglBillMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="UserGameDtoMap">
+        SELECT
+        t3.nickname AS startMan,
+        t3.nickname AS winMan,
+        t4.nickname AS joinMan,
+        t5.`name` as game_name,
+        t1.gmt_create as start_time
+        FROM
+        out_game_ogl_bill t1
+        LEFT JOIN out_game_ogl_bill t2 ON t1.matchid = t2.matchid
+        AND t1.id != t2.id
+        AND t2.mstatus = 2
+        INNER JOIN `user` t3 ON t1.user_id = t3.id
+        INNER JOIN `user` t4 ON t2.user_id = t4.id
+        INNER JOIN out_game t5 ON t1.game_id = t5.id
+        WHERE
+        t1.mstatus = 1
+        ORDER BY
+        t1.gmt_create DESC
+    </select>
+
+    <select id="selectByUidList" resultMap="UserGameDtoMap">
+        SELECT
+        t3.nickname AS startMan,
+        t3.nickname AS winMan,
+        t4.nickname AS joinMan,
+        t5.`name` as game_name,
+        t1.gmt_create as start_time
+        FROM
+        out_game_ogl_bill t1
+        INNER JOIN out_game_ogl_bill t2 ON t1.matchid = t2.matchid
+        AND t1.id != t2.id
+        AND t2.mstatus = 2
+        INNER JOIN `user` t3 ON t1.user_id = t3.id
+        INNER JOIN `user` t4 ON t2.user_id = t4.id
+        INNER JOIN out_game t5 ON t1.game_id = t5.id
+        <where>
+            <if test="phone !=null and '' != phone">
+                AND t3.phone like CONCAT('%',#{phone},'%')
+            </if>
+            AND t1.mstatus = 1
+        </where>
+        ORDER BY
+        t1.id DESC
+    </select>
+
+    <select id="selectOutGame" resultMap="OutGameOglBillDtoMap">
+        SELECT
+        t1.id,
+        t1.user_id AS startUid,
+        t1.consume AS depositAmount,
+        t1.gmt_create AS startTime,
+        t1.gmt_modified AS endTime,
+        t1.win AS winAmount,
+        t1.mstatus AS `status`,
+        t2.`name` AS gameName
+        FROM
+        out_game_ogl_bill t1
+        INNER JOIN out_game t2 ON t1.game_id = t2.id
+        WHERE
+        t1.user_id = #{uid}
+        <if test="gameName != null ">
+            AND t2.`name`=#{gameName}
+        </if>
+        order by t1.gmt_create desc
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

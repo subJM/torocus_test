@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================ -->
+    <!-- Dark Mode Style Overrides -->
+    <!-- ============================================ -->
+    
+    <!-- Dark theme inherits from AppTheme.Dark -->
+    <!-- Additional dark mode specific styles can be added here -->
+    
+    <!-- Update text styles for dark mode -->
+    <style name="text_subhead_black" parent="text_subhead_black">
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="text_body" parent="text_body">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="style_separate_line" parent="style_separate_line">
+        <item name="android:background">@color/divider</item>
+    </style>
+
+</resources>
+

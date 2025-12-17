@@ -1,0 +1,1 @@
+INSERT INTO `sys_count_wallet`(`id`, `date_key`, `coin_in_user`, `coin_in_count`, `coin_in_amount`, `coin_out_amount`, `coin_out_user`, `coin_out_count`) VALUES (1, '2024-08-09 17:24:50', 1, 1, 2.003764, 0.000000, 0, 0);

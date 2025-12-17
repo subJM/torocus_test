@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- USDT Tether Logo - Green theme -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    
+    <!-- Background Circle -->
+    <path
+        android:fillColor="#26A17B"
+        android:pathData="M24,24m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0"/>
+    
+    <!-- T letter top bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,14 H34 V18 H14 Z"/>
+    
+    <!-- T letter vertical bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M21,14 H27 V32 H21 Z"/>
+    
+    <!-- Tether symbol bottom -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,28 Q24,34 30,28"/>
+</vector>

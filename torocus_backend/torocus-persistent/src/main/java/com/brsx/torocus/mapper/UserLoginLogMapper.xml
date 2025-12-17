@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserLoginLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserLoginLog" id="userLoginLogMap">
+        <result property="id" column="id"/>
+        <result property="uid" column="uid"/>
+        <result property="channelType" column="channel_type"/>
+        <result property="ip" column="ip"/>
+        <result property="browser" column="browser"/>
+        <result property="isSuccess" column="is_success"/>
+        <result property="tryPwd" column="try_pwd"/>
+        <result property="remark" column="remark"/>
+        <result property="created" column="created"/>
+    </resultMap>
+    <resultMap id="UserLoginLogDtoMap" type="com.brsx.torocus.dto.UserLoginLogDto">
+        <result property="id" column="id"/>
+        <result property="channelType" column="channel_type"/>
+        <result property="created" column="created"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+
+    <sql id="_table">
+        user_login_log
+    </sql>
+
+    <sql id="_fields">
+        id,uid,channel_type,ip,browser,is_success,remark,created
+    </sql>
+    <insert id="create" parameterType="com.brsx.torocus.model.UserLoginLog">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="uid != null ">
+                uid,
+            </if>
+            <if test="channelType != null ">
+                channel_type,
+            </if>
+            <if test="ip != null ">
+                ip,
+            </if>
+            <if test="browser != null ">
+                browser,
+            </if>
+            <if test="isSuccess != null ">
+                is_success,
+            </if>
+            <if test="tryPwd != null ">
+                try_pwd,
+            </if>
+            <if test="remark != null ">
+                remark,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="uid != null ">
+                #{uid},
+            </if>
+            <if test="channelType != null ">
+                #{channelType},
+            </if>
+            <if test="ip != null ">
+                #{ip},
+            </if>
+            <if test="browser != null ">
+                #{browser},
+            </if>
+            <if test="isSuccess != null ">
+                #{isSuccess},
+            </if>
+            <if test="tryPwd != null ">
+                #{tryPwd},
+            </if>
+            <if test="remark != null ">
+                #{remark},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+
+        </trim>
+    </insert>
+    <update id="update" parameterType="com.brsx.torocus.model.UserLoginLog">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="uid != null ">
+                uid = #{uid},
+            </if>
+            <if test="channelType != null ">
+                channel_type = #{channelType},
+            </if>
+            <if test="ip != null ">
+                ip = #{ip},
+            </if>
+            <if test="browser != null ">
+                browser = #{browser},
+            </if>
+            <if test="isSuccess != null ">
+                is_success = #{isSuccess},
+            </if>
+            <if test="tryPwd != null ">
+                try_pwd = #{tryPwd},
+            </if>
+            <if test="remark != null ">
+                remark = #{remark},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+
+        </set>
+        where id = #{id}
+    </update>
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+    <select id="getById" parameterType="java.lang.String" resultMap="userLoginLogMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+    <select id="getByMap" parameterType="java.util.Map" resultMap="userLoginLogMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="uid != null ">
+                AND uid = #{uid}
+            </if>
+            <if test="channelType != null ">
+                AND channel_type = #{channelType}
+            </if>
+            <if test="ip != null ">
+                AND ip = #{ip}
+            </if>
+            <if test="browser != null ">
+                AND browser = #{browser}
+            </if>
+            <if test="isSuccess != null ">
+                AND is_success = #{isSuccess}
+            </if>
+            <if test="tryPwd != null ">
+                AND try_pwd = #{tryPwd}
+            </if>
+            <if test="remark != null ">
+                AND remark = #{remark}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+
+        </where>
+    </select>
+    <select id="selectByPhone" resultMap="UserLoginLogDtoMap">
+        SELECT
+        t1.id,
+        t2.phone,
+        t1.ip AS channel_type,
+        t1.created
+        FROM
+        `user_login_log` t1
+        LEFT JOIN `user` t2 ON t1.uid = t2.id
+        <where>
+            t1.uid in
+            <foreach item="item" collection="list" separator="," open="(" close=")" index="">
+                #{item}
+            </foreach>
+        </where>
+        ORDER BY
+        t1.created DESC
+    </select>
+    <select id="selectByPh" resultMap="UserLoginLogDtoMap">
+        SELECT
+        t1.id,
+        t2.phone,
+        t1.ip AS channel_type,
+        t1.created
+        FROM
+        `user_login_log` t1
+        LEFT JOIN `user` t2 ON t1.uid = t2.id
+        ORDER BY
+        t1.created DESC
+    </select>
+
+
+</mapper>

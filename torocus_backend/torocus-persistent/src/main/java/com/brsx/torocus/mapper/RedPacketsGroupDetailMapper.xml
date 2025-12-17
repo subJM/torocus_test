@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.RedPacketsGroupDetailMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.RedPacketsGroupDetail" id="redPacketsGroupDetailMap">
+        <result property="id" column="id"/>
+        <result property="type" column="type"/>
+        <result property="redPacketsGroupId" column="red_packets_group_id"/>
+        <result property="amount" column="amount"/>
+        <result property="ruid" column="ruid"/>
+        <result property="thunderValue" column="thunder_value"/>
+        <result property="isStepOnThunder" column="is_step_on_thunder"/>
+        <result property="oddsAmount" column="odds_amount"/>
+        <result property="status" column="status"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+    </resultMap>
+    <resultMap id="RedPacketsGroupDetailDtoMap" type="com.brsx.torocus.dto.RedPacketsGroupDetailDto"
+               extends="redPacketsGroupDetailMap">
+        <result property="name" column="name"/>
+    </resultMap>
+
+    <sql id="_table">
+        red_packets_group_detail
+	</sql>
+
+    <sql id="_fields">
+        id,type,red_packets_group_id,amount,ruid,thunder_value,is_step_on_thunder,odds_amount,status,created,modifyed
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="redPacketsGroupDetailMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="redPacketsGroupId != null ">
+                AND red_packets_group_id = #{redPacketsGroupId}
+            </if>
+            <if test="amount != null ">
+                AND amount = #{amount}
+            </if>
+            <if test="ruid != null ">
+                AND ruid = #{ruid}
+            </if>
+            <if test="thunderValue != null ">
+                AND thunder_value = #{thunderValue}
+            </if>
+            <if test="isStepOnThunder != null ">
+                AND is_step_on_thunder = #{isStepOnThunder}
+            </if>
+            <if test="oddsAmount != null ">
+                AND odds_amount = #{oddsAmount}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.RedPacketsGroupDetail">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="redPacketsGroupId != null ">
+                red_packets_group_id,
+            </if>
+            <if test="amount != null ">
+                amount,
+            </if>
+            <if test="ruid != null ">
+                ruid,
+            </if>
+            <if test="thunderValue != null ">
+                thunder_value,
+            </if>
+            <if test="isStepOnThunder != null ">
+                is_step_on_thunder,
+            </if>
+            <if test="oddsAmount != null ">
+                odds_amount,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="redPacketsGroupId != null ">
+                #{redPacketsGroupId},
+            </if>
+            <if test="amount != null ">
+                #{amount},
+            </if>
+            <if test="ruid != null ">
+                #{ruid},
+            </if>
+            <if test="thunderValue != null ">
+                #{thunderValue},
+            </if>
+            <if test="isStepOnThunder != null ">
+                #{isStepOnThunder},
+            </if>
+            <if test="oddsAmount != null ">
+                #{oddsAmount},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.RedPacketsGroupDetail">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="redPacketsGroupId != null ">
+                red_packets_group_id = #{redPacketsGroupId},
+            </if>
+            <if test="amount != null ">
+                amount = #{amount},
+            </if>
+            <if test="ruid != null ">
+                ruid = #{ruid},
+            </if>
+            <if test="thunderValue != null ">
+                thunder_value = #{thunderValue},
+            </if>
+            <if test="isStepOnThunder != null ">
+                is_step_on_thunder = #{isStepOnThunder},
+            </if>
+            <if test="oddsAmount != null ">
+                odds_amount = #{oddsAmount},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updateBatch">
+        <foreach collection="list" item="obj" separator=";">
+            update
+            red_packets_group_detail
+            <set>
+                <if test="obj.status != null">
+                    status = #{obj.status},
+                </if>
+                <if test="obj.modifyed != null">
+                    modifyed = #{obj.modifyed},
+                </if>
+            </set>
+            where id = #{obj.id}
+        </foreach>
+    </update>
+
+    <select id="selectById" resultMap="redPacketsGroupDetailMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectByRedPacketsId" resultMap="RedPacketsGroupDetailDtoMap">
+        SELECT
+        u.nickname name,
+        t1.is_step_on_thunder,
+        t1.amount,
+        t1.odds_amount,
+        t1.status
+        FROM
+            red_packets_group_detail t1
+        LEFT JOIN `user` u ON t1.ruid = u.id
+        WHERE red_packets_group_id = #{id}
+    </select>
+    <select id="selectByRedId" resultMap="redPacketsGroupDetailMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where red_packets_group_id = #{id}
+    </select>
+    <select id="selectRedPacketsByChatLogId" resultMap="redPacketsGroupDetailMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where red_packets_group_id = #{id}
+    </select>
+    <select id="selectRuidsByRedPacketId" resultType="java.lang.Long">
+        select
+        ruid
+        from
+        <include refid="_table"/>
+        where
+        red_packets_group_id = #{rpId}
+        and
+        type = 'receive'
+    </select>
+    <select id="selectDetailByRedPacketsId" resultMap="redPacketsGroupDetailMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where red_packets_group_id = #{id}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

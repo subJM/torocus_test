@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.VerificationSmsRecordMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.VerificationSmsRecord" id="verificationSmsRecordMap">
+        <result property="id" column="id"/>
+        <result property="type" column="type"/>
+        <result property="account" column="account"/>
+        <result property="msgCode" column="msg_code"/>
+        <result property="content" column="content"/>
+        <result property="status" column="status"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtModified" column="gmt_modified"/>
+        <result property="expireTime" column="expire_time"/>
+    </resultMap>
+
+    <sql id="_table">
+        verification_sms_record
+	</sql>
+
+    <sql id="_fields">
+        id,type,account,msg_code,content,status,gmt_create,gmt_modified,expire_time
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="verificationSmsRecordMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="account != null ">
+                AND account = #{account}
+            </if>
+            <if test="msgCode != null ">
+                AND msg_code = #{msgCode}
+            </if>
+            <if test="content != null ">
+                AND content = #{content}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="gmtCreate != null ">
+                AND gmt_create = #{gmtCreate}
+            </if>
+            <if test="gmtModified != null ">
+                AND gmt_modified = #{gmtModified}
+            </if>
+            <if test="expireTime != null ">
+                AND expire_time = #{expireTime}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.VerificationSmsRecord">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="account != null ">
+                account,
+            </if>
+            <if test="msgCode != null ">
+                msg_code,
+            </if>
+            <if test="content != null ">
+                content,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create,
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified,
+            </if>
+            <if test="expireTime != null ">
+                expire_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="account != null ">
+                #{account},
+            </if>
+            <if test="msgCode != null ">
+                #{msgCode},
+            </if>
+            <if test="content != null ">
+                #{content},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="gmtCreate != null ">
+                #{gmtCreate},
+            </if>
+            <if test="gmtModified != null ">
+                #{gmtModified},
+            </if>
+            <if test="expireTime != null ">
+                #{expireTime},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.VerificationSmsRecord">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="account != null ">
+                account = #{account},
+            </if>
+            <if test="msgCode != null ">
+                msg_code = #{msgCode},
+            </if>
+            <if test="content != null ">
+                content = #{content},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create = #{gmtCreate},
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified = #{gmtModified},
+            </if>
+            <if test="expireTime != null ">
+                expire_time = #{expireTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="verificationSmsRecordMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+    <select id="findLastRecord" resultMap="verificationSmsRecordMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        <where>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            <if test="account != null">
+                AND account = #{account}
+            </if>
+            <if test="msgCode != null">
+                AND msg_code = #{msgCode}
+            </if>
+        </where>
+        order by
+        id desc
+        limit 1
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

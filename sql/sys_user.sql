@@ -1,0 +1,1 @@
+INSERT INTO `sys_user`(`id`, `type`, `account`, `password`, `nickname`, `phone`, `last_login_ip`, `last_login_time`, `status`, `is_delete`, `created`, `modifyed`, `rebate_rate`, `invite_code`, `agency_id`) VALUES (1, 1, 'admin', '+hvtFqH6xXc1uax3FLyUqg==', '본사', NULL, '182.229.164.183', '2024-08-12 09:49:13', 1, 0, '2020-08-25 12:31:39', '2024-08-12 09:49:13', 0.100, NULL, NULL);

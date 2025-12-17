@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================ -->
+    <!-- Dark Theme (Night Mode) -->
+    <!-- ============================================ -->
+    <style name="Theme.Chronomancer" parent="AppTheme.Dark">
+        <!-- Dark theme customizations -->
+    </style>
+</resources>
+

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.SysNoticeMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.SysNotice" id="sysNoticeMap">
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="updated" column="updated"/>
+        <result property="created" column="created"/>
+        <result property="status" column="status"/>
+        <result property="isDelete" column="is_delete"/>
+    </resultMap>
+
+    <sql id="_table">
+        sys_notice
+    </sql>
+
+    <sql id="_fields">
+        id,title,content,updated,created,status,is_delete
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="sysNoticeMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="title != null ">
+                AND title = #{title}
+            </if>
+            <if test="content != null ">
+                AND content = #{content}
+            </if>
+            <if test="updated != null ">
+                AND updated = #{updated}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="isDelete != null ">
+                AND is_delete = #{isDelete}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.SysNotice">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="title != null ">
+                title,
+            </if>
+            <if test="content != null ">
+                content,
+            </if>
+            <if test="updated != null ">
+                updated,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="isDelete != null ">
+                is_delete,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="title != null ">
+                #{title},
+            </if>
+            <if test="content != null ">
+                #{content},
+            </if>
+            <if test="updated != null ">
+                #{updated},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="isDelete != null ">
+                #{isDelete},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.SysNotice">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="title != null ">
+                title = #{title},
+            </if>
+            <if test="content != null ">
+                content = #{content},
+            </if>
+            <if test="updated != null ">
+                updated = #{updated},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="isDelete != null ">
+                is_delete = #{isDelete},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateNotice">
+        UPDATE
+        <include refid="_table"/>
+        set content = #{content}
+    </update>
+
+    <select id="selectById" resultMap="sysNoticeMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

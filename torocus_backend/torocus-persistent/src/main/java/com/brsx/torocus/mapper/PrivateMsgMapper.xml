@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.PrivateMsgMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.PrivateMsg" id="privateMsgMap">
+        <result property="id" column="id"/>
+        <result property="type" column="type"/>
+        <result property="uid" column="uid"/>
+        <result property="ruid" column="ruid"/>
+        <result property="content" column="content"/>
+        <result property="created" column="created"/>
+        <result property="isPush" column="is_push"/>
+        <result property="modifyed" column="modifyed"/>
+    </resultMap>
+    <resultMap id="MoreResultMap" type="com.brsx.torocus.dto.ChatPrivateLogDto" extends="privateMsgMap">
+        <result column="msg_num" property="msgNum"/>
+    </resultMap>
+    <sql id="_table">
+        private_msg
+	</sql>
+
+    <sql id="_fields">
+        id,type,uid,ruid,content,created,is_push,modifyed
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="privateMsgMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="uid != null ">
+                AND uid = #{uid}
+            </if>
+            <if test="ruid != null ">
+                AND ruid = #{ruid}
+            </if>
+            <if test="content != null ">
+                AND content = #{content}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="isPush != null ">
+                AND is_push = #{isPush}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.PrivateMsg" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="uid != null ">
+                uid,
+            </if>
+            <if test="ruid != null ">
+                ruid,
+            </if>
+            <if test="content != null ">
+                content,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="isPush != null ">
+                is_push,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="uid != null ">
+                #{uid},
+            </if>
+            <if test="ruid != null ">
+                #{ruid},
+            </if>
+            <if test="content != null ">
+                #{content},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="isPush != null ">
+                #{isPush},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.PrivateMsg">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="uid != null ">
+                uid = #{uid},
+            </if>
+            <if test="ruid != null ">
+                ruid = #{ruid},
+            </if>
+            <if test="content != null ">
+                content = #{content},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="isPush != null ">
+                is_push = #{isPush},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updatePushStateBatch">
+        update
+        <include refid="_table"/>
+        set
+        is_push = 1,
+        modifyed = now()
+        <where>
+            <if test="uid != null">
+                and ruid = #{uid}
+            </if>
+            <if test="isPush != null">
+                and is_push = #{isPush}
+            </if>
+            <if test="logIds != null and logIds.size > 0">
+                and id in
+                <foreach collection="logIds" item="logId" open="(" close=")" separator=",">
+                    #{logId}
+                </foreach>
+            </if>
+        </where>
+    </update>
+
+    <select id="selectById" resultMap="privateMsgMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+    <select id="selectLastAndPushByObject" resultMap="MoreResultMap">
+        SELECT
+        id,type,uid,ruid,content,created,is_push,modifyed,count(id) msg_num
+        FROM
+        (SELECT * from private_msg ORDER BY created DESC) t
+        <where>
+            <if test="uid != null">
+                and t.ruid = #{uid}
+            </if>
+            <if test="isPush != null">
+                and t.is_push = #{isPush}
+            </if>
+            <if test="msgType != null and msgType.length > 0">
+                and type not in
+                <foreach collection="msgType" separator="," open="(" close=")" item="type">
+                    #{type}
+                </foreach>
+            </if>
+        </where>
+        group by
+        t.uid
+    </select>
+    <select id="selectMsgTotalByUser" resultType="java.lang.Integer">
+        select
+        count(id)
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="suid != null and uid != null">
+                and ((uid = #{suid} and ruid = #{uid} and type != 'not_friends') or (uid = #{uid} and ruid = #{suid}))
+            </if>
+        </where>
+
+    </select>
+    <select id="selectChatLogByObject" resultMap="privateMsgMap">
+        select
+        <include refid="_fields"/>
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="suid != null and uid != null">
+                and ((uid = #{suid} and ruid = #{uid} and type != 'not_friends') or (uid = #{uid} and ruid = #{suid}))
+            </if>
+            <if test="msgType != null and msgType.length > 0">
+                and type not in
+                <foreach collection="msgType" separator="," open="(" close=")" item="type">
+                    #{type}
+                </foreach>
+            </if>
+            <if test="isPush != null">
+                and is_push = #{isPush}
+            </if>
+            <if test="msgSearch != null and '' != msgSearch">
+                and content like '%' #{msgSearch} '%'
+            </if>
+            <if test="timeNode != null">
+                and created &gt; #{timeNode}
+            </if>
+        </where>
+        order by
+        created desc
+        limit
+        #{startIndex},#{pageSize}
+
+    </select>
+    <select id="selectChatLogWithoutSelfByObject" resultMap="privateMsgMap">
+        select
+        id,type,uid,ruid,content,created,is_push,modifyed
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="suid != null and uid != null">
+                and (uid = #{suid} and ruid = #{uid} and type != 'not_friends')
+            </if>
+            <if test="msgType != null and msgType.length > 0">
+                and type not in
+                <foreach collection="msgType" separator="," open="(" close=")" item="type">
+                    #{type}
+                </foreach>
+            </if>
+            <if test="isPush != null">
+                and is_push = #{isPush}
+            </if>
+        </where>
+        order by
+        created desc
+        limit
+        #{startIndex},#{pageSize}
+    </select>
+    <select id="selectLastMessageByObject" resultMap="privateMsgMap">
+        select
+        id,type,uid,ruid,content,created,is_push,modifyed,count(id) msg_num
+        from
+        (select id,type,uid,ruid,content,created,is_push,modifyed from gm_chat_private_log order by created desc) t
+        <where>
+            <if test="uid != null">
+                and t.ruid = #{uid}
+            </if>
+            <if test="isPush != null">
+                and t.is_push = #{isPush}
+            </if>
+            <if test="msgType != null and msgType.length > 0">
+                and type not in
+                <foreach collection="msgType" separator="," open="(" close=")" item="type">
+                    #{type}
+                </foreach>
+            </if>
+        </where>
+        group by
+        t.uid
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

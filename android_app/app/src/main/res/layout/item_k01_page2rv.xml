@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/k01_game_money_exchange_log_item"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+
+                android:layout_marginTop="@dimen/dp_15"
+
+                android:text="Change Log"
+                android:textColor="#0B24B3"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginRight="@dimen/dp_10"
+            android:gravity="right"
+           >
+            <TextView
+                android:id="@+id/k01_amount_item"
+                android:layout_width="52dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/dp_15"
+                android:text="금액"
+                android:textColor="#0B24B3"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/k01_exchange_forward_item"
+                android:layout_width="72dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/dp_15"
+                android:text="전"
+                android:gravity="right"
+                android:textColor="#0B24B3"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/k01_exchange_back_item"
+                android:layout_width="82dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/dp_15"
+                android:text="후"
+                android:gravity="right"
+                android:textColor="#0B24B3"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_3"
+        android:background="@color/color_727272" />
+</RelativeLayout>

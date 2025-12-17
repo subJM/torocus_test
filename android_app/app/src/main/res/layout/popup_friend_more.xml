@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/chat_pop_bg_shadow"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <Button
+        android:id="@+id/btn_modify_note"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:background= "@null"
+        android:text="@string/modify_note"
+        android:textColor="#212121"
+        android:textSize="@dimen/font_14" />
+
+    <Button
+        android:id="@+id/btn_delete_friend"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:background= "@null"
+        android:text="@string/delete_friend"
+        android:textColor="#212121"
+        android:textSize="@dimen/font_14" />
+    <Button
+        android:id="@+id/btn_recommend_to_friends"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:visibility="gone"
+        android:background= "@null"
+        android:text="@string/recommend_to_friends"
+        android:textColor="#212121"
+        android:textSize="@dimen/font_14" />
+
+</LinearLayout>

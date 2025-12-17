@@ -1,0 +1,1 @@
+INSERT INTO `sys_notice`(`id`, `title`, `content`, `updated`, `created`, `status`, `is_delete`) VALUES (1, '系统公告', '소액으로 수차례 인출 시도시 취소 처리됩니다. 취소후에도 지속적으로 소액 인출 시도시 지갑이 잠길수도 있으니 유의 바랍니다.', '2021-03-22 16:55:19', '2018-11-23 11:22:22', 1, 0);

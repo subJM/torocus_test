@@ -1,0 +1,5 @@
+INSERT INTO `sys_symbol_contract`(`id`, `token_symbol`, `chain_type`, `contract_address`, `status`, `usdt_decimal`, `is_dev`) VALUES (1, 'USDT', 'TRC20', 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t', 1, 1000000.000000, 1);
+INSERT INTO `sys_symbol_contract`(`id`, `token_symbol`, `chain_type`, `contract_address`, `status`, `usdt_decimal`, `is_dev`) VALUES (2, 'USDT', 'BSC', '0x55d398326f99059ff775485246999027b3197955', 1, 0.000000, 1);
+INSERT INTO `sys_symbol_contract`(`id`, `token_symbol`, `chain_type`, `contract_address`, `status`, `usdt_decimal`, `is_dev`) VALUES (3, 'USDT', 'BSC', '0x337610d27c682E347C9cD60BD4b3b107C9d34dDd', 1, 0.000000, 0);
+INSERT INTO `sys_symbol_contract`(`id`, `token_symbol`, `chain_type`, `contract_address`, `status`, `usdt_decimal`, `is_dev`) VALUES (4, 'USDT', 'TRC20', 'TG3XXyExBkPp9nzdajDZsozEu4BkaSJozs', 1, 1000000.000000, 0);
+INSERT INTO `sys_symbol_contract`(`id`, `token_symbol`, `chain_type`, `contract_address`, `status`, `usdt_decimal`, `is_dev`) VALUES (5, 'EVC', 'TRC20', 'TNmtt9SBLsHmzAUvdwsbnH2aK4Gbnocagy', 1, 100000000000000000.000000, 1);

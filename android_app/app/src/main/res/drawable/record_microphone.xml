@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:id="@android:id/background" android:drawable="@mipmap/chat_toolbar_speak_off" />
+    <item android:id="@android:id/progress" >
+        <clip android:drawable="@mipmap/chat_toolbar_speak_on" android:gravity="bottom" android:clipOrientation="vertical" />
+    </item>
+</layer-list>

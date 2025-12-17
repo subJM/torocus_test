@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.GroupMembersMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.GroupMembers" id="groupMembersMap">
+        <result property="id" column="id"/>
+        <result property="groupId" column="group_id"/>
+        <result property="uid" column="uid"/>
+        <result property="qName" column="q_name"/>
+        <result property="mute" column="mute"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+        <result property="managerFlag" column="manager_flag"/>
+    </resultMap>
+    <resultMap id="MoreInfoResultMap" type="com.brsx.torocus.dto.GroupMembersDto" extends="groupMembersMap">
+        <result column="membernickname" jdbcType="VARCHAR" property="memberNickName"/>
+        <result column="user_type" jdbcType="VARCHAR" property="userType"/>
+        <result column="head_url" jdbcType="VARCHAR" property="headUrl"/>
+    </resultMap>
+    <sql id="_table">
+        group_members
+	</sql>
+
+    <sql id="_fields">
+        id,group_id,uid,q_name,mute,created,modifyed,manager_flag
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="groupMembersMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="groupId != null ">
+                AND group_id = #{groupId}
+            </if>
+            <if test="uid != null ">
+                AND uid = #{uid}
+            </if>
+            <if test="qName != null ">
+                AND q_name = #{qName}
+            </if>
+            <if test="mute != null ">
+                AND mute = #{mute}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+            <if test="managerFlag != null ">
+                AND manager_flag = #{managerFlag}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.GroupMembers">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="groupId != null ">
+                group_id,
+            </if>
+            <if test="uid != null ">
+                uid,
+            </if>
+            <if test="qName != null ">
+                q_name,
+            </if>
+            <if test="mute != null ">
+                mute,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+            <if test="managerFlag != null ">
+                manager_flag,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="groupId != null ">
+                #{groupId},
+            </if>
+            <if test="uid != null ">
+                #{uid},
+            </if>
+            <if test="qName != null ">
+                #{qName},
+            </if>
+            <if test="mute != null ">
+                #{mute},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+            <if test="managerFlag != null ">
+                #{managerFlag},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.GroupMembers">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="groupId != null ">
+                group_id = #{groupId},
+            </if>
+            <if test="uid != null ">
+                uid = #{uid},
+            </if>
+            <if test="qName != null ">
+                q_name = #{qName},
+            </if>
+            <if test="mute != null ">
+                mute = #{mute},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+            <if test="managerFlag != null ">
+                manager_flag = #{managerFlag},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <insert id="saveGroupMemberBatch">
+        insert into
+        group_members
+        (group_id,uid,created,manager_flag)
+        values
+        <foreach collection="list" item="member" index="index" separator=",">
+            (
+            #{member.groupId},
+            #{member.uid},
+            #{member.created},
+            #{member.managerFlag}
+            )
+        </foreach>
+    </insert>
+
+    <select id="selectById" resultMap="groupMembersMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+    <select id="selectMembersByGroupId" resultMap="MoreInfoResultMap">
+    SELECT
+        m.id,m.group_id,m.uid,m.q_name,m.mute,m.created,m.modifyed,m.manager_flag,
+        u.nickname membernickname,u.headimgurl head_url
+    FROM
+        group_members m
+        LEFT JOIN `user` u ON m.uid = u.id
+    WHERE
+        m.group_id = #{groupId}
+
+    ORDER BY
+        m.manager_flag DESC
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+
+    <select id="selectManagerMembersByGroupId" resultMap="MoreInfoResultMap">
+        SELECT
+           a.id,
+           a.group_id,
+           a.uid,
+           a.q_name,
+           a.mute,
+           a.created,
+           a.modifyed,
+           a.manager_flag,
+           b.nickname membernickname,
+           b.headimgurl head_url
+        FROM
+            group_members a
+            INNER JOIN `user` b ON a.uid = b.id
+            WHERE a.group_id = #{groupId}
+            <if test="uid != null">
+                AND a.uid = #{uid}
+            </if>
+            <if test="managerFlag != null">
+                AND a.manager_flag = #{managerFlag}
+            </if>
+        <if test="oneResult != null and oneResult == true">
+            LIMIT 1
+        </if>
+    </select>
+
+    <delete id="removeMember">
+        DELETE
+        FROM
+            `group_members`
+        WHERE
+            group_id = #{groupId}
+            <if test="uid != null">
+                AND uid = #{uid}
+            </if>
+    </delete>
+
+    <insert id="createBatch">
+        INSERT INTO
+        <include refid="_table"/>
+        (group_id,uid,q_name,mute,created,modifyed,manager_flag)
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+            (
+            #{item.groupId},
+            #{item.uid},
+            #{item.qName},
+            #{item.mute},
+            #{item.created},
+            #{item.modifyed},
+            #{item.managerFlag}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteMemberByUidAndGid">
+        delete from
+        group_members
+        <where>
+            <if test="uid != null">
+                AND uid = #{uid}
+            </if>
+            <if test="gid != null">
+                AND group_id = #{gid}
+            </if>
+            <if test="managerFlag != null">
+                AND manager_flag = #{managerFlag}
+            </if>
+        </where>
+    </delete>
+</mapper>

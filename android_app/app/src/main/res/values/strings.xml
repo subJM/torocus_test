@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CHRONOMANCER</string>
+    <!-- 숨김 코인 목록 (쉼표로 구분, 나중에 다시 표시하려면 빈 문자열로 변경) -->
+    <!-- 예: "ETH,BTC,SOL" 또는 "" (모두 표시) -->
+    <string name="hidden_coins">ETH,BTC,SOL</string>
+    <string name="chinese">중국어 간체</string>
+    <string name="english">영어</string>
+    <string name="korean">한국어</string>
+    <string name="chat">채팅</string>
+    <string name="register">Sign Up</string>
+    <string name="register_subtitle">Create your account</string>
+    <string name="pelase_input_phone_or_email">Phone or Email</string>
+    <string name="please_input_email">Enter your email address</string>
+    <string name="please_input_valid_email">Please enter a valid email address</string>
+    <string name="verification_code_sent">Verification code has been sent</string>
+    <string name="emailSendFailed">Failed to send email</string>
+    <string name="pelase_input_password">password</string>
+    <string name="pelase_input_verification_code">verification code</string>
+    <string name="get_verification_code">Get Code</string>
+    <string name="login">로그인</string>
+    <string name="verification_code_login">인증번호 로그인</string>
+    <string name="forget_password">Reset Password</string>
+    <string name="forget_password_subtitle">Enter your information to reset</string>
+    <string name="the_password_consists_of_8_16_letters_and_numbers">비밀번호는 8-16자리 문자 숫자로 입력해 주세요.</string>
+    <string name="password_login">비밀번호 로그인</string>
+    <string name="set_password">Set Password</string>
+    <string name="confirm_passwords">Confirm Password</string>
+    <string name="set_new_password">Set New Password</string>
+    <string name="confirm_password">Confirm New Password</string>
+    <string name="please_intput_old_password">기존 비밀번호</string>
+    <string name="please_intput_new_password">새로운 비밀번호</string>
+    <string name="please_again_input_password">새로운 비밀번호 확인</string>
+    <string name="the_two_passwords_do_not_match">비밀번호가 일치하지 않습니다.</string>
+    <string name="confirm">Confirm</string>
+    <string name="feedback_tip">소중한 의견을 남겨주세요</string>
+    <string name="pelase_input_nickname">닉네임을 입력하세요</string>
+    <string name="pelase_select_sex">성별을 선택하세요</string>
+    <string name="pelase_edit_age">나이를 입력해 주세요.</string>
+    <string name="complete">완료</string>
+    <string name="male">남</string>
+    <string name="female">여</string>
+    <string name="news">메시지</string>
+    <string name="back">뒤로</string>
+    <string name="more">더보기</string>
+    <string name="direct_chat_subtitle">1:1 채팅</string>
+    <string name="group_member_count">%1$d명 참여 중</string>
+    <string name="address_book">주소록</string>
+    <string name="game">게임</string>
+    <string name="assets">자산</string>
+    <string name="mine">정보</string>
+    <string name="editing_materials">Edit Profile</string>
+    <string name="copy">복사</string>
+    <string name="copy_success">복사 성공</string>
+    <string name="my_wallet">나의 지갑</string>
+    <string name="my_bill">My Gifts</string>
+    <string name="feedback">Send Feedback</string>
+    <string name="set">Settings</string>
+    <string name="logout">Logout</string>
+    <string name="new_friends">새로운 친구</string>
+    <string name="group">그룹채팅</string>
+    <string name="start_group_chat">그룹채팅 만들기</string>
+    <string name="add_friends">친구추가</string>
+    <string name="add_contact">주소록에 추가</string>
+    <string name="send_msg">메시지 보내기</string>
+    <string name="scan">스캔</string>
+    <string name="save">저장</string>
+    <string name="personal_info">개인정보</string>
+    <string name="refreshing">리로딩중</string>
+    <string name="release_refresh"> 스와이프 새로고침</string>
+    <string name="drop_down_refresh">당겨서 새로고침</string>
+    <string name="loading">로딩중...</string>
+    <string name="requesting">요청중...</string>
+    <string name="note">설명</string>
+    <string name="note_limit_six_font">비고는 최대 6자리 입니다.</string>
+    <string name="add_friend_tip">친구 추가 요청</string>
+    <string name="add">추가</string>
+    <string name="added">추가완료</string>
+    <string name="modify_password">비밀번호 수정</string>
+    <string name="modify_login_password">Change Login Password</string>
+    <string name="set_pay_password">Set Payment Password</string>
+    <string name="modify_pay_password">Change Payment Password</string>
+    <string name="more_language">Language</string>
+    <string name="user_agreement">User Agreement</string>
+    <string name="clear_cache">Clear Cache</string>
+    <string name="no_cache">캐시가 없습니다.</string>
+    <string name="clear_success">캐시 삭제 성공</string>
+    <string name="version_update">Version Update</string>
+    <string name="search">검색</string>
+    <string name="pelase_input_friend_id">친구의 ID를 입력하세요.</string>
+    <string name="search_contact">연락처 검색：</string>
+    <string name="my_qr_code">나의 QR코드</string>
+    <string name="permission_camera">권한 센터 에 가서 이 프로그램의 카메라 접근 권한 을 열 어 주 십시오.</string>
+    <string name="permission_external_storage">권한 센터 에 가서 이 응용의 파일 읽 기 쓰기 권한 을 열 어 주 십시오.</string>
+    <string name="set_thunder_value">끝자리 설정</string>
+    <string name="send_red_envelopes">선물 보내기</string>
+    <string name="envelopes_integral">수량</string>
+    <string name="luck_envelopes">골드선물을 <font color='#2C93FF'>일반선물 </font>로 전환</string>
+    <string name="normal_envelopes">일반선물을 <font color='#2C93FF'>골드선물</font>로 전환</string>
+    <string name="luck_red_envelopes">골드선물</string>
+    <string name="normal_red_envelopes">일반선물</string>
+    <string name="envelopes_num">내용</string>
+    <string name="thunder_value">끝자리</string>
+    <string name="leaving_message">피드백</string>
+    <string name="integral">CHRONOMANCER</string>
+    <string name="score_into_red_envelope">CHRONOMANCER 보내기</string>
+    <string name="refund_24h">수령하지 않은 선물은 24시간내후 자동 반홥됩니다.</string>
+    <string name="refund_half">클릭했으난 수령하지 않은 선물은 30분후에 자동 반홥됩니다.</string>
+    <string name="dialog_redpackage_24_tip">선물 수령기간이 24시간을 초과하면 \n나의 잔고에서 죄회할수 있습니다.</string>
+    <string name="dialog_redpackage_half_tip">선물 수령기간이 30분을 초과하면 \n나의 잔고에서 죄회할수 있습니다.</string>
+
+    <string name="congratulations_on_becoming_rich_and_lucky">대박나세요.</string>
+    <string name="please_set_thunder_value">끝자리를 설정해주세요.</string>
+    <string name="please_intput_integral">정확한 수량을 입력해주세요</string>
+    <string name="please_intput_red_num">선물 개수를입력하세요</string>
+
+    <string name="cancel">취소</string>
+    <string name="scan_friend_qr_code">친구 QR코드 스캔</string>
+    <string name="friend_sign">신비한 우주에서 온 귀염둥이</string>
+    <string name="modify_note">설명 수정</string>
+    <string name="delete_friend">친구 삭제</string>
+    <string name="delete">삭제</string>
+    <string name="recommend_to_friends">친구에게 추천</string>
+    <string name="withdrawal_details">입출금 내역</string>
+    <string name="modify_singleture">내용 수정</string>
+    <string name="singleture">상태메시지</string>
+    <string name="age">나이</string>
+    <string name="sex">성별</string>
+    <string name="nickname">닉네임</string>
+    <string name="head">프로필사진</string>
+    <string name="phone_or_email">전화번호</string>
+    <string name="monday">월요일</string>
+    <string name="tuesday">화요일</string>
+    <string name="wednesday">수요일</string>
+    <string name="thursday">목요일</string>
+    <string name="friday">금요일</string>
+    <string name="saturday">토요일</string>
+    <string name="sunday">일요일</string>
+    <string name="just">일요일</string>
+    <string name="minutes_ago">분전</string>
+    <string name="hour_ago">시간전</string>
+    <string name="yesterday">어제</string>
+    <string name="before_dawn">새벽</string>
+    <string name="morning">아침</string>
+    <string name="noon">점심</string>
+    <string name="afternoon">오후</string>
+    <string name="night">저녁</string>
+
+
+    <string name="chat_details">채팅 상세정보</string>
+    <string name="group_name">그룹채팅방명</string>
+    <string name="group_nickname">현채팅방에서 사용할 닉네임</string>
+    <string name="group_qr">그룹채팅방 QR코드</string>
+    <string name="details_of_red_envelope_odds">선물배당상세정보</string>
+    <string name="group_announcement">그룹공지</string>
+    <string name="group_management">그룹관리</string>
+    <string name="group_manager">그룹관리자</string>
+    <string name="group_apply">그룹 가입신청</string>
+    <string name="complaint">신고</string>
+    <string name="all_members">전체멤버</string>
+    <string name="red_package_odds">선물 배상율상세</string>
+    <string name="message_silence">메시지 알림끄기</string>
+    <string name="delete_quit">삭제및 나가기</string>
+    <string name="quit">나가기</string>
+    <string name="complaint_reason">신고사유</string>
+    <string name="complaint_tip">신고내용 (최대 100자)</string>
+    <string name="select_contact">연락처 선택</string>
+    <string name="sure">확정</string>
+    <string name="not_set">미설정</string>
+    <string name="group_leader">방장</string>
+    <string name="manager">관리자</string>
+    <string name="group_name_tip">이름은 최대 15자</string>
+    <string name="group_set_nickname">현채팅방에서 사용할 닉네임을 설정하세요.설정한 닉네임은 해당그룹내에서만 나타납니다.</string>
+    <string name="modify_group_name">그룹명수정</string>
+    <string name="scan_tip">CHRONOMANCER를 통해 QR코드를 스캔하고 친구로 추가하세요.</string>
+    <string name="save_to_album">앨범에 저장</string>
+    <string name="package_set">선물 끝자리 설정 </string>
+    <string name="odds_tip">제시 :배상율</string>
+    <string name="odds">배상율：</string>
+    <string name="times">배</string>
+    <string name="group_number">그룹채팅방 번호</string>
+    <string name="group_manager_set">그룹관리자 설정</string>
+    <string name="group_manager_transfer">그룹관리위임</string>
+    <string name="turn_on_group_authentication">그룹인증을 사용할까요?</string>
+    <string name="people">인</string>
+    <string name="group_transfer">넘겨주다</string>
+    <string name="transfer">전송</string>
+    <string name="lose_leader">후 방장의 권한을 잃습니다.</string>
+    <string name="add_manager">관리자 추가</string>
+    <string name="group_notice_tip">발표후 모든멤버에게 알려드립니다.</string>
+    <string name="balance">잔고</string>
+    <string name="apply_list">신청리스트</string>
+    <string name="please_input_pay_password">결제비밀번호 를입력하세요.</string>
+    <string name="dailog_pay_password">결제비밀번호를 입력하세요</string>
+    <string name="forget_pay_password">비밀번호 찾기</string>
+    <string name="set_success">설정 성공</string>
+    <string name="modify_success">수정 성공</string>
+    <string name="send_redpackets_remark">대박나세요.</string>
+    <string name="check_redpackets">선물확인</string>
+    <string name="odds_redpackets">배팅선물</string>
+    <string name="redpackets">선물</string>
+
+    <string name="image">[사진]</string>
+    <string name="voice">[음성]</string>
+    <string name="red_packets">[사진]</string>
+    <string name="red_packets_wait">수령 대기</string>
+    <string name="red_packets_receive">이미 수령하였습니다</string>
+    <string name="red_packets_expire">기한 만료로 계좌로 반환되였습니다.</string>
+    <string name="red_packet_message">[선물]</string>
+
+    <string name="new_message">새 메시지</string>
+    <string name="group_message">그룹 메시지</string>
+    <string name="friend_request">친구 요청</string>
+    <string name="image_message">[사진]</string>
+    <string name="voice_message">[음성]</string>
+    <string name="game_invitation">[게임 초대]</string>
+    <string name="friend_request_received">친구 추가 요청을 받았습니다</string>
+    <string name="notice">알림</string>
+
+    <string name="click_here_input_font">여기를 눌러서 입력하세요.</string>
+
+    <string name="group_dismiss">그룹방은 해산하였습니다.</string>
+    <string name="you_are_no_longer_in_the_group">당신은 그룹방에 속해 있지 않습니다.</string>
+    <string name="uploading">업로드중...</string>
+
+
+    <string name="release_end_slide_up_cancel">스와이프로 발송 취소</string>
+    <string name="hold_to_talk">누르면서 대화화세요</string>
+    <string name="rmb">원</string>
+    <string name="recharge">입금</string>
+    <string name="with_coin">출금</string>
+    <string name="bit_with">입금</string>
+    <string name="reminder">알림</string>
+
+
+    <string name="game_xxl">애니멀팝</string>
+    <string name="game_tetris">온더블록</string>
+    <string name="game_cq">도전묵찌빠</string>
+    <string name="game_fb">후룻캐치</string>
+    <string name="game_sg">Diffence</string>
+    <string name="game_nc">TimeCraft</string>
+    <string name="game_slot">BlackSmith</string>
+    <string name="game_suddar">Poker</string>
+
+    <string name="red_envelope_received">선물은 이미 수령하였습니다</string>
+    <string name="compensate_for">배상</string>
+    <string name="red_envelopes_num">개 선물</string>
+    <string name="red_envelopes_details">선물상세</string>
+    <string name="deposit_game">나의 보너스</string>
+    <string name="wait_jion">승인 대기</string>
+    <string name="refuse">거절</string>
+    <string name="refused">거부됨</string>
+    <string name="pass">통과</string>
+    <string name="passed">이미 통과하다</string>
+    <string name="invite_jion_group">당신을 그룹에 초청합니다</string>
+    <string name="apply_jion_group">그룹가입을 신청하다</string>
+    <string name="all_withdrawal">전부</string>
+    <string name="withdrawal_num">수량</string>
+    <string name="withdrawal_address">출금 주소</string>
+    <string name="enter_or_long_press_the_paste_address">주소 입력 또는 붙혀넣기</string>
+    <string name="transaction_display">거래 내역에서 표시</string>
+    <string name="remark_optional"> 비고(선택)</string>
+    <string name="confirm_withdrawal"> 출금</string>
+    <string name="transfer_min_amount">최소 출금 수량</string>
+    <string name="service_charge">  수수료:</string>
+    <string name="total_asset"> 총자산</string>
+    <string name="my_bit">코인명</string>
+    <string name="following_address"> 다음 주소로 입금완료</string>
+
+    <string name="assets_tip1"> 위 주소로 %1$s 이외의 다른 디지털 자산을 입금하지 마십시오. 자산을 영구적으로 잃을수 있습니다. 위 주소로 입금하기 위해서는 모든 노드의 컨펌되여야 합니다. 최소 입금한도인 %2$s %3$s 입니다.</string>
+    <string name="bit_tip"> 위 주소로 %1$s 이외의 다른 디지털 자산을 입금하지 마십시오. 자산을 영구적으로 잃을수 있습니다. 위 주소로 입금하기 위해서는 모든 노드의 컨펌되여야 합니다.</string>
+    <string name="assets_tip2"> 최소 출금 한도: %1$s %2$s. </string>
+    <string name="usdt_tip">비고:  출금주소는 ERC20이여야 합니다. 최소 출금 한도: %1$s %2$s. </string>
+    <string name="permission_modification"> 방장만이 수정할수 있습니다.</string>
+    <string name="i_am"> 저는</string>
+    <string name="apply_add_friend"> ，당신을 친구로 추가신청 합니다.</string>
+    <string name="exit_app"> 한번 더눌러서 앱을 종료합니다.</string>
+
+    <string name="accept"> 수락</string>
+    <string name="my"> 나.</string>
+    <string name="wait_accept_invitation"> 상대방의 수락을 기다립니다.</string>
+    <string name="progressing"> 진행중</string>
+    <string name="friend_refused"> 상대방이 거절하였습니다.</string>
+    <string name="invite_you_to_play_together">함께 게임을 요청합니다.</string>
+
+    <string name="voice_tip">제시</string>
+    <string name="set_voice_permissions">음성메시지를 녹음하려면 앱이 마이크에 접근할수 있어야 합니다. 해당 권한을 활성화 하려면 설정 메뉴를 탭해 (애플리케이션 - Torucus - 권한) 마이크 항목을 켜세요.</string>
+    <string name="go_set"> 설정하기</string>
+    <string name="sent_you_a_red_envelope">너한테보너스하나줬어.</string>
+    <string name="group_real_tips">오픈 후 관리자 가 동의 해 야 단체 채 팅 에 가입 할 수 있 으 며 스 캔 QR 코드 를 사용 하지 않 습 니 다.</string>
+    <string name="jion">승인</string>
+    <string name="my_game">My Games</string>
+    <string name="my_earnings">My Earnings</string>
+
+    <string name="apply_add_friends">친구추가 신청</string>
+    <string name="send_friend_apply">친구에게 요청하기</string>
+    <string name="set_note">비고</string>
+    <string name="recapture">후재발송</string>
+    <string name="recapture_code">다시인증번호가져오기</string>
+    <string name="send">보내기</string>
+    <string name="share">공유</string>
+    <string name="copy_link_succeeded">공유URL 복사 완료</string>
+
+
+    <string name="no_memory_card">메모리 카드 가 없 으 면 앱 을 업데이트 할 수 없습니다!</string>
+    <string name="new_version">새로운 버전 확인되었습니다</string>
+    <string name="update_now">업데이트 </string>
+    <string name="update_cancel">취소</string>
+    <string name="downloading">다운로드 중...</string>
+
+    <string name="mobile_contact">연락처</string>
+
+    <string name="failed_to_connect_to_the_server">서버 연결 실패</string>
+    <string name="request_network_timeout">요청 네트워크 시간 초과</string>
+    <string name="data_parsing_error">데이터 해석 오류</string>
+    <string name="not_connected_to_the_network">네트워크 에 연결 되 지 않 았 습 니 다. 네트워크 를 켜 십시오.</string>
+    <string name="current_version_number">현재 버 전 번호</string>
+
+
+    <string name="bill_type_sendredpackets">선물을 주다</string>
+    <string name="bill_type_rcredpackets">선물을 받다</string>
+    <string name="bill_type_rtredpackets">선물 반환하기 </string>
+    <string name="bill_type_claimout">배상 하 다.</string>
+    <string name="bill_type_claimin">배상 수익</string>
+    <string name="bill_type_game_cash_pledge">게임 보증금</string>
+    <string name="bill_type_return_game_cash_pledge">게임 보증금 을 반환 하 다</string>
+    <string name="bill_type_game_bonus">게임 보너스</string>
+    <string name="bill_type_other">기타.</string>
+
+    <string name="no_register">가입하지 않았습니다.</string>
+
+    <string name="invite_code">Invite Code</string>
+    <string name="select_torocus">코인개수선택</string>
+    <string name="fast_matching">빠른매칭</string>
+    <string name="find_friend">친구 찾기</string>
+    <string name="game_over">게임 종료</string>
+    <string name="score">점</string>
+    <string name="my_score"> 나의 점수</string>
+    <string name="other_score">상대방 점수</string>
+    <string name="again">다시 도전하기</string>
+    <string name="go_home">돌아가기</string>
+    <string name="game_info">"이번 게임 의 보증금 은 %1$s 입 니 다. 우승 하면 %2$s 를 획득 할 수 있 습 니 다. 실패 하면 모든 보증금 을 공제 하고 이번 게임 은 %3$s %%  의 서비스 비용 을 받 습 니 다."</string>
+    <string name="opponent">맞수</string>
+
+    <string name="total_earnings">총 수익</string>
+    <string name="game_earnings">게임 수익</string>
+
+
+    <string name="game_assets">게임자산</string>
+    <string name="my_invite_code">추천코드</string>
+    <string name="asset_transfer">Asset Transfer</string>
+    <string name="from">부터</string>
+    <string name="to">까지</string>
+    <string name="torocus_asset">USDT 자산</string>
+    <string name="bit">코인명</string>
+    <string name="transfer_number">이전수량</string>
+    <string name="use_number">%1$s USDT 사용가능</string>
+    <string name="please_input_transfer_number">이체 수량을 입력하세요</string>
+    <string name="transfer_tip">게임 자산으로 이전 된 다음 플레이 할 수 있으며,  자산이전에 대한 수수료는 없습니다.</string>
+    <string name="transfer_torocus">이전 하기</string>
+
+    <string name="invite_reward">추천 보너스</string>
+    <string name="be_invite_reward">매장 추천 보너스</string>
+    
+    <!-- 추천코드 페이지 -->
+    <string name="invite_code_title">추천코드</string>
+    <string name="invite_code_description">친구를 초대하고 보상을 받으세요</string>
+    <string name="your_invite_code">내 추천코드</string>
+    <string name="copy_invite_code">코드 복사</string>
+    <string name="qr_code_title">QR 코드</string>
+    <string name="qr_code_description">QR 코드를 스캔하여 친구를 초대하세요</string>
+    <string name="save_qr_code">QR 코드 저장</string>
+    <string name="share_invite_code">공유하기</string>
+    <string name="share_description">추천코드를 친구에게 공유하세요</string>
+    <string name="share_link">링크 공유</string>
+    <string name="share_sms">문자 공유</string>
+    <string name="invite_link_copied">초대 링크가 복사되었습니다</string>
+    <string name="qr_code_saved">QR 코드가 저장되었습니다</string>
+    <string name="game_from_torocus">게임자산을 USDT로 전환</string>
+    <string name="torocus_to_game">USDT를 게임자산으로 전환</string>
+    <string name="rebate_to_torocuse">나의수익을 USDT로</string>
+    <string name="external_games">외부 게임</string>
+    <string name="sg_games">삼국지 대륙</string>
+    <string name="rebate_assets">나의수익</string>
+
+    <string name="transfer1">USDT 자산 -> 게임자산 </string>
+    <string name="transfer2">게임자산 -> USDT 자산</string>
+    <string name="transfer3">나의수익 -> USDT 자산</string>
+    <string name="transfer4">나의수익 -> 게임자산</string>
+    <string name="details">상세내역</string>
+    <string name="withdrawal_of_agency_income">딜러비 인출</string>
+    <string name="agreen">Do you agree to the privacy policy?</string>
+
+    <string name="k01_torocus_slot">Slot</string>
+    <string name="k02_torocus_suddar">Poker</string>
+    <string name="k01_coin_name">Game Coin(Coin)</string>
+    <string name="k01_coin_value">0</string>
+    <string name="k01_gamemoney_name">Game Money</string>
+    <string name="k01_gamemoney_value">0</string>
+
+    <string name="k01_in_game">Playing Now</string>
+    <string name="k01_open_game">Game Play</string>
+
+    <string name="k01_btn_coin_to_gamemoney">Change to GameMoney</string>
+    <string name="k01_btn_gamemoney_to_coin">Change to Coin</string>
+
+    <string name="k01_game_money_exchange_log">Change Log</string>
+    <string name="k01_amount">금액</string>
+    <string name="k01_exchange_forward">전</string>
+    <string name="k01_exchange_back">후</string>
+
+    <string name="k01_game_log">Game Log</string>
+
+    <string name="k01_menu_page1">Game Play</string>
+    <string name="k01_menu_page2">Exchange Money</string>
+    <string name="k01_menu_page3">Game Log</string>
+
+    <string name="k01_page2_type1">GameMoney</string>
+    <string name="k01_page2_type2">Coin</string>
+    
+    <!-- Coin Detail Page -->
+    <string name="deposit">Deposit</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="coin_transfer">Transfer</string>
+    <string name="wallet_swap">Swap</string>
+    <string name="wallet_history">History</string>
+    <string name="exchange">Exchange</string>
+    <string name="total_portfolio_value">Total Portfolio Value</string>
+    <string name="price_chart">Price Chart</string>
+    <string name="deposit_address">Deposit Address</string>
+    <string name="no_address">No Address</string>
+    <string name="network">Network: %1$s</string>
+    <string name="network_tron_trc20">Tron (TRC20)</string>
+    <string name="network_bnb_bep20">BNB Smart Chain (BEP20)</string>
+    <string name="network_unknown">Unknown</string>
+    <string name="network_format">Network: %1$s</string>
+    <string name="loading_chart">Loading price chart...</string>
+    <string name="favorite_feature_coming_soon">Favorite feature coming soon</string>
+    <string name="address_copied">Address copied</string>
+    <string name="exchange_feature_coming_soon">Exchange feature coming soon</string>
+    <string name="chart_loading">Loading chart data...</string>
+    <string name="showing_cached_data">Showing cached data</string>
+    <string name="network_error_cached_data">Network error - showing cached data</string>
+    <string name="chart_rate_limit_error">Chart data rate limit exceeded\nPlease try again later\n\n(API Rate Limit - wait about 1 minute)</string>
+    <string name="days_7">7d</string>
+    <string name="days_30">30d</string>
+    <string name="days_90">90d</string>
+    <string name="deposit_title_format">%1$s Deposit</string>
+    <string name="deposit_title_default">Deposit</string>
+    <string name="deposit_qr_title">Deposit via QR</string>
+    <string name="deposit_network_label">Network</string>
+    <string name="deposit_tips_title">Deposit Tips</string>
+    <string name="deposit_tips_template">\u2022 Use %1$s only\n\u2022 Minimum deposit: %2$s\n\u2022 Confirmation: ~3-5 min\n\u2022 Using wrong network may result in loss</string>
+    <string name="deposit_tips_fallback">\u2022 Follow network instructions\n\u2022 Check minimum deposit amount</string>
+    <string name="deposit_view_transactions">View Transactions</string>
+    <string name="deposit_copy_success">Address copied</string>
+    <string name="network_trc20">TRC20 (Tron)</string>
+    <string name="network_erc20">ERC20 (Ethereum)</string>
+    <string name="network_btc">Bitcoin Network</string>
+    <string name="network_eth">Ethereum Network</string>
+    <string name="network_bnb">BNB Smart Chain (BEP20)</string>
+    <string name="network_sol">Solana Network</string>
+    <string name="network_cnm">CNM Network (BEP20)</string>
+    <string name="network_default">Blockchain Network</string>
+    <string name="withdraw_title_format">%1$s Withdraw</string>
+    <string name="withdraw_title_default">Withdraw</string>
+    <string name="withdraw_available">Available</string>
+    <string name="withdraw_address_label">Withdraw Address</string>
+    <string name="withdraw_address_hint">Enter address or scan QR</string>
+    <string name="withdraw_amount_label">Withdraw Amount</string>
+    <string name="withdraw_amount_hint">Enter amount</string>
+    <string name="withdraw_max">MAX</string>
+    <string name="withdraw_fee_label">Fee</string>
+    <string name="withdraw_receive_label">Receive Amount</string>
+    <string name="withdraw_tips_title">Withdraw Tips</string>
+    <string name="withdraw_tips_template">\u2022 Minimum withdraw: %1$s %2$s\n\u2022 Processing time: ~10-30 min\n\u2022 Enter an accurate address\n\u2022 Wrong network may cause loss</string>
+    <string name="withdraw_tips_fallback">\u2022 Check minimum withdraw amount\n\u2022 Verify address and network</string>
+    <string name="withdraw_btn">Withdraw</string>
+    <string name="withdraw_error_address_empty">Please enter withdraw address</string>
+    <string name="withdraw_error_amount_empty">Please enter withdraw amount</string>
+    <string name="withdraw_error_amount_invalid">Enter a valid amount</string>
+    <string name="withdraw_error_min_amount">Minimum withdraw: %1$.0f %2$s</string>
+    <string name="withdraw_error_insufficient_balance">Insufficient balance</string>
+    <string name="withdraw_success">Withdraw request submitted</string>
+    
+    <!-- Transaction History -->
+    <string name="transaction_history">Transaction History</string>
+    <string name="coin_transaction_history">%1$s Transaction History</string>
+    <string name="view_all">View All &gt;</string>
+    <string name="all">All</string>
+    <string name="no_transaction_history">No transaction history</string>
+
+</resources>

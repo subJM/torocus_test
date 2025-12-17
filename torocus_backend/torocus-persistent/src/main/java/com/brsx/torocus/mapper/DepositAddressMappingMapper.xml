@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.DepositAddressMappingMapper">
+
+    <resultMap id="DepositAddressMappingResult" type="com.brsx.torocus.model.DepositAddressMapping">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="coin_type" property="coinType"/>
+        <result column="external_address" property="externalAddress"/>
+        <result column="asset_code" property="assetCode"/>
+        <result column="memo" property="memo"/>
+        <result column="status" property="status"/>
+        <result column="created" property="created"/>
+        <result column="modified" property="modified"/>
+    </resultMap>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="DepositAddressMappingResult">
+        SELECT * FROM deposit_address_mapping WHERE id = #{id}
+    </select>
+
+    <select id="selectByCoinAndAddress" resultMap="DepositAddressMappingResult">
+        SELECT * FROM deposit_address_mapping
+        WHERE coin_type = #{coinType}
+          AND external_address = #{externalAddress}
+        LIMIT 1
+    </select>
+
+    <select id="selectByUser" parameterType="java.lang.Long" resultMap="DepositAddressMappingResult">
+        SELECT * FROM deposit_address_mapping
+        WHERE user_id = #{userId}
+        ORDER BY created DESC
+    </select>
+
+    <select id="selectAll" resultMap="DepositAddressMappingResult">
+        SELECT * FROM deposit_address_mapping
+        ORDER BY created DESC
+    </select>
+
+    <insert id="insert" parameterType="com.brsx.torocus.model.DepositAddressMapping" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO deposit_address_mapping
+        (user_id, coin_type, external_address, asset_code, memo, status, created, modified)
+        VALUES
+        (#{userId}, #{coinType}, #{externalAddress}, #{assetCode}, #{memo}, #{status}, NOW(), NOW())
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.DepositAddressMapping">
+        UPDATE deposit_address_mapping
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="coinType != null">coin_type = #{coinType},</if>
+            <if test="externalAddress != null">external_address = #{externalAddress},</if>
+            <if test="assetCode != null">asset_code = #{assetCode},</if>
+            <if test="memo != null">memo = #{memo},</if>
+            <if test="status != null">status = #{status},</if>
+            modified = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM deposit_address_mapping WHERE id = #{id}
+    </delete>
+
+</mapper>
+

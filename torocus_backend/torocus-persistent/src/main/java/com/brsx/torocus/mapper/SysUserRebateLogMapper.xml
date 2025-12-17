@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.SysUserRebateLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.SysUserRebateLog" id="sysUserRebateLogMap">
+        <result property="id" column="id"/>
+        <result property="type" column="type"/>
+        <result property="gameSn" column="game_sn"/>
+        <result property="gameId" column="game_id"/>
+        <result property="gameName" column="game_name"/>
+        <result property="sUserId" column="s_user_id"/>
+        <result property="cUserId" column="c_user_id"/>
+        <result property="cUserPhone" column="c_user_phone"/>
+        <result property="baseAmount" column="base_amount"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="rcAmount" column="rc_amount"/>
+        <result property="rcId" column="rc_id"/>
+        <result property="remarks" column="remarks"/>
+        <result property="status" column="status"/>
+        <result property="txstatus" column="txstatus"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtCreateYdstr" column="gmt_create_ydstr"/>
+        <result property="gmtCreateYdmstr" column="gmt_create_ydmstr"/>
+        <result property="gmtModified" column="gmt_modified"/>
+        <result property="billId" column="bill_id"/>
+        <result property="gameFrom" column="game_from"/>
+    </resultMap>
+
+    <sql id="_table">
+        sys_user_rebate_log
+    </sql>
+
+    <sql id="_fields">
+        id
+        ,type,game_sn,game_id,game_name,s_user_id,c_user_id,c_user_phone,base_amount,rebate_rate,rc_amount,remarks,status,txstatus,gmt_create,gmt_create_ydstr,gmt_create_ydmstr,gmt_modified,rc_id,bill_id,game_from
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="sysUserRebateLogMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="gameSn != null ">
+                AND game_sn = #{gameSn}
+            </if>
+            <if test="gameId != null ">
+                AND game_id = #{gameId}
+            </if>
+            <if test="gameName != null ">
+                AND game_name = #{gameName}
+            </if>
+            <if test="sUserId != null ">
+                AND s_user_id = #{sUserId}
+            </if>
+            <if test="cUserId != null ">
+                AND c_user_id = #{cUserId}
+            </if>
+            <if test="cUserPhone != null ">
+                AND c_user_phone = #{cUserPhone}
+            </if>
+            <if test="baseAmount != null ">
+                AND base_amount = #{baseAmount}
+            </if>
+            <if test="rebateRate != null ">
+                AND rebate_rate = #{rebateRate}
+            </if>
+            <if test="rcAmount != null ">
+                AND rc_amount = #{rcAmount}
+            </if>
+            <if test="remarks != null ">
+                AND remarks = #{remarks}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="txstatus != null ">
+                AND txstatus = #{txstatus}
+            </if>
+            <if test="gmtCreate != null ">
+                AND gmt_create = #{gmtCreate}
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                AND gmt_create_ydstr = #{gmtCreateYdstr}
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                AND gmt_create_ydmstr = #{gmtCreateYdmstr}
+            </if>
+            <if test="gmtModified != null ">
+                AND gmt_modified = #{gmtModified}
+            </if>
+            <if test="rcId != null ">
+                AND rc_id = #{rcId}
+            </if>
+            <if test="billId != null ">
+                AND bill_id = #{billId}
+            </if>
+            <if test="gameFrom != null ">
+                AND game_from = #{gameFrom}
+            </if>
+        </where>
+        <if test="sortDesc != null">
+            order by gmt_create DESC
+        </if>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.SysUserRebateLog">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="gameSn != null ">
+                game_sn,
+            </if>
+            <if test="gameId != null ">
+                game_id,
+            </if>
+            <if test="gameName != null ">
+                game_name,
+            </if>
+            <if test="sUserId != null ">
+                s_user_id,
+            </if>
+            <if test="cUserId != null ">
+                c_user_id,
+            </if>
+            <if test="cUserPhone != null ">
+                c_user_phone,
+            </if>
+            <if test="baseAmount != null ">
+                base_amount,
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate,
+            </if>
+            <if test="rcAmount != null ">
+                rc_amount,
+            </if>
+            <if test="remarks != null ">
+                remarks,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="txstatus != null ">
+                txstatus,
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create,
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                gmt_create_ydstr,
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                gmt_create_ydmstr,
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified,
+            </if>
+            <if test="rcId != null ">
+                rc_id,
+            </if>
+            <if test="billId != null ">
+                bill_id,
+            </if>
+            <if test="gameFrom != null ">
+                game_from,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="gameSn != null ">
+                #{gameSn},
+            </if>
+            <if test="gameId != null ">
+                #{gameId},
+            </if>
+            <if test="gameName != null ">
+                #{gameName},
+            </if>
+            <if test="sUserId != null ">
+                #{sUserId},
+            </if>
+            <if test="cUserId != null ">
+                #{cUserId},
+            </if>
+            <if test="cUserPhone != null ">
+                #{cUserPhone},
+            </if>
+            <if test="baseAmount != null ">
+                #{baseAmount},
+            </if>
+            <if test="rebateRate != null ">
+                #{rebateRate},
+            </if>
+            <if test="rcAmount != null ">
+                #{rcAmount},
+            </if>
+            <if test="remarks != null ">
+                #{remarks},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="txstatus != null ">
+                #{txstatus},
+            </if>
+            <if test="gmtCreate != null ">
+                #{gmtCreate},
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                #{gmtCreateYdstr},
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                #{gmtCreateYdmstr},
+            </if>
+            <if test="gmtModified != null ">
+                #{gmtModified},
+            </if>
+            <if test="rcId != null ">
+                #{rcId},
+            </if>
+            <if test="billId != null ">
+                #{billId},
+            </if>
+            <if test="gameFrom != null ">
+                #{gameFrom},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.SysUserRebateLog">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="gameSn != null ">
+                game_sn = #{gameSn},
+            </if>
+            <if test="gameId != null ">
+                game_id = #{gameId},
+            </if>
+            <if test="gameName != null ">
+                game_name = #{gameName},
+            </if>
+            <if test="sUserId != null ">
+                s_user_id = #{sUserId},
+            </if>
+            <if test="cUserId != null ">
+                c_user_id = #{cUserId},
+            </if>
+            <if test="cUserPhone != null ">
+                c_user_phone = #{cUserPhone},
+            </if>
+            <if test="baseAmount != null ">
+                base_amount = #{baseAmount},
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate = #{rebateRate},
+            </if>
+            <if test="rcAmount != null ">
+                rc_amount = #{rcAmount},
+            </if>
+            <if test="remarks != null ">
+                remarks = #{remarks},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="txstatus != null ">
+                txstatus = #{txstatus},
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create = #{gmtCreate},
+            </if>
+            <if test="gmtCreateYdstr != null ">
+                gmt_create_ydstr = #{gmtCreateYdstr},
+            </if>
+            <if test="gmtCreateYdmstr != null ">
+                gmt_create_ydmstr = #{gmtCreateYdmstr},
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified = #{gmtModified},
+            </if>
+            <if test="rcId != null ">
+                rc_id = #{rcId},
+            </if>
+            <if test="billId != null ">
+                bill_id = #{billId},
+            </if>
+            <if test="gameFrom != null ">
+                game_from = #{gameFrom},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateStatusToSuccessByIdList">
+        UPDATE
+        <include refid="_table"/>
+        set txstatus = 1
+        where id in
+        <foreach collection="list" open="(" close=")" separator="," item="id">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="selectById" resultMap="sysUserRebateLogMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectInRebateLog" resultType="com.brsx.torocus.dto.SysUserRebateLogDto">
+        SELECT
+        t1.id,
+        t1.gmt_create AS gmtCreate,
+        t1.c_user_id AS cUserId,
+        t1.game_name AS gameName,
+        ( SELECT u.nickname FROM `user` u WHERE u.id = t1.c_user_id ) AS nickname,
+        ( SELECT u.phone FROM `user` u WHERE u.id = t1.c_user_id ) AS phone,
+        ( SELECT u.nickname FROM `user` u WHERE u.id = t1.s_user_id ) AS agentName,
+        ( SELECT u.deposit_amount FROM user_game_log u WHERE u.id = t1.bill_id ) AS depositAmount,
+        ( SELECT u.win_uid FROM user_game_log u WHERE u.id = t1.bill_id ) AS winUid,
+        t1.rc_amount AS rcAmount
+        FROM
+        sys_user_rebate_log t1
+        <where>
+            <if test="phone != null and '' != phone">
+                AND EXISTS (
+                SELECT t2.id from `user` t2 where t2.id = t1.c_user_id and t2.phone like CONCAT('%',#{phone},'%')
+                )
+            </if>
+            <if test="type != null and '' != type">
+                AND t1.type = #{type}
+            </if>
+            <if test="userId != null and '' != userId">
+                AND t1.rc_id = #{userId}
+            </if>
+            AND t1.game_from = 'in'
+        </where>
+        ORDER BY
+        t1.id DESC
+    </select>
+
+    <select id="selectOutRebateLog" resultType="com.brsx.torocus.dto.SysUserRebateLogDto">
+        SELECT
+        t1.id,
+        ( SELECT u.nickname FROM `user` u WHERE u.id = t1.c_user_id ) AS nickname,
+        ( SELECT u.phone FROM `user` u WHERE u.id = t1.c_user_id ) AS phone,
+        t1.game_name AS gameName,
+        ( SELECT u.nickname FROM sys_user u WHERE u.id = t1.c_user_id ) AS agentName,
+        t1.gmt_create AS gmtCreate,
+        ( SELECT o.mstatus FROM out_game_ogl_bill o WHERE o.id = t1.bill_id ) AS mstatus,
+        ( SELECT o.win FROM out_game_ogl_bill o WHERE o.id = t1.bill_id ) AS win,
+        ( SELECT o.consume FROM out_game_ogl_bill o WHERE o.id = t1.bill_id ) AS consume,
+        t1.rc_amount AS rcAmount
+        FROM
+        sys_user_rebate_log t1
+        <where>
+            <if test="phone != null and '' != phone">
+                AND EXISTS (
+                SELECT t2.id from `user` t2 where t2.id = t1.c_user_id and t2.phone like CONCAT('%',#{phone},'%')
+                )
+            </if>
+            <if test="type != null and '' != type">
+                AND t1.type = #{type}
+            </if>
+            <if test="userId != null and '' != userId">
+                AND t1.rc_id = #{userId}
+            </if>
+            AND t1.game_from = 'out'
+        </where>
+        ORDER BY
+        t1.id DESC
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserWalletBittsLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserWalletBittsLog" id="userWalletBittsLogMap">
+        <result property="id" column="id"/>
+        <result property="fromUid" column="from_uid"/>
+        <result property="toUid" column="to_uid"/>
+        <result property="bitName" column="bit_name"/>
+        <result property="bitAmount" column="bit_amount"/>
+        <result property="serviceAmount" column="service_amount"/>
+        <result property="fromAddr" column="from_addr"/>
+        <result property="toAddr" column="to_addr"/>
+        <result property="serviceAddr" column="service_addr"/>
+        <result property="remark" column="remark"/>
+        <result property="status" column="status"/>
+        <result property="type" column="type"/>
+        <result property="inoutType" column="inout_type"/>
+        <result property="hash" column="hash"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+        <result property="gjstatus" column="gjstatus"/>
+        <result property="addr" column="addr"/>
+        <result property="phone" column="phone"/>
+        <result property="kgfAmount" column="kgf_amount"/>
+        <result property="finalAmount" column="final_amount"/>
+    </resultMap>
+
+    <resultMap type="com.brsx.torocus.dto.ExportWalletBittsLogDto" id="exportWalletBittsLogMap">
+        <result property="bitName" column="bit_name"/>
+        <result property="bitAmount" column="bit_amount"/>
+        <result property="inoutType" column="inout_type"/>
+        <result property="created" column="created"/>
+        <result property="addr" column="addr"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+
+    <sql id="_table">
+        user_wallet_bitts_log
+	</sql>
+
+    <sql id="_fields">
+        id,from_uid,to_uid,bit_name,bit_amount,service_amount,from_addr,to_addr,service_addr,remark,status,type,inout_type,hash,created,modifyed,gjstatus,kgf_amount,final_amount
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userWalletBittsLogMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="fromUid != null ">
+                AND from_uid = #{fromUid}
+            </if>
+            <if test="toUid != null ">
+                AND to_uid = #{toUid}
+            </if>
+            <if test="uid != null ">
+                AND (from_uid = #{uid} OR to_uid = #{uid})
+            </if>
+            <if test="bitName != null ">
+                AND bit_name = #{bitName}
+            </if>
+            <if test="bitAmount != null ">
+                AND bit_amount = #{bitAmount}
+            </if>
+            <if test="serviceAmount != null ">
+                AND service_amount = #{serviceAmount}
+            </if>
+            <if test="fromAddr != null ">
+                AND from_addr = #{fromAddr}
+            </if>
+            <if test="toAddr != null ">
+                AND to_addr = #{toAddr}
+            </if>
+            <if test="serviceAddr != null ">
+                AND service_addr = #{serviceAddr}
+            </if>
+            <if test="remark != null ">
+                AND remark = #{remark}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="hash != null ">
+                AND hash = #{hash}
+            </if>
+            <if test="inoutType != null ">
+                AND inout_type = #{inoutType}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+            <if test="gjstatus != null ">
+                AND gjstatus = #{gjstatus}
+            </if>
+            <if test="kgfAmount != null ">
+                AND kgf_amount = #{kgfAmount}
+            </if>
+            <if test="finalAmount != null ">
+                AND final_amount = #{finalAmount}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserWalletBittsLog" keyProperty="id"
+            useGeneratedKeys="true">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="fromUid != null ">
+                from_uid,
+            </if>
+            <if test="toUid != null ">
+                to_uid,
+            </if>
+            <if test="bitName != null ">
+                bit_name,
+            </if>
+            <if test="bitAmount != null ">
+                bit_amount,
+            </if>
+            <if test="serviceAmount != null ">
+                service_amount,
+            </if>
+            <if test="fromAddr != null ">
+                from_addr,
+            </if>
+            <if test="toAddr != null ">
+                to_addr,
+            </if>
+            <if test="serviceAddr != null ">
+                service_addr,
+            </if>
+            <if test="remark != null ">
+                remark,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="gjstatus != null ">
+                gjstatus,
+            </if>
+            <if test="type != null ">
+                type ,
+            </if>
+            <if test="hash != null ">
+                hash,
+            </if>
+            <if test="inoutType != null ">
+                inout_type,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+            <if test="kgfAmount != null ">
+                kgf_amount,
+            </if>
+            <if test="finalAmount != null ">
+                final_amount,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="fromUid != null ">
+                #{fromUid},
+            </if>
+            <if test="toUid != null ">
+                #{toUid},
+            </if>
+            <if test="bitName != null ">
+                #{bitName},
+            </if>
+            <if test="bitAmount != null ">
+                #{bitAmount},
+            </if>
+            <if test="serviceAmount != null ">
+                #{serviceAmount},
+            </if>
+            <if test="fromAddr != null ">
+                #{fromAddr},
+            </if>
+            <if test="toAddr != null ">
+                #{toAddr},
+            </if>
+            <if test="serviceAddr != null ">
+                #{serviceAddr},
+            </if>
+            <if test="remark != null ">
+                #{remark},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="gjstatus != null ">
+                #{gjstatus},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="hash != null ">
+                #{hash},
+            </if>
+            <if test="inoutType != null ">
+                #{inoutType},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+            <if test="kgfAmount != null ">
+                #{kgfAmount},
+            </if>
+            <if test="finalAmount != null ">
+                #{finalAmount},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.UserWalletBittsLog">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="fromUid != null ">
+                from_uid = #{fromUid},
+            </if>
+            <if test="toUid != null ">
+                to_uid = #{toUid},
+            </if>
+            <if test="bitName != null ">
+                bit_name = #{bitName},
+            </if>
+            <if test="bitAmount != null ">
+                bit_amount = #{bitAmount},
+            </if>
+            <if test="serviceAmount != null ">
+                service_amount = #{serviceAmount},
+            </if>
+            <if test="fromAddr != null ">
+                from_addr = #{fromAddr},
+            </if>
+            <if test="toAddr != null ">
+                to_addr = #{toAddr},
+            </if>
+            <if test="serviceAddr != null ">
+                service_addr = #{serviceAddr},
+            </if>
+            <if test="remark != null ">
+                remark = #{remark},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="gjstatus != null ">
+                gjstatus = #{gjstatus},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="hash != null ">
+                hash = #{hash},
+            </if>
+            <if test="inoutType != null ">
+                inout_type = #{inoutType},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+            <if test="kgfAmount != null ">
+                kgf_amount = #{kgfAmount},
+            </if>
+            <if test="finalAmount != null ">
+                final_amount = #{finalAmount},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="userWalletBittsLogMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+
+    <select id="selectLogByMap" parameterType="java.util.Map" resultMap="userWalletBittsLogMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        where (from_uid = #{uid} or to_uid = #{uid} ) and inout_type not in ('3','4','5','33')
+        <if test="bitName != null">
+            and bit_name like  CONCAT('%',#{bitName},'%')
+        </if>
+        order by id desc
+    </select>
+
+    <select id="selecWaitGj" parameterType="java.util.Map" resultMap="userWalletBittsLogMap">
+        SELECT * from user_wallet_bitts_log a
+        where a.gjstatus = 'wait'
+        and a.inout_type = '1'
+        and a.status = 'success'
+        and a.bit_name = #{bitName}
+        <if test="toUid != null ">
+            and a.to_uid = #{toUid}
+        </if>
+        and NOT EXISTS(
+        SELECT u.id from user_wallet_bit_gj_log u where u.uid = a.to_uid and u.status in ('wait','process')
+        )
+        and not EXISTS(
+        SELECT g.id from user_wallet_bit_gjkgf_log g where g.uid = a.to_uid and g.status in ('wait','process')
+        )
+    </select>
+
+    <update id="updateGjFinish" parameterType="java.util.Map">
+	    UPDATE user_wallet_bitts_log SET gjstatus = #{gjstatus} 
+	    where gjstatus = #{wheregjstatus} 
+	    and inout_type = '1' 
+	    and bit_name = #{bitName}  
+	    and to_uid = #{toUid} 
+	    and to_addr = #{toAddr}  
+    </update>
+
+    <select id="selectByMapForAdmin" parameterType="java.util.Map" resultMap="userWalletBittsLogMap">
+        SELECT
+        main.id as id,
+        main.inout_type AS inout_type,
+        main.created AS created,
+        main.bit_amount AS bit_amount,
+        main.bit_name AS bit_name,
+        CASE WHEN main.inout_type = '1'
+        THEN t2.phone
+        ELSE t1.phone
+        END AS phone,
+        CASE WHEN main.inout_type = '1'
+        THEN main.to_addr
+        ELSE main.from_addr
+        END AS addr
+        FROM
+        user_wallet_bitts_log main
+        LEFT JOIN `user` t1 ON main.from_uid = t1.id
+        LEFT JOIN `user` t2 ON main.to_uid = t2.id
+        where 1 = 1
+        <if test="phone != null">
+            AND ((t1.phone like CONCAT('%',#{phone},'%') AND main.inout_type = '2')
+            OR (t2.phone like CONCAT('%',#{phone},'%') AND main.inout_type = '1'))
+        </if>
+        <if test="bitName != null">
+            AND upper(main.bit_name) like '%' #{bitName} '%'
+        </if>
+        <if test="startTime != null">
+            and str_to_date(DATE_FORMAT(main.created,'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s') >=
+            str_to_date(DATE_FORMAT(#{startTime},'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s')
+        </if>
+        <if test="endTime != null">
+            and str_to_date(DATE_FORMAT(#{endTime},'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s') >=
+            str_to_date(DATE_FORMAT(main.created,'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s')
+        </if>
+        <if test="addr != null">
+            AND ((main.to_addr like '%' #{addr} '%' AND main.inout_type = '1')
+            OR (main.from_addr like '%' #{addr} '%' AND main.inout_type = '2'))
+        </if>
+        order by main.created desc
+    </select>
+
+    <select id="selectExportWalletBittsLog" parameterType="java.util.Map" resultMap="exportWalletBittsLogMap">
+        SELECT
+        case when
+        main.inout_type = '1'
+        then '转入'
+        else '转出'
+        end AS inout_type,
+        DATE_FORMAT(main.created,'%Y-%m-%d') AS created,
+        main.bit_amount AS bit_amount,
+        main.bit_name AS bit_name,
+        CASE WHEN main.inout_type = '1'
+        THEN t2.phone
+        ELSE t1.phone
+        END AS phone,
+        CASE WHEN main.inout_type = '1'
+        THEN main.to_addr
+        ELSE main.from_addr
+        END AS addr
+        FROM
+        user_wallet_bitts_log main
+        LEFT JOIN `user` t1 ON main.from_uid = t1.id
+        LEFT JOIN `user` t2 ON main.to_uid = t2.id
+        where 1 = 1
+        <if test="phone != null">
+            AND ((t1.phone like CONCAT('%',#{phone},'%') AND main.inout_type = '2')
+            OR (t2.phone like CONCAT('%',#{phone},'%') AND main.inout_type = '1'))
+        </if>
+        <if test="bitName != null">
+            AND upper(main.bit_name) like '%' #{bitName} '%'
+        </if>
+        <if test="startTime != null">
+            and str_to_date(DATE_FORMAT(main.created,'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s') >=
+            str_to_date(DATE_FORMAT(#{startTime},'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s')
+        </if>
+        <if test="endTime != null">
+            and str_to_date(DATE_FORMAT(#{endTime},'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s') >=
+            str_to_date(DATE_FORMAT(main.created,'%Y-%m-%d'),'%Y-%m-%d %H:%i:%s')
+        </if>
+        <if test="addr != null">
+            AND ((main.to_addr like '%' #{addr} '%' AND main.inout_type = '1')
+            OR (main.from_addr like '%' #{addr} '%' AND main.inout_type = '2'))
+        </if>
+    </select>
+
+    <select id="select1" resultMap="com.brsx.torocus.mapper.UserWalletMapper.userWalletMap">
+		SELECT
+		*
+		FROM
+		user_wallet a
+		WHERE
+		a.bit_torocus_trc20_addr IN (
+		SELECT DISTINCT
+		a.from_addr
+		FROM
+		user_wallet_bitts_log a
+		WHERE
+		a.bit_name = 'TOROCUS_TRC20'
+		AND
+		a.STATUS = 'success'
+		UNION
+		SELECT DISTINCT
+		a.to_addr
+		FROM
+		user_wallet_bitts_log a
+		WHERE
+		a.bit_name = 'TOROCUS_TRC20'
+		AND
+		a.STATUS = 'success'
+		)
+	</select>
+
+    <select id="select2" resultType="java.math.BigDecimal">
+		SELECT
+		IFNULL(
+		(
+		SELECT
+		IFNULL(sum(bit_amount),0)
+		FROM
+		user_wallet_bitts_log
+		WHERE
+		to_uid = #{uid}
+		AND STATUS = 'success' AND bit_name = 'TOROCUS_TRC20'
+		) - (
+		SELECT
+		IFNULL(sum(bit_amount),0)
+		FROM
+		user_wallet_bitts_log 
+		WHERE
+		from_uid = #{uid}
+		AND STATUS = 'success' AND bit_name = 'TOROCUS_TRC20'
+		),
+		0
+		);
+	</select>
+
+    <select id="selectDayTransferLog" resultMap="userWalletBittsLogMap" parameterType="java.util.Map">
+        SELECT
+        *
+        FROM 
+        user_wallet_bitts_log 
+        where type = 2 
+        AND from_uid = #{uid}
+        AND bit_name = #{bitName} 
+        AND DATE_FORMAT( created, '%Y-%m-%d' ) = #{created} 
+    </select>
+
+    <select id="selectListByMap" resultMap="userWalletBittsLogMap">
+        SELECT
+        a.*,b.phone
+        from
+        user_wallet_bitts_log a
+        left join
+        user b
+        on
+        a.from_uid = b.id
+        <where>
+            <if test="inoutType != null ">
+                AND a.inout_type = #{inoutType}
+            </if>
+            <if test="bitName != null ">
+                AND a.bit_name = #{bitName}
+            </if>
+            <if test="fromAddr != null ">
+                AND a.from_addr = #{fromAddr}
+            </if>
+            <if test="toAddr != null ">
+                AND a.to_addr = #{toAddr}
+            </if>
+            <if test="phone != null ">
+                AND b.phone like concat('%',#{phone},'%')
+            </if>
+            <if test="status != null ">
+                AND a.status = #{status}
+            </if>
+            <if test="startTime != null ">
+                AND a.created <![CDATA[>=]]> #{startTime}
+            </if>
+            <if test="endTime != null ">
+                AND a.created <![CDATA[<=]]> #{endTime}
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectSwapListByMap" resultMap="userWalletBittsLogMap">
+        SELECT
+        a.*,b.phone
+        from
+        user_wallet_bitts_log a
+        left join
+        user b
+        on
+        CASE
+        WHEN a.from_uid IS NULL THEN
+        a.to_uid = b.id
+        WHEN a.from_uid IS NOT NULL THEN
+        a.from_uid = b.id
+        END
+        <where>
+            <if test="inoutType != null ">
+                AND a.inout_type = #{inoutType}
+            </if>
+            <if test="bitName != null ">
+                AND a.bit_name = #{bitName}
+            </if>
+            <if test="fromAddr != null ">
+                AND a.from_addr = #{fromAddr}
+            </if>
+            <if test="toAddr != null ">
+                AND a.to_addr = #{toAddr}
+            </if>
+            <if test="phone != null ">
+                AND b.phone like concat('%',#{phone},'%')
+            </if>
+            <if test="status != null ">
+                AND a.status = #{status}
+            </if>
+            <if test="startTime != null ">
+                AND a.created <![CDATA[>=]]> #{startTime}
+            </if>
+            <if test="endTime != null ">
+                AND a.created <![CDATA[<=]]> #{endTime}
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectPlatDataByMap" resultType="java.math.BigDecimal">
+        SELECT
+        IFNULL(SUM(IFNULL(bit_amount,0)),0)
+        FROM
+        user_wallet_bitts_log
+        <where>
+            <if test="inoutType != null ">
+                AND inout_type = #{inoutType}
+            </if>
+            <if test="bitName != null ">
+                AND bit_name = #{bitName}
+            </if>
+            <if test="todayStr != null ">
+                AND LEFT(created,10) = #{todayStr}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+</mapper>

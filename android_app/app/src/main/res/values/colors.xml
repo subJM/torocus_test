@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================ -->
+    <!-- CHRONOMANCER Brand Colors (로고 기반 - 어두운 금속색) -->
+    <!-- ============================================ -->
+    <color name="colorPrimary">#2C2C2C</color>
+    <color name="colorPrimaryDark">#1E1E1E</color>
+    <color name="colorPrimaryLight">#3A3A3A</color>
+    <color name="colorPrimaryVariant">#3A3A3A</color>
+    
+    <color name="colorSecondary">#4A4A4A</color>
+    <color name="colorSecondaryDark">#3A3A3A</color>
+    <color name="colorSecondaryLight">#5A5A5A</color>
+    
+    <color name="colorAccent">#D4AF37</color>
+    <color name="colorAccentDark">#B8941F</color>
+    <color name="colorAccentLight">#F4D03F</color>
+    <color name="colorAccentGold">#FFD700</color>
+
+    <!-- ============================================ -->
+    <!-- Semantic Colors (상태 색상) -->
+    <!-- ============================================ -->
+    <color name="colorSuccess">#4CAF50</color>
+    <color name="colorSuccessLight">#66BB6A</color>
+    <color name="colorSuccessDark">#388E3C</color>
+    
+    <color name="colorWarning">#FFC107</color>
+    <color name="colorWarningLight">#FFD54F</color>
+    <color name="colorWarningDark">#F57C00</color>
+    
+    <color name="colorError">#F44336</color>
+    <color name="colorErrorLight">#E57373</color>
+    <color name="colorErrorDark">#D32F2F</color>
+    
+    <color name="colorInfo">#2196F3</color>
+    <color name="colorInfoLight">#42A5F5</color>
+    <color name="colorInfoDark">#1976D2</color>
+
+    <!-- ============================================ -->
+    <!-- Neutral Colors (Gray Scale 50-900) -->
+    <!-- ============================================ -->
+    <color name="gray_50">#FAFAFA</color>
+    <color name="gray_100">#F5F5F5</color>
+    <color name="gray_200">#EEEEEE</color>
+    <color name="gray_300">#E0E0E0</color>
+    <color name="gray_400">#BDBDBD</color>
+    <color name="gray_500">#9E9E9E</color>
+    <color name="gray_600">#757575</color>
+    <color name="gray_700">#616161</color>
+    <color name="gray_800">#424242</color>
+    <color name="gray_900">#212121</color>
+
+    <!-- ============================================ -->
+    <!-- Background Colors (라이트 테마) -->
+    <!-- ============================================ -->
+    <color name="background">#FFFFFF</color>
+    <color name="backgroundSecondary">#F8F9FA</color>
+    <color name="backgroundTertiary">#F5F5F5</color>
+    
+    <color name="pageColor">#F5F5F5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- ============================================ -->
+    <!-- Surface Colors (카드 및 표면) -->
+    <!-- ============================================ -->
+    <color name="surface">#FFFFFF</color>
+    <color name="surfaceVariant">#F8F9FA</color>
+    <color name="surfaceElevated">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+    
+    <!-- Surface with elevation -->
+    <color name="surface_1">#FFFFFF</color>
+    <color name="surface_2">#FFFFFF</color>
+    <color name="surface_3">#FFFFFF</color>
+    <color name="surface_4">#FFFFFF</color>
+    <color name="surface_5">#FFFFFF</color>
+
+    <!-- ============================================ -->
+    <!-- Text Colors (라이트 테마) -->
+    <!-- ============================================ -->
+    <color name="text_primary">#1E1E1E</color>
+    <color name="text_secondary">#4A4A4A</color>
+    <color name="text_tertiary">#6B6B6B</color>
+    <color name="text_disabled">#9CA3AF</color>
+    <color name="text_hint">#D1D5DB</color>
+    
+    <!-- Legacy text colors (호환성 유지) -->
+    <color name="text_title">#1E1E1E</color>
+    <color name="text_content">#4A4A4A</color>
+    <color name="text_sub">#6B6B6B</color>
+    <color name="text_black">#1E1E1E</color>
+
+    <!-- ============================================ -->
+    <!-- Divider & Border Colors -->
+    <!-- ============================================ -->
+    <color name="divider">#E5E7EB</color>
+    <color name="divider_line">#E5E7EB</color>
+    <color name="border">#E0E0E0</color>
+    <color name="borderLight">#F3F4F6</color>
+
+    <!-- ============================================ -->
+    <!-- Tab Bar Colors -->
+    <!-- ============================================ -->
+    <color name="tab_sel">#D4AF37</color>
+    <color name="tab_nor">#9CA3AF</color>
+    <color name="tab_indicator">#D4AF37</color>
+
+    <!-- ============================================ -->
+    <!-- Theme Colors (호환성 유지) -->
+    <!-- ============================================ -->
+    <color name="theme">#2C2C2C</color>
+    <color name="cklick_theme">#1E1E1E</color>
+
+    <!-- ============================================ -->
+    <!-- Accent Colors (호환성 유지) -->
+    <!-- ============================================ -->
+    <color name="color_ec6925">#D4AF37</color>
+    <color name="color_ffb338">#F4D03F</color>
+    <color name="color_ff6720">#B8941F</color>
+    <color name="color_f19149">#FFD700</color>
+
+    <!-- ============================================ -->
+    <!-- Legacy Colors (호환성 유지) -->
+    <!-- ============================================ -->
+    <color name="color_white">#FFFFFF</color>
+    <color name="color_a0a0a0">#9CA3AF</color>
+    <color name="color_595959">#6B6B6B</color>
+    <color name="color_727272">#6B6B6B</color>
+    <color name="color_353535">#2C2C2C</color>
+    <color name="color_999999">#9CA3AF</color>
+    <color name="color_f1f1f1">#F5F5F5</color>
+
+    <!-- ============================================ -->
+    <!-- Chat Colors -->
+    <!-- ============================================ -->
+    <color name="chat_background">#F2F4F7</color>
+    <color name="chat_toolbar_text">#1E1E1E</color>
+    <color name="chat_toolbar_subtle">#6B6B6B</color>
+    <color name="chat_bubble_left">#FFFFFF</color>
+    <color name="chat_bubble_left_text">#1E1E1E</color>
+    <color name="chat_bubble_right">#2C2C2C</color>
+    <color name="chat_bubble_right_text">#FFFFFF</color>
+    <color name="chat_time_text">#9CA3AF</color>
+    <color name="chat_badge_background">#F44336</color>
+    <color name="chat_badge_text">#FFFFFF</color>
+
+    <!-- ============================================ -->
+    <!-- Bottom Navigation Colors -->
+    <!-- ============================================ -->
+    <color name="bottom_nav_background">#FFFFFF</color>
+    <color name="bottom_nav_selected">#D4AF37</color>
+    <color name="bottom_nav_unselected">#9CA3AF</color>
+    <color name="bottom_nav_indicator">#D4AF37</color>
+
+    <!-- ============================================ -->
+    <!-- Input Field Colors -->
+    <!-- ============================================ -->
+    <color name="input_background">#2C2C2C</color>
+    <color name="input_border">#3A3A3A</color>
+    <color name="input_border_focused">#D4AF37</color>
+    <color name="input_text">#FFFFFF</color>
+    <color name="input_hint">#9CA3AF</color>
+    <color name="input_error">#F44336</color>
+
+    <!-- ============================================ -->
+    <!-- Button Colors -->
+    <!-- ============================================ -->
+    <color name="button_primary">#D4AF37</color>
+    <color name="button_primary_pressed">#B8941F</color>
+    <color name="button_primary_text">#FFFFFF</color>
+    
+    <color name="button_secondary">#2C2C2C</color>
+    <color name="button_secondary_pressed">#1E1E1E</color>
+    <color name="button_secondary_text">#FFFFFF</color>
+    
+    <color name="button_text">#D4AF37</color>
+    <color name="button_text_pressed">#B8941F</color>
+
+    <!-- ============================================ -->
+    <!-- Overlay Colors -->
+    <!-- ============================================ -->
+    <color name="overlay_dark">#80000000</color>
+    <color name="overlay_light">#80FFFFFF</color>
+    <color name="overlay_primary">#80D4AF37</color>
+
+    <!-- ============================================ -->
+    <!-- Shadow Colors -->
+    <!-- ============================================ -->
+    <color name="shadow_light">#1A000000</color>
+    <color name="shadow_medium">#33000000</color>
+    <color name="shadow_dark">#4D000000</color>
+
+</resources>

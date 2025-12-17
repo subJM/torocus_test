@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserBankMapper">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserBank" id="userBankMap">
+        <result property="id" column="id"/>
+        <result property="uid" column="uid"/>
+        <result property="uname" column="uname"/>
+        <result property="cardno" column="cardno"/>
+        <result property="bank" column="bank"/>
+        <result property="bankcode" column="bankcode"/>
+        <result property="phone" column="phone"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+    </resultMap>
+
+    <sql id="_table">
+        user_bank
+	</sql>
+
+    <sql id="_fields">
+        id,uid,uname,cardno,bank,bankcode,phone,created,modifyed
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userBankMap">
+        SELECT
+        *
+        from <include refid="_table"/>
+        <where>
+                        <if test="id != null ">
+				AND id = #{id}
+			</if>
+                        <if test="uid != null ">
+				AND uid = #{uid}
+			</if>
+                        <if test="uname != null ">
+				AND uname = #{uname}
+			</if>
+                        <if test="cardno != null ">
+				AND cardno = #{cardno}
+			</if>
+                        <if test="bank != null ">
+				AND bank = #{bank}
+			</if>
+                        <if test="bankcode != null ">
+				AND bankcode = #{bankcode}
+			</if>
+                        <if test="phone != null ">
+				AND phone = #{phone}
+			</if>
+                        <if test="created != null ">
+				AND created = #{created}
+			</if>
+                        <if test="modifyed != null ">
+				AND modifyed = #{modifyed}
+			</if>
+                    </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserBank">
+        INSERT INTO <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                    <if test="id != null ">
+				id,
+			</if>
+                    <if test="uid != null ">
+				uid,
+			</if>
+                    <if test="uname != null ">
+				uname,
+			</if>
+                    <if test="cardno != null ">
+				cardno,
+			</if>
+                    <if test="bank != null ">
+				bank,
+			</if>
+                    <if test="bankcode != null ">
+				bankcode,
+			</if>
+                    <if test="phone != null ">
+				phone,
+			</if>
+                    <if test="created != null ">
+				created,
+			</if>
+                    <if test="modifyed != null ">
+				modifyed,
+			</if>
+                </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+                    <if test="id != null ">
+				#{id},
+			</if>
+                    <if test="uid != null ">
+				#{uid},
+			</if>
+                    <if test="uname != null ">
+				#{uname},
+			</if>
+                    <if test="cardno != null ">
+				#{cardno},
+			</if>
+                    <if test="bank != null ">
+				#{bank},
+			</if>
+                    <if test="bankcode != null ">
+				#{bankcode},
+			</if>
+                    <if test="phone != null ">
+				#{phone},
+			</if>
+                    <if test="created != null ">
+				#{created},
+			</if>
+                    <if test="modifyed != null ">
+				#{modifyed},
+			</if>
+                </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.UserBank">
+        UPDATE <include refid="_table"/>
+        <set>
+                    <if test="id != null ">
+				id = #{id},
+			</if>
+                    <if test="uid != null ">
+				uid = #{uid},
+			</if>
+                    <if test="uname != null ">
+				uname = #{uname},
+			</if>
+                    <if test="cardno != null ">
+				cardno = #{cardno},
+			</if>
+                    <if test="bank != null ">
+				bank = #{bank},
+			</if>
+                    <if test="bankcode != null ">
+				bankcode = #{bankcode},
+			</if>
+                    <if test="phone != null ">
+				phone = #{phone},
+			</if>
+                    <if test="created != null ">
+				created = #{created},
+			</if>
+                    <if test="modifyed != null ">
+				modifyed = #{modifyed},
+			</if>
+                </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="userBankMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,157 @@
+.p_page {
+  margin: @padding-md 0 @padding-lg;
+  background-color: #fff;
+  padding: @padding-lg;
+  border-radius: @border-radius-lg;
+}
+
+.m-btn.ant-btn {
+  padding: 0;
+  margin: 0;
+  height: 20px;
+}
+
+li {
+  list-style: none;
+}
+
+.clearfix:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.clear {
+  clear: both;
+}
+
+.pull-left {
+  float: left;
+}
+
+.pull-right {
+  float: right;
+}
+
+.margin-right-space {
+  margin-right: 15px;
+}
+
+.w-upload-extension {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.border-radius (@radius: 7px) {
+  border-radius: @radius;
+  -moz-border-radius: @radius;
+  -webkit-border-radius: @radius;
+}
+
+/**
+  * 提示字号
+ */
+.font-hint {
+  font-size: 12px;
+  color: #999999;
+}
+
+.font-size-hint {
+  font-size: 12px;
+}
+
+.clear-margin {
+  margin: 0;
+}
+
+.clear-padding {
+  padding: 0;
+}
+
+.ant-modal-body {
+  img {
+    max-width: 100%;
+  }
+}
+
+/* 表单控件 */
+.ant-form {
+
+  .ant-input,
+  .ant-select,
+  .ant-input-search,
+  textarea.ant-input,
+  .ant-input-group-wrapper,
+  .ant-calendar-picker,
+  .ant-input-number {
+    max-width: 100%;
+    width: 100% !important;
+  }
+
+  .ant-form-item label {
+    max-width: 100%;
+    display: inline-block;
+    line-height: 1.3;
+    word-break: break-all;
+    white-space: normal;
+  }
+}
+
+
+/* 文件上传-列表展示样式 */
+.form-item_file {
+  margin-bottom: 0;
+
+  .file-content {
+    line-height: 20px;
+
+    &_item {
+      padding-left: 10px;
+      margin-top: 5px;
+      background-color: rgba(230, 247, 255, 0.5);
+      border: 1px solid rgb(93, 202, 252);
+      border-radius: 5px;
+      color: #38426e;
+      font-size: 14px;
+      margin-bottom: 0;
+
+      .ant-btn {
+        padding: 0;
+        margin: 0;
+        height: 20px;
+      }
+    }
+  }
+}
+
+.avatar-uploader {
+  /deep/.ant-upload {
+    width: 128px;
+    height: 128px;
+    background-color: #f3f3f3;
+    border-radius: 5px;
+
+    div {
+      margin: 31px auto;
+      text-align: center;
+    }
+
+    img {
+      width: 128px;
+      height: 128px;
+    }
+
+    // .ant-upload-select-picture-card {
+    i {
+      font-size: 32px;
+      color: #999;
+    }
+
+    .ant-upload-text {
+      margin-top: 8px;
+      color: #666;
+    }
+
+    // }
+  }
+}

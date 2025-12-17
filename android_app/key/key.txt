@@ -1,0 +1,4 @@
+key password:  123456
+alias: torocus
+alias password: 123456
+keystore file: torocus_new.jks

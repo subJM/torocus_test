@@ -1,0 +1,10 @@
+47.241.93.178
+redis启动
+/usr/local/redis/redis/bin/redis-server /usr/local/redis/redis/bin/redis.conf
+
+mysql
+docker restart mysql
+
+//报错参考 https://www.cnblogs.com/huaixiaonian/p/16053791.html
+[mysqld]
+sql-mode=STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/chronomancer_login_bg"
+    android:fitsSystemWindows="true">
+
+    <!-- Logo Section -->
+    <ImageView
+        android:id="@+id/iv_logo"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/dp_80"
+        android:src="@mipmap/login_logo"
+        android:contentDescription="@string/app_name" />
+
+    <!-- Input Fields Section -->
+    <LinearLayout
+        style="@style/MatchWrap.Vertical"
+        android:layout_below="@+id/iv_logo"
+        android:layout_marginLeft="@dimen/dp_32"
+        android:layout_marginTop="@dimen/dp_60"
+        android:layout_marginRight="@dimen/dp_32">
+
+        <!-- Account Input Field -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/chronomancer_input_field"
+            android:paddingLeft="@dimen/dp_16"
+            android:paddingRight="@dimen/dp_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:src="@mipmap/register_icon_phone_number"
+                    android:contentDescription="Phone icon"
+                    android:tint="@color/input_hint" />
+
+                <EditText
+                    android:id="@+id/login_account"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:hint="@string/pelase_input_phone_or_email"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
+                    android:singleLine="true"
+                    android:textColor="@color/input_text"
+                    android:textColorHint="@color/input_hint"
+                    android:textSize="@dimen/font_15"
+                    android:inputType="text" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Password Input Field -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/dp_16"
+            android:background="@drawable/chronomancer_input_field"
+            android:paddingLeft="@dimen/dp_16"
+            android:paddingRight="@dimen/dp_16">
+
+            <LinearLayout
+                android:id="@+id/login_password_layout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:src="@mipmap/register_icon_pwd"
+                    android:contentDescription="Password icon"
+                    android:tint="@color/input_hint" />
+
+                <EditText
+                    android:id="@+id/login_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:hint="@string/pelase_input_password"
+                    android:maxLength="20"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
+                    android:inputType="textPassword"
+                    android:singleLine="true"
+                    android:textColor="@color/input_text"
+                    android:textColorHint="@color/input_hint"
+                    android:textSize="@dimen/font_15" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Login Button -->
+        <TextView
+            android:id="@+id/login_submit"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/dp_24"
+            android:background="@drawable/chronomancer_button_primary"
+            android:text="@string/login"
+            android:textSize="@dimen/font_16"
+            android:textColor="@color/button_primary_text"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:elevation="4dp"
+            android:stateListAnimator="@null" />
+
+        <!-- Forgot Password & Register Links -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_24"
+            style="@style/MatchWrap">
+
+            <TextView
+                android:id="@+id/forget_password"
+                style="@style/WrapWrap"
+                android:text="@string/forget_password"
+                android:textColor="@color/white"
+                android:textSize="@dimen/font_14"
+                android:alpha="0.9" />
+
+            <TextView
+                android:id="@+id/register"
+                style="@style/WrapWrap"
+                android:layout_alignParentRight="true"
+                android:text="@string/register"
+                android:textColor="@color/white"
+                android:textSize="@dimen/font_14"
+                android:alpha="0.9" />
+
+            <TextView
+                android:id="@+id/swith_login"
+                android:visibility="gone"
+                style="@style/WrapWrap"
+                android:layout_alignParentRight="true"
+                android:text="@string/verification_code_login"
+                android:textColor="@color/white"
+                android:textSize="@dimen/font_14"
+                android:alpha="0.9" />
+        </RelativeLayout>
+
+        <!-- Privacy Checkbox (Hidden by default) -->
+        <LinearLayout
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_24"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            style="@style/MatchWrap">
+
+            <CheckBox
+                android:id="@+id/cb_privacy"
+                android:button="@drawable/select_members"
+                android:scaleX="0.7"
+                android:scaleY="0.7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAlignment="center"
+                android:textSize="@dimen/dp_12"
+                android:textColor="@color/white"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tv_privacy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/dp_5"
+                android:textSize="@dimen/font_12"
+                android:textColor="@color/white"
+                android:alpha="0.9"
+                android:text="sihfiuashf" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Footer Section -->
+    <LinearLayout
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/dp_24"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CHRONOMANCER"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:letterSpacing="0.02"
+            android:layout_marginBottom="@dimen/dp_8" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Copyright© CHRONOMANCER All Rights Reserved."
+            android:textSize="11sp"
+            android:textColor="@color/white"
+            android:alpha="0.75" />
+    </LinearLayout>
+
+</RelativeLayout>

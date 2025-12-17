@@ -1,0 +1,16 @@
+ARG JAVA_VERSION=17
+FROM openjdk:${JAVA_VERSION}-jdk-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY torocus-chat-service/target/torocus-chat-service.jar app.jar
+
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+
+EXPOSE 9100
+
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

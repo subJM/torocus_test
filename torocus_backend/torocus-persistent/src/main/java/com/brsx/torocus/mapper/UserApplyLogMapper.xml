@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserApplyLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserApplyLog" id="userApplyLogMap">
+        <result property="id" column="id"/>
+        <result property="type" column="type"/>
+        <result property="uid" column="uid"/>
+        <result property="fid" column="fid"/>
+        <result property="groupId" column="group_id"/>
+        <result property="note" column="note"/>
+        <result property="remark" column="remark"/>
+        <result property="status" column="status"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+    </resultMap>
+    <resultMap id="FriendApplyLogDtoMap" type="com.brsx.torocus.dto.FriendApplyLogDto" extends="userApplyLogMap">
+        <result property="headimgurl" column="headimgurl"/>
+        <result property="nickname" column="nickname"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <resultMap id="groupApplyLogMap" type="com.brsx.torocus.dto.GroupApplyLogDto" extends="userApplyLogMap">
+        <result property="headimgurl" column="headimgurl"/>
+        <result property="nickName" column="nickName"/>
+    </resultMap>
+
+    <sql id="_table">
+        user_apply_log
+	</sql>
+
+    <sql id="_fields">
+        id,type,uid,fid,group_id,note,remark,status,created,modifyed
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userApplyLogMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+            <if test="uid != null ">
+                AND uid = #{uid}
+            </if>
+            <if test="fid != null ">
+                AND fid = #{fid}
+            </if>
+            <if test="groupId != null ">
+                AND group_id = #{groupId}
+            </if>
+            <if test="note != null ">
+                AND note = #{note}
+            </if>
+            <if test="remark != null ">
+                AND remark = #{remark}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserApplyLog">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="uid != null ">
+                uid,
+            </if>
+            <if test="fid != null ">
+                fid,
+            </if>
+            <if test="groupId != null ">
+                group_id,
+            </if>
+            <if test="note != null ">
+                note,
+            </if>
+            <if test="remark != null ">
+                remark,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="uid != null ">
+                #{uid},
+            </if>
+            <if test="fid != null ">
+                #{fid},
+            </if>
+            <if test="groupId != null ">
+                #{groupId},
+            </if>
+            <if test="note != null ">
+                #{note},
+            </if>
+            <if test="remark != null ">
+                #{remark},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.UserApplyLog">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="uid != null ">
+                uid = #{uid},
+            </if>
+            <if test="fid != null ">
+                fid = #{fid},
+            </if>
+            <if test="groupId != null ">
+                group_id = #{groupId},
+            </if>
+            <if test="note != null ">
+                note = #{note},
+            </if>
+            <if test="remark != null ">
+                remark = #{remark},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="userApplyLogMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+    <select id="getApplyLog" resultMap="FriendApplyLogDtoMap">
+    SELECT
+        al.id,
+        al.uid,
+        al.fid,
+        al.group_id,
+        al.`status`,
+        al.remark,
+        al.type,
+        al.note,
+        al.created,
+        al.modifyed,
+        u.headimgurl,
+        u.nickname
+    FROM
+        user_apply_log al
+    LEFT JOIN
+        user u
+    ON
+        al.uid = u.id
+    WHERE
+        al.fid = #{userId}
+    AND
+        al.type = 0
+    ORDER BY
+        al.created desc
+    </select>
+    <select id="getFriendApplyForByMap" resultMap="userApplyLogMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        WHERE
+        uid = #{userId}
+        and
+        fid =#{fid}
+        and
+        type=0
+        and
+        `status`=0
+    </select>
+    <select id="selectNeedHandleApplyNumByUserId" resultType="java.lang.Integer">
+        select
+        count(id)
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="uid != null and '' != uid">
+                and fid = #{uid}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="type != null and '' != type">
+                and type = #{type}
+            </if>
+        </where>
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+
+    <select id="selectGroupApply" resultMap="userApplyLogMap">
+        SELECT
+            a.*,
+			b.headimgurl as headimgurl,
+			b.nickname as nickName
+        FROM
+            `user_apply_log` a INNER JOIN `user` b ON a.uid = b.id
+        WHERE
+            a.group_id = #{groupId}
+            AND a.type = #{type}
+        ORDER BY
+            a.`status` ASC,
+            a.created DESC
+    </select>
+</mapper>

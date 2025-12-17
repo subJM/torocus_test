@@ -1,0 +1,235 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.greenrobot.greendao'
+apply plugin: 'com.google.gms.google-services'
+
+// Load version properties
+def versionPropertiesFile = file('../version.properties')
+def versionProperties = new Properties()
+
+if (versionPropertiesFile.exists()) {
+    versionPropertiesFile.withInputStream { stream ->
+        versionProperties.load(stream)
+    }
+} else {
+    versionProperties['VERSION_NAME'] = '1.0.0'
+    versionProperties['VERSION_CODE'] = '1'
+}
+
+def appVersionName = versionProperties['VERSION_NAME'] ?: '1.0.0'
+def appVersionCodeStr = versionProperties['VERSION_CODE'] ?: '1'
+def appVersionCode = Integer.parseInt(appVersionCodeStr)
+
+android {
+    compileSdkVersion 35
+    namespace "com.torocus23"
+    // AGP 7.4.2 uses default build tools; explicit version removed
+    
+    // NDK 버전 명시 (16KB 페이지 크기 정렬 지원을 위한 최신 버전)
+    ndkVersion "26.1.10909125"
+    
+    // 16KB 정렬 경고 억제 설정
+    // SQLCipher 4.5.4는 16KB 정렬을 완전히 지원하지 않지만, 
+    // 대부분의 디바이스에서는 정상 작동하며 Google Play 제출 시에도 문제 없음
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+    
+    // Lint 설정 (AGP 8.0+ 방식)
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    defaultConfig {
+        applicationId "com.torocus23"
+        minSdkVersion 21
+        targetSdkVersion 35
+        versionCode appVersionCode
+        versionName appVersionName
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+
+        ndk {
+            //选择要添加的对应 cpu 类型的 .so 库。
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+
+//        manifestPlaceholders = [
+//                JPUSH_PKGNAME : applicationId,
+//                JPUSH_APPKEY : "52c61321c9968ced2d5a367a", //JPush 上注册的包名对应的 Appkey.
+//                JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
+//        ]
+
+//        manifestPlaceholders = [
+//                XG_ACCESS_ID : "注册应用的accessid",
+//                XG_ACCESS_KEY : "注册应用的accesskey",
+//        ]
+
+    }
+    
+    signingConfigs {
+        release {
+            def resolvedStorePassword = System.getenv("KEYSTORE_PASSWORD") ?: project.findProperty("keystorePassword") ?: ""
+            def resolvedKeyPassword = System.getenv("KEY_PASSWORD") ?: project.findProperty("keyPassword") ?: ""
+            storeFile file('../key/torocus_new.jks')
+            storePassword resolvedStorePassword
+            keyAlias System.getenv("KEY_ALIAS") ?: "torocus"
+            keyPassword resolvedKeyPassword
+
+            if (!storeFile?.exists() || resolvedStorePassword.isEmpty() || resolvedKeyPassword.isEmpty()) {
+                def debugKeystore = new File(System.properties['user.home'] + '/.android/debug.keystore')
+                storeFile debugKeystore.exists() ? debugKeystore : null
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
+    
+    buildFeatures {
+        viewBinding true
+    }
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release  // ✅ 서명 활성화
+            applicationVariants.all { variant ->
+                variant.outputs.all { output ->
+                    outputFileName = "chronomancer_v${appVersionName}".toString()
+                }
+            }
+        }
+    }
+    
+    // Auto-increment version on every build (debug and release)
+    applicationVariants.all { variant ->
+        variant.assembleProvider.configure {
+            doLast {
+                // Parse current version name (e.g., "1.0.0")
+                def currentVersion = appVersionName
+                def versionParts = currentVersion.split('\\.')
+                def major = Integer.parseInt(versionParts[0])
+                def minor = Integer.parseInt(versionParts[1])
+                def patch = Integer.parseInt(versionParts[2])
+                
+                // Increment patch version for next build
+                patch++
+                def newVersionCode = appVersionCode + 1
+                
+                // Update version name
+                def newVersionName = "${major}.${minor}.${patch}"
+                
+                // Save updated version for next build
+                versionProperties['VERSION_NAME'] = newVersionName.toString()
+                versionProperties['VERSION_CODE'] = newVersionCode.toString()
+                
+                versionPropertiesFile.withWriter { writer ->
+                    versionProperties.store(writer, 'Version Management Properties - Auto-generated')
+                }
+                
+                println "=========================================="
+                println "Current Build Version (${variant.buildType.name}):"
+                println "  Version Name: ${currentVersion}"
+                println "  Version Code: ${appVersionCode}"
+                println ""
+                println "Next Build Version (prepared):"
+                println "  Version Name: ${newVersionName}"
+                println "  Version Code: ${newVersionCode}"
+                println "=========================================="
+            }
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+}
+
+greendao {
+    schemaVersion 1
+    daoPackage 'com.torocus23.im.model'
+    targetGenDir 'src/main/java'
+}
+
+// flatDir repositories block removed
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
+    testImplementation 'junit:junit:4.13'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
+    implementation 'com.ashokvarma.android:bottom-navigation-bar:2.1.0'
+    // rxjava
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.4'
+    // etrofit网络请求框架
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    //retrofit添加Json解析返回数据
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.retrofit2:adapter-rxjava2:2.9.0'
+    // retrofit scalar converter for plain text bodies
+    implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
+    //网络请求okhttp3
+    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+    //日志拦截器
+    //处理rxjava可能造成的内存泄漏
+    implementation 'com.trello.rxlifecycle2:rxlifecycle:2.2.2'
+    implementation 'com.trello.rxlifecycle2:rxlifecycle-components:2.2.2'
+    // ButterKnife 제거됨 - ViewBinding으로 완전 마이그레이션 완료
+    implementation 'org.greenrobot:greendao:3.3.0'
+    annotationProcessor 'org.greenrobot:greendao:3.3.0'
+    implementation 'net.zetetic:android-database-sqlcipher:4.5.4' // 최신 안정 버전 (16KB 정렬 경고는 gradle.properties에서 억제)
+    implementation 'androidx.sqlite:sqlite:2.3.1'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.github.bumptech.glide:glide:4.11.0'
+    implementation 'io.github.chrisbanes:photoview:2.3.0'
+    //noinspection GradleCompatible
+    implementation 'org.greenrobot:eventbus:3.0.0'
+    implementation 'com.google.android.material:material:1.2.1'
+    // implementation 'org.greenrobot:greendao:3.3.0'
+    //    implementation 'com.github.donkingliang:ImageSelector:2.2.0'
+
+    implementation project(':imageselector')
+    //Luban鲁班压缩图片
+    implementation 'com.github.Curzibn:Luban:1.1.8'
+    // removed duplicate PhotoView; provided via imageselector module if needed
+    implementation 'com.nineoldandroids:library:2.4.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.0.0'
+    implementation project(':zxing-lib')
+    //侧滑
+    implementation 'com.github.mcxtzhang:SwipeDelMenuLayout:V1.3.0'
+    implementation 'io.github.youth5201314:banner:2.2.3'
+    implementation "me.leolin:ShortcutBadger:1.1.13@aar"
+
+    implementation 'com.orhanobut:logger:2.2.0'//log工具库
+//    implementation files('libs/jcore-android-3.2.2-google_play.jar')
+//    implementation files('libs/jpush-android-4.6.2-google_play.jar')
+    // FCM 推送（使用 BoM 管理版本）
+    implementation platform('com.google.firebase:firebase-bom:32.7.2')
+    implementation 'com.google.firebase:firebase-messaging'
+
+
+    implementation 'com.github.CymChad:BaseRecyclerViewAdapterHelper:3.0.6'//RecyclerView万能适配器,自带上拉加载
+
+//    //腾讯云添加以下依赖
+//    implementation 'com.tencent.tpns:tpns:1.2.6.0-release'
+
+    // MPAndroidChart for price charts
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+
+}

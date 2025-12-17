@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.HotWalletMapper">
+
+    <resultMap id="HotWalletResult" type="com.brsx.torocus.model.HotWallet">
+        <id column="id" property="id"/>
+        <result column="coin_type" property="coinType"/>
+        <result column="address" property="address"/>
+        <result column="public_key" property="publicKey"/>
+        <result column="private_key_encrypted" property="privateKeyEncrypted"/>
+        <result column="memo" property="memo"/>
+        <result column="balance" property="balance"/>
+        <result column="status" property="status"/>
+        <result column="created" property="created"/>
+        <result column="modified" property="modified"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, coin_type, address, public_key, private_key_encrypted, memo, balance, status, created, modified
+    </sql>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="HotWalletResult">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM hot_wallet
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByCoinType" parameterType="java.lang.String" resultMap="HotWalletResult">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM hot_wallet
+        WHERE coin_type = #{coinType}
+        LIMIT 1
+    </select>
+
+    <select id="selectAll" resultMap="HotWalletResult">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM hot_wallet
+        ORDER BY coin_type ASC
+    </select>
+
+    <insert id="insert" parameterType="com.brsx.torocus.model.HotWallet" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO hot_wallet
+        (coin_type, address, public_key, private_key_encrypted, memo, balance, status, created, modified)
+        VALUES
+        (#{coinType}, #{address}, #{publicKey}, #{privateKeyEncrypted}, #{memo}, #{balance}, #{status}, #{created}, #{modified})
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.HotWallet">
+        UPDATE hot_wallet
+        <set>
+            <if test="address != null">address = #{address},</if>
+            <if test="publicKey != null">public_key = #{publicKey},</if>
+            <if test="privateKeyEncrypted != null">private_key_encrypted = #{privateKeyEncrypted},</if>
+            <if test="memo != null">memo = #{memo},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="status != null">status = #{status},</if>
+            modified = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
+

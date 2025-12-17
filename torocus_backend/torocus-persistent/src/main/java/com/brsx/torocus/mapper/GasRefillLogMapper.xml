@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.GasRefillLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.brsx.torocus.model.GasRefillLog">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="user_id" jdbcType="BIGINT" property="userId" />
+        <result column="coin_type" jdbcType="VARCHAR" property="coinType" />
+        <result column="amount" jdbcType="DECIMAL" property="amount" />
+        <result column="from_address" jdbcType="VARCHAR" property="fromAddress" />
+        <result column="to_address" jdbcType="VARCHAR" property="toAddress" />
+        <result column="tx_hash" jdbcType="VARCHAR" property="txHash" />
+        <result column="status" jdbcType="VARCHAR" property="status" />
+        <result column="message" jdbcType="VARCHAR" property="message" />
+        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.brsx.torocus.model.GasRefillLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO gas_refill_log (
+            user_id, coin_type, amount, from_address, to_address, tx_hash, status, message
+        ) VALUES (
+            #{userId,jdbcType=BIGINT},
+            #{coinType,jdbcType=VARCHAR},
+            #{amount,jdbcType=DECIMAL},
+            #{fromAddress,jdbcType=VARCHAR},
+            #{toAddress,jdbcType=VARCHAR},
+            #{txHash,jdbcType=VARCHAR},
+            #{status,jdbcType=VARCHAR},
+            #{message,jdbcType=VARCHAR}
+        )
+    </insert>
+
+</mapper>
+

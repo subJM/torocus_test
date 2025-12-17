@@ -1,0 +1,4 @@
+# Docker 환경 설정
+spring:
+  profiles:
+    active: docker

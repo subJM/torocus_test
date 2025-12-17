@@ -1,0 +1,107 @@
+server:
+  port: 8060
+
+logging:
+  logging:
+    config: logback.xml
+  level:
+    root: info
+
+swagger:
+  enabled: true
+
+jdbc:
+  driver: com.mysql.jdbc.Driver
+  url: jdbc:mysql://rm-2vc00bi34120eqkz8uo.mysql.cn-chengdu.rds.aliyuncs.com/tororcus?useSSL=false&useUnicode=true&characterEncoding=UTF-8&serverTimezone=GMT%2B8
+  username: root
+  password: Tt123!@#
+  filters: stat
+  maxActive: 20
+  initialSize: 5
+  maxWait: 60000
+  minIdle: 1
+  timeBetweenEvictionRunsMillis: 60000
+  minEvictableIdleTimeMillis: 300000
+  testWhileIdle: true
+  testOnBorrow: true
+  testOnReturn: true
+  poolPreparedStatements: true
+  maxOpenPreparedStatements: 20
+  validationQuery: select 2 from dual
+
+spring:
+  cache:
+    ehcache:
+      config: classpath:ehcache-prod.xml
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  mail:
+    host: smtp.qq.com
+    username: xxxxxxxx@qq.com
+    password: xxxxxxx
+
+  messages:
+    basename: i18n/message
+
+  redis:
+    hostname: 47.108.255.87
+    port: 6379
+    database: 2
+    password: feiyu123
+
+file:
+    dir: /usr/local/nginx/html/
+
+pagehelper:
+  helperDialect: mysql
+  reasonable: false
+  supportMethodsArguments: true
+  params: count=countSql
+
+tencent:
+  sms:
+    appid: 1400299467
+    appkey: 5f1a49229026ad61a320587bb2a37522
+    nationcode: 86
+    defaultsign: 达革玛特
+
+    template:
+      defaultId: 505526
+      forgetId: 513322
+      paypwdId: 520210
+wx:
+  pay:
+    domain: api.mch.weixin.qq.com
+    appid: wx2f358fda456025d9
+    secretkey: torocus111223344F123flflFLfl8546522
+    mch_id: 1595599361
+    notify_url: http://api.app.daoyouka.com/openapi/wechat/paysuccess/notify
+
+czb:
+  pay_url:  https://open.czb365.com/redirection/todo
+  base_url: https://mcs.czb365.com/services/v3/
+  app_key: appm_api_h592658165
+  app_secret: 7cb0fb9efbdd2de3001fbca95df957aa
+  platform_type_value: 92658165
+
+aliyun:
+  sms:
+    domain: dysmsapi.aliyuncs.com
+    accessKeyId: ${ALIYUN_ACCESS_KEY_ID:}
+    accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    signName: 油主人
+    regionId: cn-hangzhou
+    template:
+      code: SMS_192305145
+
+alipay:
+  notify_url: http://api.app.daoyouka.com/openapi/alipay/paysuccess/notify
+
+
+jpush:
+  domain: https://api.verification.jpush.cn/v1/web/loginTokenVerify
+  accessKey: 4406b44a9c77e751e6530a68
+  accessKeySecret: 491aca779b73f80cccba8e64
+

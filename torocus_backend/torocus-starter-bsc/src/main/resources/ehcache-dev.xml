@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache>
+
+    <diskStore path="d:/ehcache"/>
+    <defaultCache
+            eternal="false"
+            maxElementsInMemory="1000"
+            overflowToDisk="false"
+            diskPersistent="false"
+            timeToIdleSeconds="0"
+            timeToLiveSeconds="3600"
+            memoryStoreEvictionPolicy="LRU"/>
+
+    <!-- 群信息缓存 -->
+    <cache name="group_info"
+           eternal="true"
+           maxElementsInMemory="1"
+           overflowToDisk="true"
+           diskPersistent="true"
+           timeToIdleSeconds="0"
+           timeToLiveSeconds="3600"
+           maxElementsOnDisk="0"
+           memoryStoreEvictionPolicy="LRU">
+    </cache>
+
+
+</ehcache>

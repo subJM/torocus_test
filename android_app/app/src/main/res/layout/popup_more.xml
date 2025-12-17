@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/chat_pop_bg_shadow"
+    android:orientation="vertical">
+
+    <Button
+        android:id="@+id/btn_create_group"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:drawableLeft="@mipmap/chat_pop_group_chat"
+        android:drawablePadding="@dimen/dp_10"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingRight="@dimen/dp_16"
+        android:gravity="center_vertical"
+        android:background="@drawable/chat_pop_menu_item_bg"
+        android:text="@string/start_group_chat"
+        android:textColor="@color/text_title"
+        android:textSize="@dimen/font_14"
+        android:textStyle="normal" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginLeft="@dimen/dp_16"
+        android:layout_marginRight="@dimen/dp_16"
+        android:background="@color/divider_line"/>
+
+    <Button
+        android:id="@+id/btn_add_friends"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:drawableLeft="@mipmap/chat_pop_add_friend"
+        android:drawablePadding="@dimen/dp_10"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingRight="@dimen/dp_16"
+        android:gravity="center_vertical"
+        android:background="@drawable/chat_pop_menu_item_bg"
+        android:text="@string/add_friends"
+        android:textColor="@color/text_title"
+        android:textSize="@dimen/font_14"
+        android:textStyle="normal" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginLeft="@dimen/dp_16"
+        android:layout_marginRight="@dimen/dp_16"
+        android:background="@color/divider_line"/>
+    <Button
+        android:id="@+id/btn_scan"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:drawableLeft="@mipmap/chat_pop_scan"
+        android:drawablePadding="@dimen/dp_10"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingRight="@dimen/dp_16"
+        android:gravity="center_vertical"
+        android:background="@drawable/chat_pop_menu_item_bg"
+        android:text="@string/scan"
+        android:textColor="@color/text_title"
+        android:textSize="@dimen/font_14"
+        android:textStyle="normal" />
+
+</LinearLayout>

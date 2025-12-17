@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================ -->
+    <!-- Light Theme -->
+    <!-- ============================================ -->
+    <style name="Theme.Chronomancer" parent="AppTheme">
+        <!-- Additional theme customizations can go here -->
+    </style>
+
+    <!-- ============================================ -->
+    <!-- Dark Theme -->
+    <!-- ============================================ -->
+    <style name="Theme.Chronomancer.Dark" parent="AppTheme.Dark">
+        <!-- Additional dark theme customizations can go here -->
+    </style>
+</resources>
+

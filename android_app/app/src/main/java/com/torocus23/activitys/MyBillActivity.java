@@ -1,0 +1,143 @@
+package com.torocus23.activitys;
+
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import com.torocus23.R;
+import com.torocus23.adapter.BillAdapter;
+import com.torocus23.base.BaseActivity;
+import com.torocus23.model.BaseInfo;
+import com.torocus23.model.BillBean;
+import com.torocus23.network.BaseObserver;
+import com.torocus23.network.RetrofitManager;
+import com.torocus23.network.RxHelper;
+import com.torocus23.util.LogoutUtils;
+import com.torocus23.util.ShareUtils;
+import com.torocus23.databinding.ActivityMyBillBinding;
+
+/**
+ * 我的账单
+ */
+public class MyBillActivity extends BaseActivity {
+    private ActivityMyBillBinding binding;
+
+    private BillAdapter adapter;
+    private LinearLayoutManager layoutManager;
+    private int pageNo = 1,pageSize =20,totalCount;
+    private boolean isHaveData;
+    
+    @Override
+    public int bindLayout() {
+        return 0; // ViewBinding 사용 시 0 반환
+    }
+    
+    @Override
+    protected void onCreate(android.os.Bundle savedInstanceState) {
+        binding = ActivityMyBillBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        mContext = this;
+        super.onCreate(savedInstanceState); // BaseActivity의 onCreate 호출
+    }
+
+    @Override
+    public void initData() {
+        setStatusBar(STATUSBAR_COLOR);
+        binding.titleLayout.title.setText(getResources().getString(R.string.my_bill));
+
+        layoutManager = new LinearLayoutManager(this);
+        binding.rv.setLayoutManager(layoutManager);
+        adapter = new BillAdapter(this);
+        binding.rv.setAdapter(adapter);
+
+        binding.refreshLayout.setColorSchemeResources(R.color.colorPrimary);
+
+        binding.refreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                adapter.clearData();
+                pageNo = 1;
+                getData();
+            }
+        });
+
+
+        binding.rv.setOnScrollListener(new RecyclerView.OnScrollListener() {
+            //用来标记是否正在向最后一个滑动
+            boolean isSlidingToLast = false;
+
+            @Override
+            public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                LinearLayoutManager manager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                // 当不滚动时
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    //获取最后一个完全显示的ItemPosition
+                    int lastVisibleItem = manager.findLastCompletelyVisibleItemPosition();
+                    int totalItemCount = manager.getItemCount();
+
+                    // 判断是否滚动到底部，并且是向右滚动
+                    if (lastVisibleItem == (totalItemCount - 1) && isSlidingToLast) {
+                        //加载更多功能的代码
+                        if (isHaveData) {
+                            pageNo ++;
+                            getData();
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                //dx用来判断横向滑动方向，dy用来判断纵向滑动方向
+                //dx>0:向右滑动,dx<0:向左滑动
+                //dy>0:向下滑动,dy<0:向上滑动
+                if (dy > 0) {
+                    //大于0表示正在向右滚动
+                    isSlidingToLast = true;
+                } else {
+                    //小于等于0表示停止或向左滚动
+                    isSlidingToLast = false;
+                }
+            }
+        });
+
+        getData();
+        setupClickListeners();
+    }
+    
+    private void setupClickListeners() {
+        binding.titleLayout.back.setOnClickListener(v -> finish());
+    }
+
+    private void getData(){
+        showLoading(getResources().getString(R.string.loading));
+        RetrofitManager.getApiService().getBill(pageNo,pageSize, ShareUtils.getString(this,"sessionId",""))
+                .compose(RxHelper.observableIO2Main(this))
+                .subscribe(new BaseObserver<BillBean>(this) {
+                    @Override
+                    public void onSuccess(BaseInfo<BillBean> baseInfo) {
+                        binding.refreshLayout.setRefreshing(false);
+                        if(baseInfo.getData() != null){
+                            totalCount = baseInfo.getData().getTotal();
+                            adapter.addData(baseInfo.getData().getList());
+                        }
+                        hideLoading();
+                    }
+
+                    @Override
+                    public void onFailure(int code, String errorMsg) {
+                        hideLoading();
+                        if(code == 401){
+                            LogoutUtils.logout(MyBillActivity.this);
+                        }else{
+                            showShortToast(errorMsg);
+                        }
+
+                    }
+                });
+    }
+}

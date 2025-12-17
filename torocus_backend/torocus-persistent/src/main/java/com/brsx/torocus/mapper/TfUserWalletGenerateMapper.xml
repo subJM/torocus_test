@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.TfUserWalletGenerateMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+
+    <sql id="_table">
+        tf_user_wallet_generate
+	</sql>
+
+    <sql id="_fields">
+        id,create_time,update_time,vaild,bit_name,address,public_key,private_key,password,name,words,create_by,update_by
+	</sql>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.TfUserWalletGenerate">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null ">
+                user_id,
+            </if>
+            <if test="createTime != null ">
+                create_time,
+            </if>
+            <if test="updateTime != null ">
+                update_time,
+            </if>
+            <if test="vaild != null ">
+                vaild,
+            </if>
+            <if test="bitName != null ">
+                bit_name,
+            </if>
+            <if test="address != null ">
+                address,
+            </if>
+            <if test="publicKey != null ">
+                public_key,
+            </if>
+            <if test="privateKey != null ">
+                private_key,
+            </if>
+            <if test="password != null ">
+                password,
+            </if>
+            <if test="name != null ">
+                name,
+            </if>
+            <if test="words != null ">
+                words,
+            </if>
+            <if test="createBy != null ">
+                create_by,
+            </if>
+            <if test="updateBy != null ">
+                words,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null ">
+                #{userId},
+            </if>
+            <if test="createTime != null ">
+                #{createTime},
+            </if>
+            <if test="updateTime != null ">
+                #{updateTime},
+            </if>
+            <if test="vaild != null ">
+                #{vaild},
+            </if>
+            <if test="bitName != null ">
+                #{bitName},
+            </if>
+            <if test="address != null ">
+                #{address},
+            </if>
+            <if test="publicKey != null ">
+                #{publicKey},
+            </if>
+            <if test="privateKey != null ">
+                #{privateKey},
+            </if>
+            <if test="password != null ">
+                #{password},
+            </if>
+            <if test="name != null ">
+                #{name},
+            </if>
+            <if test="words != null ">
+                #{words},
+            </if>
+            <if test="createBy != null ">
+                #{createBy},
+            </if>
+            <if test="updateBy != null ">
+                #{updateBy},
+            </if>
+
+        </trim>
+    </insert>
+
+    <insert id="createWallet" parameterType="com.brsx.torocus.model.CgUserWallet">
+        INSERT INTO  cg_user_wallet (uid,chain_type,token_symbol,token_address,token_publickey,token_privatekey,user_type,wallet_balance,create_time,update_time)
+        values ( #{uid}, #{chainType}, #{tokenSymbol}, #{tokenAddress}, #{tokenPublickey}, #{tokenPrivatekey}, #{userType}, #{walletBalance} ,#{createTime} ,#{updateTime} )
+    </insert>
+    <insert id="createAssets" parameterType="com.brsx.torocus.model.CgUserAssets">
+        INSERT INTO  cg_user_assets (user_id,record_usdt,freeze_usdt,iap_recharge_amount,coin_type,create_time)
+        values ( #{userId}, #{recordUsdt}, #{freezeUsdt}, #{iapRechargeAmount}, #{coinType}, #{createTime})
+    </insert>
+</mapper>

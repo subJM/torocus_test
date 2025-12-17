@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>TOROCUS Invite</title>
+  <style>
+    :root{
+      --bg-dark:#0f172a;
+      --bg-light:#172554;
+      --primary:#ff944d;
+      --accent:#ffe7d6;
+      --text:#0f172a;
+      --muted:#64748b;
+    }
+    *{box-sizing:border-box;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 16px;
+      background:radial-gradient(circle at 10% 20%,#1f2937 0%,#0f172a 55%,#020617 100%);
+      color:#fff;
+    }
+    .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:24px;}
+    .hero{
+      background:linear-gradient(135deg,rgba(255,228,215,.22),rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:28px;
+      padding:32px;
+      backdrop-filter:blur(18px);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,148,77,.18);
+      bottom:-100px;right:-60px;filter:blur(0.5px);
+    }
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.6);border:1px solid rgba(255,255,255,.2);font-size:12px;letter-spacing:1px;font-weight:600;text-transform:uppercase;margin-bottom:18px;color:#f8fafc;}
+    .hero h1{font-size:28px;margin:0 0 12px;font-weight:800;line-height:1.25;color:#f8fafc;}
+    .hero p{margin:0;color:rgba(226,232,240,.85);max-width:520px;font-size:15px;line-height:1.6;}
+
+    .card{
+      background:#fff;
+      border-radius:26px;
+      padding:28px;
+      color:var(--text);
+      box-shadow:0 24px 60px -24px rgba(15,23,42,.55);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .code-pill{display:inline-flex;align-items:center;gap:10px;background:var(--accent);padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--primary);text-transform:uppercase;letter-spacing:1px;width:max-content;}
+    .code{font-size:46px;font-weight:800;letter-spacing:6px;color:#1e293b;margin:4px 0 0;}
+    .meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;}
+    .meta span{display:inline-flex;align-items:center;gap:6px;}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px;}
+    .input{
+      flex:1;min-width:220px;padding:14px 16px;border-radius:16px;border:1px solid rgba(148,163,184,.35);
+      background:#f8fafc;font-size:14px;color:#0f172a;font-weight:500;
+    }
+    .actions{display:flex;gap:10px;}
+    button{
+      border:0;cursor:pointer;border-radius:14px;padding:14px 18px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;
+      transition:transform .15s ease, box-shadow .2s ease;
+    }
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 16px 32px -18px rgba(255,148,77,.7);}
+    .btn-secondary{background:#0f172a;color:#fff;box-shadow:0 16px 32px -18px rgba(15,23,42,.65);}
+    button:active{transform:translateY(1px);}
+
+    .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;}
+    .perk{
+      background:rgba(15,23,42,.35);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:20px;
+      backdrop-filter:blur(10px);
+    }
+    .perk h3{margin:12px 0 6px;font-size:16px;color:#f8fafc;}
+    .perk p{margin:0;font-size:13px;color:rgba(226,232,240,.75);line-height:1.6;}
+    .perk .icon{width:38px;height:38px;border-radius:12px;background:rgba(255,148,77,.18);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:18px;}
+
+    footer{text-align:center;color:rgba(248,250,252,.45);font-size:12px;margin-top:12px;letter-spacing:2px;}
+
+    @media (max-width:620px){
+      .hero{padding:26px;}
+      .hero h1{font-size:24px;}
+      .card{padding:24px;border-radius:22px;}
+      .code{font-size:40px;letter-spacing:4px;}
+      button{flex:1;justify-content:center;}
+      .actions{width:100%;}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">TOROCUS · <span id="t-lang">KO</span></div>
+      <h1 id="t-title">친구 초대하고 더 많은 보상을 받으세요</h1>
+      <p id="t-sub">추천 코드를 공유하면 신규 회원과 함께 다양한 리워드를 즐길 수 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="code-pill" id="t-label">나의 추천코드</div>
+      <div class="code" id="code">----</div>
+      <div class="meta">
+        <span id="t-desc">아래 초대 링크를 복사해 친구에게 전달하세요.</span>
+      </div>
+      <div class="cta">
+        <input id="link" class="input" readonly>
+        <div class="actions">
+          <button class="btn-primary" onclick="copyText()" id="t-copy">📋 복사하기</button>
+          <button class="btn-secondary" onclick="share()" id="t-share">🚀 공유하기</button>
+        </div>
+      </div>
+      <small class="meta" id="t-tips">복사가 되지 않으면 입력창을 길게 눌러 전체 선택 후 복사하세요.</small>
+    </section>
+
+    <section class="perks">
+      <article class="perk">
+        <div class="icon">💎</div>
+        <h3 id="perk-1-title">즉시 리워드</h3>
+        <p id="perk-1-desc">친구가 가입하면 서로에게 리워드가 적립됩니다. 빠르게 혜택을 받아보세요.</p>
+      </article>
+      <article class="perk">
+        <div class="icon">🤝</div>
+        <h3 id="perk-2-title">무제한 초대</h3>
+        <p id="perk-2-desc">초대 횟수에 제한이 없습니다. 많은 친구를 초대할수록 더 큰 보상이 기다립니다.</p>
+      </article>
+      <article class="perk">
+        <div class="icon">📈</div>
+        <h3 id="perk-3-title">성장 클럽</h3>
+        <p id="perk-3-desc">추천 네트워크를 통해 TOROCUS의 최신 서비스와 이벤트를 가장 먼저 만나보세요.</p>
+      </article>
+    </section>
+
+    <footer>© TOROCUS</footer>
+  </main>
+
+  <script>
+    const qs = new URLSearchParams(location.search);
+    const code = (qs.get('inviteCode') || '').trim();
+    const lang = (qs.get('language') || 'ko').toLowerCase();
+    const link = location.origin + '/openapi/user/auth?inviteCode=' + encodeURIComponent(code);
+
+    document.getElementById('code').textContent = code || '----';
+    document.getElementById('link').value = link;
+    document.getElementById('t-lang').textContent = lang.toUpperCase();
+
+    const dict = {
+      'ko': {
+        title: '친구 초대하고 더 많은 보상을 받으세요',
+        subtitle: '추천 코드를 공유하면 신규 회원과 함께 다양한 리워드를 즐길 수 있습니다.',
+        label: '나의 추천코드',
+        desc: '아래 초대 링크를 복사해 친구에게 전달하세요.',
+        copy: '📋 복사하기',
+        share: '🚀 공유하기',
+        tips: '복사가 되지 않으면 입력창을 길게 눌러 전체 선택 후 복사하세요.',
+        perk1: ['즉시 리워드', '친구가 가입하면 서로에게 리워드가 적립됩니다. 빠르게 혜택을 받아보세요.'],
+        perk2: ['무제한 초대', '초대 횟수에 제한이 없습니다. 많은 친구를 초대할수록 더 큰 보상이 기다립니다.'],
+        perk3: ['성장 클럽', '추천 네트워크를 통해 TOROCUS의 최신 서비스와 이벤트를 가장 먼저 만나보세요.']
+      },
+      'zh-cn': {
+        title: '立即分享邀请码，与好友一起获得奖励',
+        subtitle: '分享专属链接给好友，双方都能领取丰厚好礼。',
+        label: '我的邀请码',
+        desc: '复制以下链接并发送给好友。',
+        copy: '📋 复制链接',
+        share: '🚀 分享好友',
+        tips: '若无法自动复制，请长按输入框后手动复制。',
+        perk1: ['立即奖励', '好友注册即可双方同享奖励，轻松累积收益。'],
+        perk2: ['无限邀请', '邀请人数不设限，分享越多，奖励越多。'],
+        perk3: ['成长社群', '第一时间掌握 TOROCUS 最新活动与福利。']
+      },
+      'en': {
+        title: 'Invite friends, unlock more rewards',
+        subtitle: 'Share your unique link and earn exclusive bonuses together.',
+        label: 'Your invite code',
+        desc: 'Copy the referral link below and send it to your friends.',
+        copy: '📋 Copy link',
+        share: '🚀 Share now',
+        tips: 'If copy does not work, long press the field to select and copy manually.',
+        perk1: ['Instant rewards', 'Both you and your friend receive bonuses right after sign-up.'],
+        perk2: ['No limits', 'Invite as many friends as you like and boost your earnings.'],
+        perk3: ['Growth club', 'Be the first to explore TOROCUS updates, events and exclusive perks.']
+      }
+    };
+
+    const copy = dict[lang] || dict['ko'];
+    document.getElementById('t-title').textContent = copy.title;
+    document.getElementById('t-sub').textContent = copy.subtitle;
+    document.getElementById('t-label').textContent = copy.label;
+    document.getElementById('t-desc').textContent = copy.desc;
+    document.getElementById('t-copy').textContent = copy.copy;
+    document.getElementById('t-share').textContent = copy.share;
+    document.getElementById('t-tips').textContent = copy.tips;
+    document.getElementById('perk-1-title').textContent = copy.perk1[0];
+    document.getElementById('perk-1-desc').textContent = copy.perk1[1];
+    document.getElementById('perk-2-title').textContent = copy.perk2[0];
+    document.getElementById('perk-2-desc').textContent = copy.perk2[1];
+    document.getElementById('perk-3-title').textContent = copy.perk3[0];
+    document.getElementById('perk-3-desc').textContent = copy.perk3[1];
+
+    function copyText(){
+      const input = document.getElementById('link');
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try{
+        document.execCommand('copy');
+        animate(document.getElementById('t-copy'));
+      }catch(e){
+        alert('Copy failed, please select manually.');
+      }
+    }
+
+    function share(){
+      animate(document.getElementById('t-share'));
+      if(navigator.share){
+        navigator.share({title:'TOROCUS',text:copy.title,url:link}).catch(()=>{});
+      }else{
+        copyText();
+      }
+    }
+
+    function animate(btn){
+      btn.style.transform='scale(.97)';
+      setTimeout(()=>btn.style.transform='scale(1)',160);
+    }
+  </script>
+</body>
+</html>
+
+

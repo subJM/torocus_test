@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CHRONOMANCER</string>
+    <string name="chinese">chinese</string>
+    <string name="english">english</string>
+    <string name="korean">korean</string>
+    <string name="chat">chat</string>
+
+    <string name="register">Sign Up</string>
+    <string name="register_subtitle">Create your account</string>
+    <string name="pelase_input_phone_or_email">phone</string>
+    <string name="please_input_email">Enter your email address</string>
+    <string name="please_input_valid_email">Please enter a valid email address</string>
+    <string name="verification_code_sent">Verification code has been sent</string>
+    <string name="emailSendFailed">Failed to send email</string>
+    <string name="pelase_input_password">password</string>
+    <string name="pelase_input_verification_code">verification code</string>
+    <string name="get_verification_code">Get Code</string>
+    <string name="login">login</string>
+    <string name="verification_code_login">code login</string>
+    <string name="forget_password">Reset Password</string>
+    <string name="forget_password_subtitle">Enter your information to reset</string>
+    <string name="the_password_consists_of_8_16_letters_and_numbers">the password consists of 8-16 letters and numbers</string>
+    <string name="password_login">account login</string>
+    <string name="set_password">set password</string>
+    <string name="confirm_passwords">confirm_password</string>
+    <string name="set_new_password">Set New Password</string>
+    <string name="confirm_password">Confirm New Password</string>
+    <string name="confirm">Confirm</string>
+    <string name="pelase_input_nickname">nickname</string>
+    <string name="complete">complete</string>
+    <string name="male">male</string>
+    <string name="female">female</string>
+    <string name="news">news</string>
+    <string name="back">Back</string>
+    <string name="more">More</string>
+    <string name="direct_chat_subtitle">Direct message</string>
+    <string name="group_member_count">%1$d members</string>
+    <string name="address_book">contact</string>
+    <string name="game">game</string>
+    <string name="assets">assets</string>
+    <string name="mine">mine</string>
+    <string name="editing_materials">Edit Profile</string>
+    <string name="copy">copy</string>
+    <string name="my_wallet">my wallet</string>
+    <string name="my_bill">My Gifts</string>
+    <string name="feedback">Send Feedback</string>
+    <string name="set">Settings</string>
+    <string name="logout">Logout</string>
+    <string name="new_friends">new friend</string>
+    <string name="start_group_chat">start talk</string>
+    <string name="add_friends">add friend</string>
+    <string name="group">group chat</string>
+    <string name="add_contact">Add to address book</string>
+    <string name="send_msg">send a message</string>
+    <string name="scan">scan</string>
+    <string name="save">save</string>
+    <string name="personal_info">personal information</string>
+    <string name="loading">loading</string>
+    <string name="modify_login_password">Change Login Password</string>
+    <string name="set_pay_password">Set Payment Password</string>
+    <string name="modify_pay_password">Change Payment Password</string>
+    <string name="more_language">Language</string>
+    <string name="user_agreement">User Agreement</string>
+    <string name="clear_cache">Clear Cache</string>
+    <string name="version_update">Version Update</string>
+    <string name="search">search</string>
+    <string name="pelase_input_friend_id">Please enter friend ID</string>
+    <string name="search_contact">search contacts：</string>
+    <string name="my_qr_code">my qr code</string>
+    <string name="permission_camera">Please go to the permission center to open the camera access of this app</string>
+    <string name="permission_external_storage">Please go to the permission center to open the camera access of this app</string>
+    <string name="set_thunder_value">setting thunder value</string>
+    <string name="send_red_envelopes">hand out red envelopes</string>
+    <string name="envelopes_integral">red envelopesTorocus</string>
+    <string name="luck_envelopes">currently, it is a lucky red packet. switch to<font color='#2C93FF'>ordinary red envelope</font></string>
+    <string name="normal_envelopes">the current is a normal red packet. switch to<font color='#2C93FF'>lucky red envelope </font></string>
+    <string name="luck_red_envelopes">lucky red envelope</string>
+    <string name="normal_red_envelopes">ordinary red envelope</string>
+    <string name="envelopes_num">number of red packets</string>
+    <string name="thunder_value">thunder value</string>
+    <string name="leaving_message">Leaving a message</string>
+    <string name="integral">CHRONOMANCER</string>
+    <string name="score_into_red_envelope">stopper CHRONOMANCER red envelope</string>
+    <string name="refund_24h">the red envelope will be returned in 24 hours</string>
+    <string name="refund_half">the red envelope will be returned in 30 minutes</string>
+    <string name="dialog_redpackage_24_tip">the red envelope has lasted more than 24 hours. If it has been claimed, it can be viewed in my balance</string>
+    <string name="dialog_redpackage_half_tip">the red envelope has been more than 30 minutes. If it has been claimed, it can be viewed in my balance</string>
+
+    <string name="congratulations_on_becoming_rich_and_lucky">congratulations on becoming rich and lucky！</string>
+    <string name="please_set_thunder_value">please set thunder value</string>
+    <string name="please_intput_integral">please input red envelope Torocus</string>
+    <string name="please_intput_red_num">please input the number of red packets</string>
+
+    <string name="cancel">cancel</string>
+    <string name="scan_friend_qr_code">scan friends QR code</string>
+    <string name="friend_sign">a little cute from the mysterious universe</string>
+    <string name="modify_note">modification remarks</string>
+    <string name="delete_friend">delete friend</string>
+    <string name="delete">delete</string>
+    <string name="recommend_to_friends">recommend_to_friends</string>
+    <string name="withdrawal_details">withdrawal details</string>
+    <string name="modify_singleture">change personal signature</string>
+    <string name="singleture">personal signature</string>
+    <string name="age">age</string>
+    <string name="sex">sex</string>
+    <string name="nickname">nickname</string>
+    <string name="head">head portrait</string>
+    <string name="phone_or_email">phone</string>
+    <string name="monday">monday</string>
+    <string name="tuesday">tuesday</string>
+    <string name="wednesday">wednesday</string>
+    <string name="thursday">thursday</string>
+    <string name="friday">friday</string>
+    <string name="saturday">saturday</string>
+    <string name="sunday">sunday</string>
+    <string name="just">just</string>
+    <string name="minutes_ago">minutes ago</string>
+    <string name="hour_ago">hours ago</string>
+    <string name="yesterday">yesterday</string>
+    <string name="before_dawn">before dawn</string>
+    <string name="morning">morning</string>
+    <string name="noon">noon</string>
+    <string name="afternoon">afternoon</string>
+    <string name="night">night</string>
+
+
+    <string name="chat_details">chat details</string>
+    <string name="group_name">group chat name</string>
+    <string name="group_nickname">my nickname in this group</string>
+    <string name="group_qr">group QR code</string>
+    <string name="details_of_red_envelope_odds">details of red envelope odds</string>
+    <string name="group_announcement">group announcement</string>
+    <string name="group_management">group management</string>
+    <string name="group_manager">group administrator</string>
+    <string name="group_apply">group application</string>
+    <string name="complaint">complaint</string>
+    <string name="all_members">all members</string>
+    <string name="red_package_odds">details of red envelope odds</string>
+    <string name="message_silence">message silence</string>
+    <string name="delete_quit">Delete and exit</string>
+    <string name="quit">exit</string>
+    <string name="complaint_reason">description of complaint reason</string>
+    <string name="complaint_tip">please describe the content of the complaint (no more than 100 words)</string>
+    <string name="select_contact">select contact</string>
+    <string name="sure">determine</string>
+    <string name="not_set">not set</string>
+    <string name="group_leader">group leader</string>
+    <string name="manager">administrators</string>
+    <string name="group_name_tip">The name is limited to 15 characters.</string>
+    <string name="group_set_nickname">set your nickname in the group. this nickname will only be displayed in this group</string>
+    <string name="modify_group_name">modify group name</string>
+    <string name="scan_tip">use CHRONOMANCER to scan the QR code above and add me</string>
+    <string name="save_to_album">save to album</string>
+    <string name="package_set">setting of single lightning</string>
+    <string name="odds_tip">Tip: the odds ratio is</string>
+    <string name="odds">odds：</string>
+    <string name="times">times</string>
+    <string name="group_number">group chat</string>
+    <string name="group_manager_set">group administrator settings</string>
+    <string name="group_manager_transfer">group management right transfer</string>
+    <string name="turn_on_group_authentication">do you want to turn on group authentication</string>
+    <string name="people">people</string>
+    <string name="group_transfer">ransfer the possession of</string>
+    <string name="transfer">Transfer</string>
+    <string name="lose_leader">after that, you will lose your status as the leader of the group</string>
+    <string name="add_manager">add administrator</string>
+    <string name="group_notice_tip">all members will be notified after publishing</string>
+    <string name="balance">balance</string>
+    <string name="apply_list">application List</string>
+    <string name="please_input_pay_password">please enter the payment password</string>
+    <string name="dailog_pay_password">please enter the payment password</string>
+    <string name="forget_pay_password">forget to pay password？</string>
+    <string name="set_success">setup succeeded</string>
+    <string name="modify_success">modification succeeded</string>
+    <string name="send_redpackets_remark">congratulations on becoming rich and lucky！</string>
+    <string name="check_redpackets">view red envelope</string>
+    <string name="odds_redpackets">lei red envelopes</string>
+    <string name="redpackets">red envelopes</string>
+
+    <string name="image">[picture]</string>
+    <string name="voice">[voice]</string>
+    <string name="red_packets">[red envelopes]</string>
+    <string name="red_packets_wait">unclaimed</string>
+    <string name="red_packets_receive">received</string>
+    <string name="red_packets_expire">expired, return to account</string>
+
+    <string name="click_here_input_font">type text here</string>
+
+    <string name="game_xxl">xiaoxiaole</string>
+    <string name="game_tetris">tetris</string>
+    <string name="game_cq">fingerGuessing</string>
+    <string name="game_fb">Darts</string>
+
+    <string name="group_dismiss">the group has been disbanded</string>
+    <string name="you_are_no_longer_in_the_group">you are no longer in the group</string>
+    <string name="uploading">uploading...</string>
+
+
+    <string name="release_end_slide_up_cancel">release end, slide up to cancel sending</string>
+    <string name="hold_to_talk">hold to talk</string>
+    <string name="rmb">element</string>
+    <string name="recharge">recharge</string>
+    <string name="with_coin">withdraw money</string>
+    <string name="bit_with">recharge</string>
+    <string name="reminder">reminder</string>
+
+    <string name="red_envelope_received">the red envelope has been received</string>
+    <string name="compensate_for">compensate for</string>
+    <string name="red_envelopes_num">red envelopes in total</string>
+    <string name="red_envelopes_details">red envelope details</string>
+    <string name="deposit_game">my bonus</string>
+    <string name="wait_jion">waiting to join</string>
+    <string name="refuse">refuse</string>
+    <string name="refused">rejected</string>
+    <string name="pass">adopt</string>
+    <string name="passed">passed</string>
+    <string name="invite_jion_group">invite you to join the group</string>
+    <string name="apply_jion_group">apply to join the group</string>
+    <string name="all_withdrawal">full withdrawal</string>
+    <string name="withdrawal_num">withdrawal amount</string>
+    <string name="withdrawal_address">withdrawal address</string>
+    <string name="enter_or_long_press_the_paste_address">enter or long press the paste address</string>
+    <string name="transaction_display">display in transaction details only</string>
+    <string name="remark_optional"> remarks (optional)</string>
+    <string name="confirm_withdrawal"> confirm withdrawal</string>
+    <string name="transfer_min_amount"> the minimum transfer out amount is</string>
+    <string name="service_charge"> service charge：</string>
+    <string name="total_asset"> total assets</string>
+    <string name="my_bit"> my currency</string>
+    <string name="following_address"> import to the following address completed</string>
+
+    <string name="assets_tip1"> Please do not deposit other digital assets other than %1$s into the above address, which may cause permanent loss of assets. In order to remit money to the above address, all nodes should consult. The minimum amount of remittance is %2$s %3$s</string>
+    <string name="bit_tip"> Please do not deposit other digital assets other than %1$s into the above address, which may cause permanent loss of assets. In order to remit money to the above address, all nodes should consult. </string>
+    <string name="assets_tip2">the minimum transfer out amount is: %1$s %2$s</string>
+    <string name="usdt_tip">Note: the withdrawal address must be erc20,the minimum transfer out amount is: %1$s %2$s</string>
+    <string name="permission_modification"> only the group leader can modify it</string>
+    <string name="i_am"> I am</string>
+    <string name="apply_add_friend"> ，apply to add you as a friend</string>
+    <string name="exit_app"> press again to exit the app</string>
+    <string name="accept"> accept</string>
+    <string name="my"> I</string>
+    <string name="wait_accept_invitation"> wait for the other party to accept the invitation</string>
+    <string name="progressing"> progress</string>
+    <string name="friend_refused"> the other party has refused</string>
+    <string name="invite_you_to_play_together"> invite you to play together</string>
+
+    <string name="voice_tip"> tips</string>
+    <string name="set_voice_permissions"> please turn on permissions in settings</string>
+    <string name="go_set"> setting</string>
+    <string name="sent_you_a_red_envelope">sent you a red envelope</string>
+    <string name="group_real_tips">After opening, you can join the group chat only after the administrator is consent. At the same time, scanning QR code into the group will be disabled.</string>
+    <string name="jion">jion</string>
+    <string name="my_game">My Games</string>
+    <string name="my_earnings">My Earnings</string>
+    <string name="share">share</string>
+    <string name="copy_link_succeeded">copy link succeeded</string>
+
+    <string name="no_memory_card">No memory card, unable to update application!</string>
+    <string name="new_version">New Version Available</string>
+    <string name="update_now">Update</string>
+    <string name="update_cancel">Cancel</string>
+    <string name="downloading">Downloading...</string>
+
+    <string name="mobile_contact">mobile contact</string>
+
+    <string name="failed_to_connect_to_the_server">failed to connect to the server</string>
+    <string name="request_network_timeout">request network timeout</string>
+    <string name="data_parsing_error">data parsing error</string>
+    <string name="not_connected_to_the_network">not connected to the network</string>
+    <string name="current_version_number">current version number</string>
+
+
+    <string name="bill_type_sendredpackets">Hand out red envelopes</string>
+    <string name="bill_type_rcredpackets">receive a red envelope</string>
+    <string name="bill_type_rtredpackets">return the red envelope</string>
+    <string name="bill_type_claimout">compensation</string>
+    <string name="bill_type_claimin">compensation benefit</string>
+    <string name="bill_type_game_cash_pledge">game deposit</string>
+    <string name="bill_type_return_game_cash_pledge">refund of game deposit</string>
+    <string name="bill_type_game_bonus">game bonus</string>
+    <string name="bill_type_other">other</string>
+
+    <string name="no_register">not register</string>
+
+    <string name="invite_code">invite code</string>
+    <string name="select_torocus">tselect torocus</string>
+    <string name="fast_matching">fast matching</string>
+    <string name="find_friend">find torocus friend</string>
+    <string name="game_over">game over</string>
+    <string name="score">score</string>
+    <string name="my_score">my score</string>
+    <string name="other_score">other score</string>
+    <string name="again">again</string>
+    <string name="go_home">go home</string>
+    <string name="game_info">"his game deposit %2$s torocus, wins may obtain %2$s torocus, the failure will deduct all the deposit, this game will charge %3$s %% service fee"</string>
+    <string name="opponent">opponent</string>
+    <string name="total_earnings">total earnings</string>
+    <string name="game_earnings">game earnings</string>
+
+
+
+    <string name="game_assets">game asset</string>
+    <string name="my_invite_code">my invite code</string>
+    <string name="asset_transfer">Asset Transfer</string>
+    <string name="from">from</string>
+    <string name="to">to</string>
+    <string name="torocus_asset">USDT asset</string>
+    <string name="bit">currency</string>
+    <string name="transfer_number">transfer number</string>
+    <string name="use_number">usable %1$s USDT</string>
+    <string name="please_input_transfer_number">please input transfer number</string>
+    <string name="transfer_tip">The game can be played only when the assets are transferred to the game assets, and there is no service charge for the transfer of the account.</string>
+    <string name="transfer_torocus">transfer</string>
+
+    <string name="invite_reward">invite reward</string>
+    <string name="be_invite_reward">be invite reward</string>
+    <string name="game_from_torocus">game from torocus</string>
+    <string name="torocus_to_game">torocus togame</string>
+    <string name="external_games">external games</string>
+    <string name="sg_games">sg</string>
+    <string name="rebate_assets">rebate_assets</string>
+
+    <string name="transfer1">USDT assets→game assets</string>
+    <string name="transfer2">game assets→USDT assets</string>
+    <string name="transfer3">rebate assets→USDT assets</string>
+    <string name="transfer4">rebate assets→game assets</string>
+    <string name="details">details</string>
+    <string name="withdrawal_of_agency_income">Withdrawal of agency income</string>
+    <string name="agreen">Do you agree to the privacy policy?</string>
+
+    <string name="k01_torocus_slot">torocus slot</string>
+    <string name="k02_torocus_suddar">TORO Poker</string>
+    <string name="k01_coin_name">Coin</string>
+    <string name="k01_coin_value">0</string>
+    <string name="k01_gamemoney_name">Game money</string>
+    <string name="k01_gamemoney_value">0</string>
+
+    <string name="k01_in_game">in game</string>
+    <string name="k01_open_game">run game</string>
+
+    <string name="k01_btn_coin_to_gamemoney">exchange To game money</string>
+    <string name="k01_btn_gamemoney_to_coin">exchange To coins</string>
+
+    <string name="k01_game_money_exchange_log">exchange log</string>
+    <string name="k01_amount">amount</string>
+    <string name="k01_exchange_forward">forward</string>
+    <string name="k01_exchange_back">back</string>
+
+    <string name="k01_game_log">game log</string>
+
+    <string name="k01_menu_page1">open game</string>
+    <string name="k01_menu_page2">exchange to game money</string>
+    <string name="k01_menu_page3">game log</string>
+
+    <string name="k01_page2_type1">GameMoney exchange</string>
+    <string name="k01_page2_type2">Coin exchange</string>
+    
+    <!-- Coin Detail Page -->
+    <string name="deposit">Deposit</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="coin_transfer">Transfer</string>
+    <string name="wallet_swap">Swap</string>
+    <string name="wallet_history">History</string>
+    <string name="exchange">Exchange</string>
+    <string name="total_portfolio_value">Total Portfolio Value</string>
+    <string name="price_chart">Price Chart</string>
+    <string name="deposit_address">Deposit Address</string>
+    <string name="no_address">No Address</string>
+    <string name="network">Network: %1$s</string>
+    <string name="network_tron_trc20">Tron (TRC20)</string>
+    <string name="network_bnb_bep20">BNB Smart Chain (BEP20)</string>
+    <string name="network_unknown">Unknown</string>
+    <string name="network_format">Network: %1$s</string>
+    <string name="loading_chart">Loading price chart...</string>
+    <string name="favorite_feature_coming_soon">Favorite feature coming soon</string>
+    <string name="address_copied">Address copied</string>
+    <string name="exchange_feature_coming_soon">Exchange feature coming soon</string>
+    <string name="chart_loading">Loading chart data...</string>
+    <string name="showing_cached_data">Showing cached data</string>
+    <string name="network_error_cached_data">Network error - showing cached data</string>
+    <string name="chart_rate_limit_error">Chart data rate limit exceeded\nPlease try again later\n\n(API Rate Limit - wait about 1 minute)</string>
+    <string name="days_7">7d</string>
+    <string name="days_30">30d</string>
+    <string name="days_90">90d</string>
+    <string name="deposit_title_format">%1$s Deposit</string>
+    <string name="deposit_title_default">Deposit</string>
+    <string name="deposit_qr_title">Deposit via QR</string>
+    <string name="deposit_network_label">Network</string>
+    <string name="deposit_tips_title">Deposit Tips</string>
+    <string name="deposit_tips_template">\u2022 Use %1$s only\n\u2022 Minimum deposit: %2$s\n\u2022 Confirmation: ~3-5 min\n\u2022 Using wrong network may result in loss</string>
+    <string name="deposit_tips_fallback">\u2022 Follow network instructions\n\u2022 Check minimum deposit amount</string>
+    <string name="deposit_view_transactions">View Transactions</string>
+    <string name="deposit_copy_success">Address copied</string>
+    <string name="network_trc20">TRC20 (Tron)</string>
+    <string name="network_erc20">ERC20 (Ethereum)</string>
+    <string name="network_btc">Bitcoin Network</string>
+    <string name="network_eth">Ethereum Network</string>
+    <string name="network_bnb">BNB Smart Chain (BEP20)</string>
+    <string name="network_sol">Solana Network</string>
+    <string name="network_cnm">CNM Network (BEP20)</string>
+    <string name="network_default">Blockchain Network</string>
+    <string name="withdraw_title_format">%1$s Withdraw</string>
+    <string name="withdraw_title_default">Withdraw</string>
+    <string name="withdraw_available">Available</string>
+    <string name="withdraw_address_label">Withdraw Address</string>
+    <string name="withdraw_address_hint">Enter address or scan QR</string>
+    <string name="withdraw_amount_label">Withdraw Amount</string>
+    <string name="withdraw_amount_hint">Enter amount</string>
+    <string name="withdraw_max">MAX</string>
+    <string name="withdraw_fee_label">Fee</string>
+    <string name="withdraw_receive_label">Receive Amount</string>
+    <string name="withdraw_tips_title">Withdraw Tips</string>
+    <string name="withdraw_tips_template">\u2022 Minimum withdraw: %1$s %2$s\n\u2022 Processing time: ~10-30 min\n\u2022 Enter an accurate address\n\u2022 Wrong network may cause loss</string>
+    <string name="withdraw_tips_fallback">\u2022 Check minimum withdraw amount\n\u2022 Verify address and network</string>
+    <string name="withdraw_btn">Withdraw</string>
+    <string name="withdraw_error_address_empty">Please enter withdraw address</string>
+    <string name="withdraw_error_amount_empty">Please enter withdraw amount</string>
+    <string name="withdraw_error_amount_invalid">Enter a valid amount</string>
+    <string name="withdraw_error_min_amount">Minimum withdraw: %1$.0f %2$s</string>
+    <string name="withdraw_error_insufficient_balance">Insufficient balance</string>
+    <string name="withdraw_success">Withdraw request submitted</string>
+    
+    <!-- Transaction History -->
+    <string name="transaction_history">Transaction History</string>
+    <string name="coin_transaction_history">%1$s Transaction History</string>
+    <string name="view_all">View All &gt;</string>
+    <string name="all">All</string>
+    <string name="no_transaction_history">No transaction history</string>
+</resources>

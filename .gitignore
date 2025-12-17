@@ -1,0 +1,48 @@
+# 환경 변수 및 비밀번호
+.env
+environment.env
+*.env.local
+.passwords_*.txt
+
+# Gradle / Android
+.gradle/
+build/
+**/build/
+
+# 빌드 결과물
+android_app/app/build/
+android_app/imageselector/build/
+android_app/zxing-lib/build/
+android_app/app/release/
+torocus_backend/*/target/
+torocus_frontend/dist/
+torocus_frontend/node_modules/
+
+# IDE
+*.iml
+.idea/
+.vscode/
+.DS_Store
+android_app/local.properties
+
+# 백업
+backups/
+*.tar.gz
+*.zip
+!release_packages/*.tar.gz
+!release_packages/*.txt
+
+# 로그
+*.log
+logs/
+
+# 키 파일
+*.jks
+*.keystore
+*.pem
+*.key
+!android_app/key/key.txt
+!android_app/key/torocus_kesmai.jks
+
+# OS
+Thumbs.db

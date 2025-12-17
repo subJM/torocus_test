@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserWalletDaoNts">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserWalletNts" id="userWalletMap">
+
+        <result property="id" column="id"/>
+        <result property="uid" column="uid"/>
+
+        <result property="bitTorocusTrc20Addr" column="bit_torocus_trc20_addr"/>
+        <result property="bitTorocusTrc20" column="bit_torocus_trc20"/>
+
+    </resultMap>
+<!--    <resultMap type="com.brsx.torocus.dto.UserWalletDto" id="MoreResultMap" extends="userWalletMap">-->
+<!--        <result property="userSL" column="user_sl" />-->
+<!--    </resultMap>-->
+
+    <sql id="_table">
+        user_wallet
+    </sql>
+
+    <sql id="_fields">
+        id,uid,balance,frozen_amount,created,modified,version,bit_torocus_erc20,bit_eth,bit_btc,bit_usdt_erc20,bit_xrp,bit_torocus_erc20_addr,bit_eth_addr,bit_btc_addr,bit_usdt_erc20_addr,bit_xrp_addr,game_balance,rebate_balance,bit_torocus_trc20_addr,bit_torocus_trc20
+    </sql>
+
+    <select id="selectByUserForId" parameterType="java.util.Map" resultMap="userWalletMap">
+        SELECT b.* from user a LEFT JOIN user_wallet b on a.id=b.uid
+--         where a.last_login_time > '2022-01-16'
+        where b.uid = 3
+    </select>
+
+    <update id="updatefiltrcusdtAddr">
+        update
+        user_wallet
+        <set>
+            <if test="bitTorocusTrc20Addr != null">
+                bit_torocus_trc20_addr = #{bitTorocusTrc20Addr},
+            </if>
+
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateusdtrc20price">
+        update
+        user_wallet
+        <set>
+            <if test="bitTorocusTrc20 != null">
+                bit_torocus_trc20 = #{bitTorocusTrc20},
+            </if>
+            <if test="bitTorocusErc20 != null">
+                bit_torocus_erc20 = #{bitTorocusErc20},
+            </if>
+        </set>
+        where
+        bit_torocus_trc20_addr = #{bitTorocusTrc20Addr}
+    </update>
+
+    <select id="selectByAddr" parameterType="java.util.Map" resultMap="userWalletMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="bitTorocusTrc20Addr != null">
+                AND  bit_torocus_trc20_addr = #{bitTorocusTrc20Addr}
+            </if>
+            <if test="bitEthAddr != null">
+                AND  bit_eth_addr = #{bitEthAddr}
+            </if>
+        </where>
+    </select>
+</mapper>

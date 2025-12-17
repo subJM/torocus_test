@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    
+    <!-- Background circle with gradient (simulated with solid color) -->
+    <path
+        android:pathData="M26,26m-26,0a26,26 0,1 1 52,0a26,26 0,1 1 -52,0"
+        android:fillColor="#00A8FF" />
+    
+    <!-- First person silhouette (left) -->
+    <path
+        android:pathData="M12,36C12,33.5 13.5,32 16,32C18.5,32 20,33.5 20,36"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.95" />
+    <path
+        android:pathData="M16,27C16,25.5 17,24.5 18.5,24.5C20,24.5 21,25.5 21,27C21,28.5 20,29.5 18.5,29.5C17,29.5 16,28.5 16,27Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.95" />
+    
+    <!-- Second person silhouette (right) -->
+    <path
+        android:pathData="M20,36C20,33.5 21.5,32 24,32C26.5,32 28,33.5 28,36"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.95" />
+    <path
+        android:pathData="M24,27C24,25.5 25,24.5 26.5,24.5C28,24.5 29,25.5 29,27C29,28.5 28,29.5 26.5,29.5C25,29.5 24,28.5 24,27Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.95" />
+    
+    <!-- Third person silhouette (center, slightly behind) -->
+    <path
+        android:pathData
+="M18,39C18,36.5 19.5,35 22,35C24.5,35 26,36.5 26,39"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.8" />
+    <path
+        android:pathData="M22,30C22,28.5 23,27.5 24.5,27.5C26,27.5 27,28.5 27,30C27,31.5 26,32.5 24.5,32.5C23,32.5 22,31.5 22,30Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.8" />
+</vector>

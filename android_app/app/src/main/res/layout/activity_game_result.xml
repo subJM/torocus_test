@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/pageColor"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/title_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/title_layout"/>
+
+
+    <RelativeLayout
+        android:layout_marginTop="@dimen/dp_10"
+        style="@style/WrapWrap"
+        android:layout_gravity="center"
+        android:background="@mipmap/icon_game_result">
+
+
+        <TextView
+            android:id="@+id/tv_game_result"
+            style="@style/WrapWrap"
+            android:textColor="@color/color_white"
+            tools:text="L O S E"
+            android:textSize="@dimen/dp_18"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/dp_16"/>
+
+    </RelativeLayout>
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/dp_15"
+        android:paddingRight="@dimen/dp_15"
+        android:layout_marginTop="@dimen/dp_20"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/iv_reslut"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            tools:src="@mipmap/game_image_lose"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_30"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/tv_my_score"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="6040"
+                        android:textColor="@color/color_353535"
+                        android:textSize="@dimen/font_20"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/score"
+                        android:textColor="@color/color_353535"
+                        android:textSize="@dimen/font_12" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_score"
+                    android:textColor="@color/color_727272"
+                    android:textSize="@dimen/font_10"/>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="@dimen/dp_1"
+                android:layout_marginLeft="@dimen/dp_16"
+                android:layout_marginRight="@dimen/dp_16"
+                android:layout_height="@dimen/dp_40"
+                android:background="#F1F1F1"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/tv_friend_score"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="8158"
+                        android:textColor="@color/color_353535"
+                        android:textSize="@dimen/font_20"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/score"
+                        android:textColor="@color/color_353535"
+                        android:textSize="@dimen/font_12"/>
+                </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/other_score"
+                    android:textColor="@color/color_727272"
+                    android:textSize="@dimen/font_10"/>
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/dp_10"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="@dimen/dp_100"
+                    android:layout_height="@dimen/dp_100">
+
+
+                    <ImageView
+                        android:id="@+id/iv_my_win_bg"
+                        android:layout_width="@dimen/dp_90"
+                        android:layout_height="@dimen/dp_76"
+                        android:layout_alignParentBottom="true"
+                        android:background="@mipmap/game_ic_head_bg"
+                        android:visibility="gone"
+                        tools:visibility="gone" />
+
+
+                    <ImageView
+                        android:id="@+id/iv_my_win"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:src="@mipmap/game_image_crown"
+                        android:visibility="gone"
+                        tools:visibility="gone" />
+
+
+                    <ImageView
+                        android:id="@+id/iv_my_head"
+                        android:layout_width="@dimen/dp_62"
+                        android:layout_height="@dimen/dp_62"
+                        android:layout_marginLeft="@dimen/dp_15"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="@dimen/dp_15"
+                        tools:background="@mipmap/default_head" />
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tv_my_amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dp_5"
+                    tools:text="TOROCUS+0"
+                    android:textColor="@color/color_f19149"
+                    android:textSize="@dimen/font_12"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_game_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="name"
+                android:textColor="#050505"
+                android:textStyle="bold"
+                android:textSize="@dimen/font_15"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="@dimen/dp_100"
+                    android:layout_height="@dimen/dp_100">
+
+
+                    <ImageView
+                        android:id="@+id/iv_friend_win_bg"
+                        android:layout_width="@dimen/dp_90"
+                        android:layout_height="@dimen/dp_76"
+                        android:layout_alignParentBottom="true"
+                        android:background="@mipmap/game_ic_head_bg"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+
+
+                    <ImageView
+                        android:id="@+id/iv_friend_win"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        tools:visibility="visible"
+                        android:visibility="gone"
+                        android:src="@mipmap/game_image_crown"/>
+
+                    <ImageView
+                        android:id="@+id/iv_friend_head"
+                        android:layout_width="@dimen/dp_62"
+                        android:layout_height="@dimen/dp_62"
+                        android:layout_marginLeft="@dimen/dp_15"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="@dimen/dp_15"
+                        tools:background="@mipmap/default_head"/>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tv_friend_amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dp_5"
+                    tools:text="TOROCUS+0"
+                    android:textColor="@color/color_f19149"
+                    android:textSize="@dimen/font_12"/>
+
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/again"
+            android:layout_width="@dimen/dp_150"
+            android:layout_height="@dimen/dp_45"
+            android:background="@drawable/login_btn_bg"
+            android:layout_marginTop="@dimen/dp_25"
+            android:gravity="center"
+            android:text="@string/again"
+            android:textColor="@color/white"
+            android:textSize="17sp"/>
+
+
+        <TextView
+            android:id="@+id/go_home"
+            android:layout_width="@dimen/dp_150"
+            android:layout_height="@dimen/dp_45"
+            android:layout_marginTop="@dimen/dp_15"
+            android:layout_marginBottom="@dimen/dp_15"
+            android:background="@drawable/find_btn_bg"
+            android:gravity="center"
+            android:text="@string/go_home"
+            android:textColor="#353535"
+            android:textSize="17sp"/>
+
+
+
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,51 @@
+server:
+  port: 9100
+  shutdown: graceful
+
+spring:
+  application:
+    name: torocus-chat-service
+  main:
+    web-application-type: reactive
+  kafka:
+    bootstrap-servers: ${CHAT_KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: torocus-chat-service
+      auto-offset-reset: latest
+    producer:
+      compression-type: zstd
+      acks: all
+  redis:
+    host: ${CHAT_REDIS_HOST:localhost}
+    port: ${CHAT_REDIS_PORT:6379}
+    password: ${CHAT_REDIS_PASSWORD:}
+
+chat:
+  kafka:
+    bootstrap-servers: ${spring.kafka.bootstrap-servers}
+    topic-partitions: ${CHAT_TOPIC_PARTITIONS:6}
+    topic-replication: ${CHAT_TOPIC_REPLICATION:1}
+  datasource:
+    url: ${CHAT_DB_URL:jdbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:torocus}?useSSL=false&useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC}
+    username: ${CHAT_DB_USER:${DB_USER:root}}
+    password: ${CHAT_DB_PASSWORD:${DB_PASSWORD:torocus_root}}
+    pool-size: ${CHAT_DB_POOL_SIZE:10}
+  media:
+    storage:
+      provider: ${CHAT_MEDIA_PROVIDER:s3}
+      bucket: ${CHAT_MEDIA_BUCKET:torocus-chat-dev}
+      region: ${CHAT_MEDIA_REGION:ap-northeast-2}
+      endpoint: ${CHAT_MEDIA_ENDPOINT:}
+      base-url: ${CHAT_MEDIA_BASE_URL:}
+      presign-ttl-seconds: ${CHAT_MEDIA_PRESIGN_TTL:600}
+      max-size-bytes: ${CHAT_MEDIA_MAX_SIZE:20971520}
+      allowed-content-types: ${CHAT_MEDIA_ALLOWED_TYPES:image/jpeg,image/png,image/gif,video/mp4,application/pdf}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}

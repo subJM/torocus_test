@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Safe zone: 중심 72dp 사용 -->
+    
+    <!-- 주황색 사선 (왼쪽) -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M35,35 L45,35 L58,73 L48,73 Z"/>
+    
+    <!-- 파란색 사선 (오른쪽) -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M48,35 L58,35 L71,73 L61,73 Z"/>
+
+</vector>

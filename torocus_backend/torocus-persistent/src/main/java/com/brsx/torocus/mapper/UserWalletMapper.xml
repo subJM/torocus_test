@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserWalletMapper">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserWallet" id="userWalletMap">
+        <result property="id" column="id"/>
+        <result property="uid" column="uid"/>
+        <result property="balance" column="balance"/>
+        <result property="frozenAmount" column="frozen_amount"/>
+        <result property="created" column="created"/>
+        <result property="modified" column="modified"/>
+        <result property="version" column="version"/>
+        <result property="bitEth" column="bit_eth"/>
+        <result property="bitBtc" column="bit_btc"/>
+        <result property="bitEthAddr" column="bit_eth_addr"/>
+        <result property="bitBtcAddr" column="bit_btc_addr"/>
+        <result property="bitUsdtErc20" column="bit_usdt_erc20"/>
+        <result property="bitUsdtErc20Addr" column="bit_usdt_erc20_addr"/>
+        <result property="bitXrp" column="bit_xrp"/>
+        <result property="bitXrpAddr" column="bit_xrp_addr"/>
+        <result property="gameBalance" column="game_balance"/>
+        <result property="rebateBalance" column="rebate_balance"/>
+        <result property="bitTorocusTrc20" column="bit_torocus_trc20"/>
+        <result property="bitTorocusTrc20Addr" column="bit_torocus_trc20_addr"/>
+		<result property="bitTorocusErc20" column="bit_torocus_erc20"/>
+		<result property="bitTorocusErc20Addr" column="bit_torocus_erc20_addr"/>
+		<result property="bitTrx" column="bit_trx"/>
+		<result property="bitTrxAddr" column="bit_trx_addr"/>
+		<result property="bitBnb" column="bit_bnb"/>
+		<result property="bitBnbAddr" column="bit_bnb_addr"/>
+		<result property="bitSol" column="bit_sol"/>
+		<result property="bitSolAddr" column="bit_sol_addr"/>
+
+    </resultMap>
+
+    <sql id="_table">
+        user_wallet
+	</sql>
+
+    <sql id="_fields">
+        id,uid,balance,frozen_amount,created,modified,version,bit_eth,bit_btc,
+        bit_eth_addr,bit_btc_addr,bit_usdt_erc20,bit_usdt_erc20_addr,bit_xrp,bit_xrp_addr,game_balance,rebate_balance,bit_torocus_trc20,
+        bit_torocus_trc20_addr,bit_torocus_erc20,bit_torocus_erc20_addr,bit_trx,bit_trx_addr,bit_bnb,bit_bnb_addr,bit_sol,bit_sol_addr
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userWalletMap">
+        SELECT
+        *
+        from <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+				AND id = #{id}
+			</if>
+            <if test="uid != null ">
+				AND uid = #{uid}
+			</if>
+            <if test="balance != null ">
+				AND balance = #{balance}
+			</if>
+            <if test="frozenAmount != null ">
+				AND frozen_amount = #{frozenAmount}
+			</if>
+            <if test="created != null ">
+				AND created = #{created}
+			</if>
+            <if test="modified != null ">
+				AND modified = #{modified}
+			</if>
+            <if test="version != null ">
+				AND version = #{version}
+			</if>
+            <if test="bitEth != null ">
+				AND bit_eth = #{bitEth}
+			</if>
+            <if test="bitBtc != null ">
+				AND bit_btc = #{bitBtc}
+			</if>
+            <if test="bitEthAddr != null ">
+				AND bit_eth_addr = #{bitEthAddr}
+			</if>
+            <if test="bitBtcAddr != null ">
+				AND bit_btc_addr = #{bitBtcAddr}
+			</if>
+			<if test="bitUsdtErc20 != null ">
+				AND bit_usdt_erc20 = #{bitUsdtErc20}
+			</if>
+			<if test="bitUsdtErc20Addr != null ">
+				AND bit_usdt_erc20_addr = #{bitUsdtErc20Addr}
+			</if>
+			<if test="bitXrp != null ">
+				AND bit_xrp = #{bitXrp}
+			</if>
+			<if test="bitXrpAddr != null ">
+				AND bit_xrp_addr = #{bitXrpAddr}
+			</if>
+			<if test="gameBalance != null ">
+				AND game_balance = #{gameBalance}
+			</if>
+			<if test="rebateBalance != null ">
+				AND rebate_balance = #{rebateBalance}
+			</if>
+			
+			<if test="bitTorocusTrc20 != null ">
+				AND bit_torocus_trc20 = #{bitTorocusTrc20}
+			</if>
+			<if test="bitTorocusTrc20Addr != null ">
+				AND bit_torocus_trc20_addr = #{bitTorocusTrc20Addr}
+			</if>
+        </where>
+    </select>
+	<select id="selectByMapTask" parameterType="java.util.Map" resultMap="userWalletMap">
+		SELECT
+		*
+		from <include refid="_table"/>
+		limit
+		#{pageNo},#{pageSize}
+	</select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserWallet">
+        INSERT INTO <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+				id,
+			</if>
+            <if test="uid != null ">
+				uid,
+			</if>
+            <if test="balance != null ">
+				balance,
+			</if>
+            <if test="frozenAmount != null ">
+				frozen_amount,
+			</if>
+            <if test="created != null ">
+				created,
+			</if>
+            <if test="modified != null ">
+				modified,
+			</if>
+            <if test="version != null ">
+				version,
+			</if>
+            <if test="bitEth != null ">
+				bit_eth,
+			</if>
+            <if test="bitBtc != null ">
+				bit_btc,
+			</if>
+            <if test="bitEthAddr != null ">
+				bit_eth_addr,
+			</if>
+            <if test="bitBtcAddr != null ">
+				bit_btc_addr,
+			</if>
+			<if test="bitUsdtErc20 != null ">
+				bit_usdt_erc20,
+			</if>
+			<if test="bitUsdtErc20Addr != null ">
+				bit_usdt_erc20_addr,
+			</if>			
+			<if test="bitXrp != null ">
+				bit_xrp,
+			</if>
+			<if test="bitXrpAddr != null ">
+				bit_xrp_addr,
+			</if>
+			<if test="gameBalance != null ">
+				game_balance,
+			</if>
+			<if test="rebateBalance != null ">
+				rebate_balance,
+			</if>
+			<if test="bitTorocusTrc20 != null ">
+				bit_torocus_trc20,
+			</if>
+			<if test="bitTorocusTrc20Addr != null ">
+				bit_torocus_trc20_addr,
+			</if>
+			<if test="bitTorocusErc20 != null ">
+				bit_torocus_erc20,
+			</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+				#{id},
+			</if>
+            <if test="uid != null ">
+				#{uid},
+			</if>
+            <if test="balance != null ">
+				#{balance},
+			</if>
+            <if test="frozenAmount != null ">
+				#{frozenAmount},
+			</if>
+            <if test="created != null ">
+				#{created},
+			</if>
+            <if test="modified != null ">
+				#{modified},
+			</if>
+            <if test="version != null ">
+				#{version},
+			</if>
+            <if test="bitEth != null ">
+				#{bitEth},
+			</if>
+            <if test="bitBtc != null ">
+				#{bitBtc},
+			</if>
+            <if test="bitEthAddr != null ">
+				#{bitEthAddr},
+			</if>
+            <if test="bitBtcAddr != null ">
+				#{bitBtcAddr},
+			</if>
+			<if test="bitUsdtErc20 != null ">
+				#{bitUsdtErc20},
+			</if>
+			<if test="bitUsdtErc20Addr != null ">
+				#{bitUsdtErc20Addr},
+			</if>
+			<if test="bitXrp != null ">
+				#{bitXrp},
+			</if>
+			<if test="bitXrpAddr != null ">
+				#{bitXrpAddr},
+			</if>
+			<if test="gameBalance != null ">
+				#{gameBalance},
+			</if>
+			<if test="rebateBalance != null ">
+				#{rebateBalance},
+			</if>
+			<if test="bitTorocusTrc20 != null ">
+				#{bitTorocusTrc20},
+			</if>
+			<if test="bitTorocusTrc20Addr != null ">
+				#{bitTorocusTrc20Addr},
+			</if>
+			<if test="bitTorocusErc20 != null ">
+				#{bitTorocusErc20},
+			</if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.UserWallet">
+        UPDATE <include refid="_table"/>
+        <set>          
+            <if test="uid != null ">
+				uid = #{uid},
+			</if>
+            <if test="balance != null ">
+				balance = #{balance},
+			</if>
+            <if test="frozenAmount != null ">
+				frozen_amount = #{frozenAmount},
+			</if>
+            <if test="created != null ">
+				created = #{created},
+			</if>
+            <if test="modified != null ">
+				modified = #{modified},
+			</if>
+            <if test="version != null ">
+				version = #{version},
+			</if>
+            <if test="bitEth != null ">
+				bit_eth = #{bitEth},
+			</if>
+            <if test="bitBtc != null ">
+				bit_btc = #{bitBtc},
+			</if>
+            <if test="bitEthAddr != null ">
+				bit_eth_addr = #{bitEthAddr},
+			</if>
+            <if test="bitBtcAddr != null ">
+				bit_btc_addr = #{bitBtcAddr},
+			</if>
+			<if test="bitUsdtErc20 != null ">
+				bit_usdt_erc20 = #{bitUsdtErc20},
+			</if>
+			<if test="bitUsdtErc20Addr != null ">
+				bit_usdt_erc20_addr = #{bitUsdtErc20Addr},
+			</if>
+			<if test="bitXrp != null ">
+				bit_xrp = #{bitXrp},
+			</if>
+			<if test="bitXrpAddr != null ">
+				bit_xrp_addr = #{bitXrpAddr},
+			</if>
+			<if test="gameBalance != null ">
+				game_balance = #{gameBalance},
+			</if>
+			<if test="rebateBalance != null ">
+				rebate_balance = #{rebateBalance},
+			</if>
+			<if test="bitTorocusTrc20 != null ">
+				bit_torocus_trc20 = #{bitTorocusTrc20},
+			</if>
+			<if test="bitTorocusTrc20Addr != null ">
+				bit_torocus_trc20_addr = #{bitTorocusTrc20Addr},
+			</if>
+			<if test="bitTorocusErc20 != null ">
+				bit_torocus_erc20 = #{bitTorocusErc20},
+			</if>
+			<if test="bitTorocusErc20Addr != null ">
+				bit_torocus_erc20_addr = #{bitTorocusErc20Addr},
+			</if>
+
+        </set>
+        where id = #{id}
+    </update>
+    
+    <update id="updateByVrs" parameterType="com.brsx.torocus.model.UserWallet">
+        UPDATE <include refid="_table"/>
+        <set>          
+            <if test="uid != null ">
+				uid = #{uid},
+			</if>
+            <if test="balance != null ">
+				balance = #{balance},
+			</if>
+            <if test="frozenAmount != null ">
+				frozen_amount = #{frozenAmount},
+			</if>
+            <if test="created != null ">
+				created = #{created},
+			</if>
+            <if test="modified != null ">
+				modified = #{modified},
+			</if>
+            <if test="version != null ">
+				version = #{version} + 1,
+			</if>
+            <if test="bitEth != null ">
+				bit_eth = #{bitEth},
+			</if>
+            <if test="bitBtc != null ">
+				bit_btc = #{bitBtc},
+			</if>
+            <if test="bitEthAddr != null ">
+				bit_eth_addr = #{bitEthAddr},
+			</if>
+            <if test="bitBtcAddr != null ">
+				bit_btc_addr = #{bitBtcAddr},
+			</if>
+			<if test="bitUsdtErc20 != null ">
+				bit_usdt_erc20 = #{bitUsdtErc20},
+			</if>
+			<if test="bitUsdtErc20Addr != null ">
+				bit_usdt_erc20_addr = #{bitUsdtErc20Addr},
+			</if>
+			<if test="bitXrp != null ">
+				bit_xrp = #{bitXrp},
+			</if>
+			<if test="bitXrpAddr != null ">
+				bit_xrp_addr = #{bitXrpAddr},
+			</if>
+			<if test="gameBalance != null ">
+				game_balance = #{gameBalance},
+			</if>
+			<if test="rebateBalance != null ">
+				rebate_balance = #{rebateBalance},
+			</if>
+			<if test="bitTorocusTrc20 != null ">
+				bit_torocus_trc20 = #{bitTorocusTrc20},
+			</if>
+			<if test="bitTorocusTrc20Addr != null ">
+				bit_torocus_trc20_addr = #{bitTorocusTrc20Addr},
+			</if>
+        </set>
+        where id = #{id} and version = #{version}
+    </update>
+
+    <select id="selectById" resultMap="userWalletMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectUserWalletByUid" resultMap="userWalletMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM <include refid="_table"/>
+        where uid = #{uid}
+    </select>
+
+    <select id="selectWalletSum" resultType="java.util.Map">
+		SELECT
+			SUM( bit_usdt_erc20 ) AS usdt,
+			SUM( bit_trx ) AS trx,
+			SUM( bit_eth ) AS eth,
+			SUM( bit_btc ) AS btc,
+			SUM( bit_bnb ) AS bnb,
+			SUM( bit_sol ) AS sol
+		FROM
+			`user_wallet`
+	</select>
+
+	<select id="selectGjkgf" resultType="java.lang.Long">
+		SELECT SUM(amount) FROM `user_wallet_bit_gjkgf_log` WHERE `status` = 'success'
+	</select>
+
+	<delete id="delete" parameterType="java.lang.String">
+        DELETE FROM <include refid="_table"/>
+        where id = #{id}
+    </delete>
+
+    <update id="updateBalanceByObj">
+        update
+        user_wallet
+        <set>
+            <if test="balance != null">
+                balance = #{balance},
+            </if>
+            <if test="bitTorocusTrc20 != null ">
+				bit_torocus_trc20 = #{bitTorocusTrc20},
+			</if>			
+            <if test="frozenAmount != null">
+                frozen_amount = #{frozenAmount},
+            </if>
+            <if test="gameBalance != null">
+				game_balance = #{gameBalance},
+            </if>
+            <if test="rebateBalance != null">
+				rebate_balance = #{rebateBalance},
+            </if>
+            <if test="version != null">
+                version = (#{version} + 1),
+            </if>
+            <if test="modified != null">
+                modified = #{modified},
+            </if>
+			<if test="bitTorocusErc20 != null">
+				bit_torocus_erc20 = #{bitTorocusErc20},
+			</if>
+        </set>
+        where
+        id = #{id}
+        and
+        version = #{version}
+    </update>
+</mapper>

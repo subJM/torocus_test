@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BNB Binance Coin Logo - Yellow theme -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    
+    <!-- Background Circle -->
+    <path
+        android:fillColor="#F3BA2F"
+        android:pathData="M24,24m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0"/>
+    
+    <!-- BNB Diamond Symbol -->
+    <!-- Center Diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,16 L32,24 L24,32 L16,24 Z"/>
+    
+    <!-- Top Diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,8 L28,12 L24,16 L20,12 Z"/>
+    
+    <!-- Bottom Diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,32 L28,36 L24,40 L20,36 Z"/>
+        
+    <!-- Left Diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,24 L12,28 L8,24 L12,20 Z"/>
+        
+    <!-- Right Diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,24 L36,28 L40,24 L36,20 Z"/>
+</vector>
+

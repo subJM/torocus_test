@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.ChatAdminMapper">
+
+    <select id="listConversationSummaries" resultType="com.brsx.torocus.model.chat.AdminChatConversationSummary">
+        SELECT
+            c.id AS conversationId,
+            c.type,
+            c.title,
+            c.avatar_url AS avatarUrl,
+            c.created_by AS createdBy,
+            c.created_at AS createdAt,
+            c.updated_at AS updatedAt,
+            (SELECT COUNT(*) FROM chat_conversation_member m WHERE m.conversation_id = c.id) AS participantCount,
+            COALESCE(u.unread_count, 0) AS unreadCount,
+            COALESCE(mc.total_count, 0) AS totalMessageCount,
+            lm.id AS lastMessageId,
+            lm.sender_id AS lastMessageSenderId,
+            lm.message_type AS lastMessageType,
+            SUBSTRING(lm.content, 1, 512) AS lastMessagePreview,
+            lm.created_at AS lastMessageAt
+        FROM chat_conversation c
+        LEFT JOIN (
+            SELECT cm.conversation_id, COUNT(*) AS unread_count
+            FROM chat_message_status cms
+                     JOIN chat_message cm ON cms.message_id = cm.id
+            WHERE cms.read_at IS NULL
+            GROUP BY cm.conversation_id
+        ) u ON u.conversation_id = c.id
+        LEFT JOIN (
+            SELECT conversation_id, COUNT(*) AS total_count
+            FROM chat_message
+            GROUP BY conversation_id
+        ) mc ON mc.conversation_id = c.id
+        LEFT JOIN chat_message lm ON lm.id = (
+            SELECT MAX(id) FROM chat_message WHERE conversation_id = c.id
+        )
+        WHERE 1 = 1
+        <if test="keyword != null and keyword != ''">
+            AND (
+                c.title LIKE CONCAT('%', #{keyword}, '%')
+                OR CAST(c.id AS CHAR) = #{keyword}
+            )
+        </if>
+        <if test="type != null and type != ''">
+            AND c.type = #{type}
+        </if>
+        <if test="startTime != null">
+            AND c.updated_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND c.updated_at &lt;= #{endTime}
+        </if>
+        ORDER BY c.updated_at DESC
+    </select>
+
+    <select id="findConversationSummary" resultType="com.brsx.torocus.model.chat.AdminChatConversationSummary">
+        SELECT
+            c.id AS conversationId,
+            c.type,
+            c.title,
+            c.avatar_url AS avatarUrl,
+            c.created_by AS createdBy,
+            c.created_at AS createdAt,
+            c.updated_at AS updatedAt,
+            (SELECT COUNT(*) FROM chat_conversation_member m WHERE m.conversation_id = c.id) AS participantCount,
+            COALESCE(u.unread_count, 0) AS unreadCount,
+            COALESCE(mc.total_count, 0) AS totalMessageCount,
+            lm.id AS lastMessageId,
+            lm.sender_id AS lastMessageSenderId,
+            lm.message_type AS lastMessageType,
+            SUBSTRING(lm.content, 1, 512) AS lastMessagePreview,
+            lm.created_at AS lastMessageAt
+        FROM chat_conversation c
+        LEFT JOIN (
+            SELECT cm.conversation_id, COUNT(*) AS unread_count
+            FROM chat_message_status cms
+                     JOIN chat_message cm ON cms.message_id = cm.id
+            WHERE cms.read_at IS NULL
+            GROUP BY cm.conversation_id
+        ) u ON u.conversation_id = c.id
+        LEFT JOIN (
+            SELECT conversation_id, COUNT(*) AS total_count
+            FROM chat_message
+            GROUP BY conversation_id
+        ) mc ON mc.conversation_id = c.id
+        LEFT JOIN chat_message lm ON lm.id = (
+            SELECT MAX(id) FROM chat_message WHERE conversation_id = c.id
+        )
+        WHERE c.id = #{conversationId}
+    </select>
+
+    <select id="listConversationMembers" resultType="com.brsx.torocus.model.chat.AdminChatConversationMember">
+        SELECT
+            conversation_id AS conversationId,
+            user_id AS userId,
+            role,
+            joined_at AS joinedAt,
+            muted_until AS mutedUntil,
+            last_read_message_id AS lastReadMessageId
+        FROM chat_conversation_member
+        WHERE conversation_id = #{conversationId}
+        <if test="userId != null">
+            AND user_id = #{userId}
+        </if>
+        <if test="role != null and role != ''">
+            AND role = #{role}
+        </if>
+        <if test="muteStatus != null and muteStatus != ''">
+            <choose>
+                <when test="muteStatus == 'MUTED'">
+                    AND muted_until IS NOT NULL AND muted_until > NOW()
+                </when>
+                <when test="muteStatus == 'NOT_MUTED'">
+                    AND (muted_until IS NULL OR muted_until &lt;= NOW())
+                </when>
+            </choose>
+        </if>
+        ORDER BY joined_at ASC
+    </select>
+
+    <select id="listMessages" resultType="com.brsx.torocus.model.chat.AdminChatMessageView">
+        SELECT
+            msg.id,
+            msg.conversation_id AS conversationId,
+            msg.sender_id AS senderId,
+            msg.message_type AS messageType,
+            msg.content,
+            msg.media_uri AS mediaUri,
+            msg.created_at AS createdAt,
+            COALESCE(SUM(CASE WHEN cms.delivered_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS deliveredCount,
+            COALESCE(SUM(CASE WHEN cms.read_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS readCount,
+            COUNT(cms.user_id) AS audienceCount
+        FROM chat_message msg
+                 LEFT JOIN chat_message_status cms ON cms.message_id = msg.id
+        WHERE msg.conversation_id = #{conversationId}
+        <if test="senderId != null">
+            AND msg.sender_id = #{senderId}
+        </if>
+        <if test="messageType != null and messageType != ''">
+            AND msg.message_type = #{messageType}
+        </if>
+        <if test="search != null and search != ''">
+            AND msg.content LIKE CONCAT('%', #{search}, '%')
+        </if>
+        <if test="startTime != null">
+            AND msg.created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND msg.created_at &lt;= #{endTime}
+        </if>
+        GROUP BY msg.id
+        ORDER BY msg.id DESC
+    </select>
+
+    <select id="listReports" resultType="com.brsx.torocus.model.chat.AdminChatMessageReport">
+        SELECT
+            r.id,
+            r.conversation_id AS conversationId,
+            r.message_id AS messageId,
+            r.reporter_id AS reporterId,
+            r.accused_user_id AS accusedUserId,
+            r.reason,
+            r.evidence,
+            r.status,
+            r.created_at AS createdAt,
+            r.handled_at AS handledAt,
+            r.handled_by AS handledBy,
+            r.resolution,
+            r.notified_at AS notifiedAt,
+            r.notification_channel AS notificationChannel,
+            r.notification_message AS notificationMessage
+        FROM chat_message_report r
+        WHERE 1 = 1
+        <if test="status != null and status != ''">
+            AND r.status = #{status}
+        </if>
+        <if test="reporterId != null">
+            AND r.reporter_id = #{reporterId}
+        </if>
+        <if test="accusedUserId != null">
+            AND r.accused_user_id = #{accusedUserId}
+        </if>
+        <if test="conversationId != null">
+            AND r.conversation_id = #{conversationId}
+        </if>
+        <if test="messageId != null">
+            AND r.message_id = #{messageId}
+        </if>
+        <if test="search != null and search != ''">
+            AND (
+                r.reason LIKE CONCAT('%', #{search}, '%')
+                OR r.evidence LIKE CONCAT('%', #{search}, '%')
+            )
+        </if>
+        <if test="startTime != null">
+            AND r.created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND r.created_at &lt;= #{endTime}
+        </if>
+        ORDER BY r.created_at DESC
+    </select>
+
+    <select id="findReportById" resultType="com.brsx.torocus.model.chat.AdminChatMessageReport">
+        SELECT
+            r.id,
+            r.conversation_id AS conversationId,
+            r.message_id AS messageId,
+            r.reporter_id AS reporterId,
+            r.accused_user_id AS accusedUserId,
+            r.reason,
+            r.evidence,
+            r.status,
+            r.created_at AS createdAt,
+            r.handled_at AS handledAt,
+            r.handled_by AS handledBy,
+            r.resolution,
+            r.notified_at AS notifiedAt,
+            r.notification_channel AS notificationChannel,
+            r.notification_message AS notificationMessage
+        FROM chat_message_report r
+        WHERE r.id = #{id}
+    </select>
+
+    <update id="updateReportStatus">
+        UPDATE chat_message_report
+        <set>
+            status = #{status},
+            resolution = #{resolution},
+            handled_by = #{handledBy},
+            handled_at = NOW(),
+            <if test="notificationChannel != null">
+                notification_channel = #{notificationChannel},
+            </if>
+            <if test="notificationMessage != null">
+                notification_message = #{notificationMessage},
+            </if>
+            <if test="notifiedAt != null">
+                notified_at = #{notifiedAt},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteConversationMember">
+        DELETE FROM chat_conversation_member
+        WHERE conversation_id = #{conversationId}
+          AND user_id = #{userId}
+    </delete>
+
+    <update id="updateMemberMute">
+        UPDATE chat_conversation_member
+        SET muted_until = #{mutedUntil}
+        WHERE conversation_id = #{conversationId}
+          AND user_id = #{userId}
+    </update>
+
+    <insert id="insertUserBlock">
+        INSERT INTO chat_user_block(blocker_id, blocked_id, created_at)
+        VALUES (#{blockerId}, #{blockedId}, NOW())
+        ON DUPLICATE KEY UPDATE created_at = VALUES(created_at)
+    </insert>
+
+    <delete id="deleteUserBlock">
+        DELETE FROM chat_user_block
+        WHERE blocker_id = #{blockerId}
+          AND blocked_id = #{blockedId}
+    </delete>
+
+    <!-- 통계 쿼리 -->
+    <select id="getStatistics" resultType="com.brsx.torocus.model.chat.AdminChatStatistics">
+        SELECT
+            (SELECT COUNT(DISTINCT id) FROM chat_conversation
+             WHERE updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)) AS activeConversations,
+            (SELECT COUNT(*) FROM chat_conversation) AS totalConversations,
+            (SELECT COUNT(*) FROM chat_message
+             WHERE DATE(created_at) = CURDATE()) AS todayMessages,
+            (SELECT COUNT(*) FROM chat_message
+             WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)) AS weeklyMessages,
+            (SELECT COUNT(*) FROM chat_message
+             WHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) AS monthlyMessages,
+            CASE
+                WHEN (SELECT COUNT(*) FROM chat_message_report) > 0 THEN
+                    ROUND((SELECT COUNT(*) FROM chat_message_report WHERE status = 'RESOLVED') * 100.0 /
+                          (SELECT COUNT(*) FROM chat_message_report), 2)
+                ELSE 0
+            END AS reportResolutionRate,
+            (SELECT COUNT(*) FROM chat_message_report WHERE status = 'PENDING') AS pendingReports,
+            (SELECT COUNT(*) FROM chat_message_report WHERE status = 'RESOLVED') AS resolvedReports,
+            (SELECT COUNT(DISTINCT blocked_id) FROM chat_user_block) AS blockedUsers,
+            (SELECT COUNT(*) FROM chat_conversation_member
+             WHERE muted_until IS NOT NULL AND muted_until > NOW()) AS mutedMembers
+    </select>
+
+    <select id="getDailyTrend" resultType="com.brsx.torocus.model.chat.AdminChatTrendData">
+        SELECT
+            date_group AS date,
+            COUNT(*) AS messageCount,
+            (SELECT COUNT(DISTINCT conversation_id) FROM chat_message m2
+             WHERE DATE(m2.created_at) = date_group) AS conversationCount,
+            (SELECT COUNT(*) FROM chat_message_report r
+             WHERE DATE(r.created_at) = date_group) AS reportCount,
+            (SELECT COUNT(*) FROM chat_message_report r
+             WHERE DATE(r.created_at) = date_group AND r.status = 'RESOLVED') AS resolvedReportCount
+        FROM (
+            SELECT DATE(created_at) AS date_group, id
+            FROM chat_message
+            WHERE created_at BETWEEN #{startDate} AND #{endDate}
+        ) m
+        GROUP BY date_group
+        ORDER BY date_group ASC
+    </select>
+
+    <select id="getWeeklyTrend" resultType="com.brsx.torocus.model.chat.AdminChatTrendData">
+        SELECT
+            date_group AS date,
+            COUNT(*) AS messageCount,
+            (SELECT COUNT(DISTINCT conversation_id) FROM chat_message m2
+             WHERE YEARWEEK(m2.created_at) = week_group) AS conversationCount,
+            (SELECT COUNT(*) FROM chat_message_report r
+             WHERE YEARWEEK(r.created_at) = week_group) AS reportCount,
+            (SELECT COUNT(*) FROM chat_message_report r
+             WHERE YEARWEEK(r.created_at) = week_group AND r.status = 'RESOLVED') AS resolvedReportCount
+        FROM (
+            SELECT DATE(DATE_SUB(created_at, INTERVAL WEEKDAY(created_at) DAY)) AS date_group,
+                   YEARWEEK(created_at) AS week_group,
+                   id
+            FROM chat_message
+            WHERE created_at BETWEEN #{startDate} AND #{endDate}
+        ) m
+        GROUP BY date_group, week_group
+        ORDER BY date_group ASC
+    </select>
+
+    <select id="getReportTypeStats" resultType="com.brsx.torocus.model.chat.AdminChatReportTypeStats">
+        SELECT
+            reason,
+            COUNT(*) AS count,
+            SUM(CASE WHEN status = 'RESOLVED' THEN 1 ELSE 0 END) AS resolvedCount,
+            ROUND(SUM(CASE WHEN status = 'RESOLVED' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS resolutionRate
+        FROM chat_message_report
+        WHERE created_at BETWEEN #{startDate} AND #{endDate}
+        GROUP BY reason
+        ORDER BY count DESC
+    </select>
+
+    <select id="getAnomalousMessages" resultType="com.brsx.torocus.model.chat.AdminChatMessageView">
+        SELECT
+            msg.id,
+            msg.conversation_id AS conversationId,
+            msg.sender_id AS senderId,
+            msg.message_type AS messageType,
+            msg.content,
+            msg.media_uri AS mediaUri,
+            msg.created_at AS createdAt,
+            (SELECT COUNT(*) FROM chat_message_status st
+             WHERE st.message_id = msg.id) AS deliveredCount,
+            (SELECT COUNT(*) FROM chat_message_status st
+             WHERE st.message_id = msg.id AND st.read_at IS NOT NULL) AS readCount,
+            (SELECT COUNT(*) FROM chat_conversation_member m
+             WHERE m.conversation_id = msg.conversation_id) AS audienceCount
+        FROM chat_message msg
+        WHERE msg.created_at >= DATE_SUB(NOW(), INTERVAL #{timeWindowMinutes} MINUTE)
+          AND (msg.sender_id, msg.conversation_id) IN (
+              SELECT sender_id, conversation_id
+              FROM chat_message
+              WHERE created_at >= DATE_SUB(NOW(), INTERVAL #{timeWindowMinutes} MINUTE)
+              GROUP BY sender_id, conversation_id
+              HAVING COUNT(*) > #{threshold}
+          )
+        ORDER BY msg.created_at DESC
+        LIMIT 50
+    </select>
+
+</mapper>
+

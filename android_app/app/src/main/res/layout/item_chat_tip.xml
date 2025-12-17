@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView
+        android:id="@+id/item_chat_time"
+        style="@style/text_body"
+        android:gravity="center_horizontal"
+        android:visibility="visible"/>
+    <TextView
+        android:id="@+id/chat_item_display"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_5"
+        android:visibility="visible"
+        android:gravity="center"
+        android:padding="@dimen/dp_2"
+        android:textColor="#fff"
+        android:textSize="@dimen/font_12"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/corners_display"/>
+</LinearLayout>

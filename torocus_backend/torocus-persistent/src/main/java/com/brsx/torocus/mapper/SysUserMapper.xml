@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.SysUserMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.SysUser" id="sysUserMap">
+        <result property="id" column="id"/>
+        <result property="account" column="account"/>
+        <result property="password" column="password"/>
+        <result property="nickName" column="nickname"/>
+        <result property="lastLoginIp" column="last_login_ip"/>
+        <result property="lastLoginTime" column="last_login_time"/>
+        <result property="status" column="status"/>
+        <result property="isDelete" column="is_delete"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+        <result property="type" column="type"/>
+        <result property="inviteCode" column="invite_code"/>
+        <result property="agencyId" column="agency_id"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+    <resultMap id="SysUserDtoMap" type="com.brsx.torocus.dto.SysUserDto">
+        <result property="id" column="id"/>
+        <result property="nickName" column="nickname"/>
+        <result property="created" column="created"/>
+        <result property="agencyId" column="agency_id"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+
+    <resultMap id="MoreResultMap" type="com.brsx.torocus.dto.SysUserDto">
+        <id property="id" column="id"/>
+        <result property="phone" column="phone"/>
+        <result property="nickName" column="nickname"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="agencyId" column="agency_id"/>
+        <result property="created" column="created"/>
+        <association property="belongOneAgentId" select="selectBelongOneAgentName" javaType="java.lang.String" column="agency_id"/>
+        <association property="belongHeadOfficeId" select="selectBelongHeadOfficeName" javaType="java.lang.String" column="agency_id"/>
+        <association property="totalGames" select="selectTotalGames" javaType="java.lang.Integer" column="id"/>
+        <association property="dayUserGames" select="selectDayUserGames" javaType="java.lang.Integer" column="id"/>
+        <association property="totalConsume" select="selectTotalConsume" javaType="java.lang.Integer" column="id"/>
+        <association property="dayConsume" select="selectDayConsume" javaType="java.lang.Integer" column="id"/>
+    </resultMap>
+
+    <select id="selectBelongOneAgentName" resultType="java.lang.String">
+        select t1.nickname from sys_user t1 join (select agency_id from sys_user where id = #{agency_id}) t2 on t1.id = t2.agency_id limit 1
+    </select>
+    <select id="selectBelongHeadOfficeName" resultType="java.lang.String">
+        select a.nickname from sys_user a
+        join
+        (select t1.agency_id from sys_user t1 join (select agency_id from sys_user where id = #{agency_id}) t2 on t1.id = t2.agency_id limit 1) b
+        on a.id = b.agency_id
+    </select>
+    <select id="selectTotalGames" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        (SELECT COUNT(id) num1 FROM out_game_ogl_bill WHERE user_id = #{id}) AS t1
+        JOIN ( SELECT COUNT(id) num2 FROM user_game_log WHERE start_uid = #{id}) AS t2
+        JOIN ( SELECT COUNT(id) num3 FROM user_game_log WHERE rec_uid = #{id}) AS t3
+    </select>
+    <select id="selectDayUserGames" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        (SELECT COUNT(id) num1 FROM out_game_ogl_bill WHERE user_id = #{id}
+        and DATE_FORMAT(gmt_create_ydmstr,'%Y-%m-%d') = CURDATE()) AS t1
+        JOIN ( SELECT COUNT(id) num2 FROM user_game_log WHERE start_uid = #{id}
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()) AS t2
+        JOIN ( SELECT COUNT(id) num3 FROM user_game_log WHERE rec_uid = #{id}
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()) AS t3
+    </select>
+
+    <select id="selectTotalConsume" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        (SELECT IFNULL(SUM(consume),0) num1 FROM out_game_ogl_bill WHERE user_id = #{id}
+        ) AS t1
+        JOIN ( SELECT IFNULL(SUM(deposit_amount),0) num2 FROM user_game_log WHERE start_uid = #{id}
+        ) AS t2
+        JOIN ( SELECT IFNULL(SUM(deposit_amount),0) num3 FROM user_game_log WHERE rec_uid = #{id}
+        ) AS t3
+    </select>
+
+    <select id="selectDayConsume" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT IFNULL(SUM(consume),0) num1 FROM out_game_ogl_bill WHERE user_id = #{id}
+        and gmt_create_ydmstr = CURDATE()
+        ) AS t1
+        JOIN ( SELECT IFNULL(SUM(deposit_amount),0) num2 FROM user_game_log WHERE start_uid = #{id}
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()
+        ) AS t2
+        JOIN ( SELECT IFNULL(SUM(deposit_amount),0) num3 FROM user_game_log WHERE rec_uid = #{id}
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()
+        ) AS t3
+    </select>
+
+    <sql id="_table">
+        sys_user
+    </sql>
+
+    <sql id="_fields">
+        id
+        ,account,password,nickname,last_login_ip,last_login_time,status,is_delete,created,modifyed,type,invite_code,agency_id,rebate_rate,phone
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="sysUserMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="account != null ">
+                AND account = #{account}
+            </if>
+            <if test="password != null ">
+                AND password = #{password}
+            </if>
+            <if test="nickName != null ">
+                AND nickname = #{nickName}
+            </if>
+            <if test="lastLoginIp != null ">
+                AND last_login_ip = #{lastLoginIp}
+            </if>
+            <if test="lastLoginTime != null ">
+                AND last_login_time = #{lastLoginTime}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="isDelete != null ">
+                AND is_delete = #{isDelete}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+            <if test="inviteCode != null ">
+                AND invite_code = #{inviteCode}
+            </if>
+            <if test="agencyId != null ">
+                AND agency_id = #{agencyId}
+            </if>
+            <if test="rebateRate != null ">
+                AND rebate_rate = #{rebateRate}
+            </if>
+            <if test="phone != null ">
+                AND phone = #{phone}
+            </if>
+            <if test="type != null ">
+                AND type = #{type}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.SysUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="account != null ">
+                account,
+            </if>
+            <if test="password != null ">
+                password,
+            </if>
+            <if test="nickName != null ">
+                nickname,
+            </if>
+            <if test="lastLoginIp != null ">
+                last_login_ip,
+            </if>
+            <if test="lastLoginTime != null ">
+                last_login_time,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="isDelete != null ">
+                is_delete,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+            <if test="type != null ">
+                type,
+            </if>
+            <if test="inviteCode != null ">
+                invite_code,
+            </if>
+            <if test="agencyId != null ">
+                agency_id,
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate,
+            </if>
+            <if test="phone != null ">
+                phone,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="account != null ">
+                #{account},
+            </if>
+            <if test="password != null ">
+                #{password},
+            </if>
+            <if test="nickName != null ">
+                #{nickName},
+            </if>
+            <if test="lastLoginIp != null ">
+                #{lastLoginIp},
+            </if>
+            <if test="lastLoginTime != null ">
+                #{lastLoginTime},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="isDelete != null ">
+                #{isDelete},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+            <if test="type != null ">
+                #{type},
+            </if>
+            <if test="inviteCode != null ">
+                #{inviteCode},
+            </if>
+            <if test="agencyId != null ">
+                #{agencyId},
+            </if>
+            <if test="rebateRate != null ">
+                #{rebateRate},
+            </if>
+            <if test="phone != null ">
+                #{phone},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.SysUser">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="account != null ">
+                account = #{account},
+            </if>
+            <if test="password != null ">
+                password = #{password},
+            </if>
+            <if test="nickName != null ">
+                nickname = #{nickName},
+            </if>
+            <if test="lastLoginIp != null ">
+                last_login_ip = #{lastLoginIp},
+            </if>
+            <if test="lastLoginTime != null ">
+                last_login_time = #{lastLoginTime},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="isDelete != null ">
+                is_delete = #{isDelete},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+            <if test="type != null ">
+                type = #{type},
+            </if>
+            <if test="inviteCode != null ">
+                invite_code = #{inviteCode},
+            </if>
+            <if test="agencyId != null ">
+                agency_id = #{agencyId},
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate = #{rebateRate},
+            </if>
+            <if test="phone != null ">
+                phone = #{phone},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="sysUserMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectByAccountAndNickName" resultMap="SysUserDtoMap">
+        SELECT
+        id,
+        `type`,
+        nickname,
+        phone,
+        rebate_rate,
+        invite_code,
+        created,
+        `status`
+        FROM
+        <include refid="_table"/>
+        <where>
+            <choose>
+                <when test="type != null and type ==1">
+                    AND type = 2
+                </when>
+                <otherwise>
+                    AND type = 3
+                    AND agency_id = #{userId}
+                </otherwise>
+            </choose>
+            <if test="isDelete != null ">
+                AND is_delete = #{isDelete}
+            </if>
+            <if test="nickName != null and '' != nickName">
+                AND (nickname like CONCAT('%',#{nickName},'%') OR
+                phone like CONCAT('%',#{nickName},'%'))
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectCount" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT id)
+        from sys_user
+        WHERE agency_id = #{id}
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+
+    <select id="selectTwoId" resultType="java.lang.String">
+        SELECT id
+        from sys_user
+        WHERE agency_id = #{id}
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+    
+    <select id="selectByAgentIds" resultMap="sysUserMap" >
+        SELECT id,agency_id
+        from sys_user
+        WHERE agency_id in (
+           <foreach collection="list" index="index" item="id" separator=",">
+            #{id}
+           </foreach>
+        )
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+
+    <select id="selectAll" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT id) from `user` WHERE agency_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+
+    <select id="selectSelfById" resultType="java.util.Map">
+        SELECT a.self,
+               b.daySelf
+        FROM (SELECT COUNT(DISTINCT id) AS self FROM `user` WHERE agency_id = #{id}) a
+                 JOIN (SELECT COUNT(DISTINCT id) AS daySelf
+                       FROM `user`
+                       WHERE agency_id = #{id}
+                         AND DATE_FORMAT(created, '%Y-%m-%d') = CURDATE()) b
+    </select>
+    
+    <select id="selectSelfByIdYH" resultType="java.util.Map">
+        SELECT 
+        a.agency_id,
+        COUNT(*) as self,
+        SUM(
+		  (CASE WHEN DATE_FORMAT(a.created, '%Y-%m-%d')=CURDATE() THEN 1 else 0 END)
+		) as daySelf 
+		from `user` a where a.agency_id in (
+		     <foreach collection="list" index="index" item="id" separator=",">
+                #{id}
+             </foreach>
+		) 
+		GROUP BY a.agency_id 
+    </select>
+    
+
+    <select id="selectDayAll" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT id) from `user` WHERE agency_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(created,'%Y-%m-%d') = CURDATE()
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+
+    <select id="selectDaySelfById" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT id)
+        from `user`
+        WHERE agency_id = #{id}
+          and DATE_FORMAT(created, '%Y-%m-%d') = CURDATE()
+          AND is_delete = 0
+          AND `status` = 1
+    </select>
+
+    <select id="selectTwoUserId" resultType="java.lang.String">
+        SELECT id from `user` WHERE agency_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+    
+    <select id="selectUserByAgentIdsYH" resultType="java.util.Map">
+        SELECT id,created from `user` WHERE agency_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND is_delete = 0
+        AND `status` = 1
+    </select>
+    
+
+    <select id="selectTwoGameAll" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT COUNT( DISTINCT id ) num1 FROM out_game_ogl_bill WHERE user_id IN
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t1
+        JOIN ( SELECT COUNT( DISTINCT id ) num2 FROM user_game_log WHERE start_uid IN
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t2
+        JOIN ( SELECT COUNT( DISTINCT id ) num3 FROM user_game_log WHERE rec_uid IN
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t3
+    </select>
+
+    <select id="selectDayTwoGameAll" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT COUNT( DISTINCT id ) num1 FROM out_game_ogl_bill WHERE user_id IN
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and gmt_create_ydmstr = CURDATE()
+        ) AS t1
+        JOIN ( SELECT COUNT( DISTINCT id ) num2 FROM user_game_log WHERE start_uid IN
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()
+        ) AS t2
+        JOIN ( SELECT COUNT( DISTINCT id ) num3 FROM user_game_log WHERE rec_uid IN
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()
+        ) AS t3
+    </select>
+
+    <select id="selectSelfGrams" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT IFNULL( SUM( consume ), 0 ) num1 FROM out_game_ogl_bill WHERE user_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t1
+        JOIN ( SELECT IFNULL( SUM( deposit_amount ), 0 ) num2 FROM user_game_log WHERE start_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t2
+        JOIN ( SELECT IFNULL( SUM( deposit_amount ), 0 ) num3 FROM user_game_log WHERE rec_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t3
+    </select>
+
+    <select id="selectDaySelfGrams" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT IFNULL( SUM( consume ), 0 ) num1 FROM out_game_ogl_bill WHERE user_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and gmt_create_ydmstr = CURDATE()
+        ) AS t1
+        JOIN ( SELECT IFNULL( SUM( deposit_amount ), 0 ) num2 FROM user_game_log WHERE start_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()
+        ) AS t2
+        JOIN ( SELECT IFNULL( SUM( deposit_amount ), 0 ) num3 FROM user_game_log WHERE rec_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()
+        ) AS t3
+    </select>
+
+    <select id="selectTotalIncome" resultType="java.util.Map">
+        SELECT a.income,
+               b.dayTotalIncome
+        FROM (SELECT IFNULL(SUM(rc_amount), 0) AS income FROM sys_user_rebate_log WHERE rc_id = #{id}) a
+                 JOIN (
+            SELECT IFNULL(SUM(rc_amount), 0) AS dayTotalIncome
+            FROM sys_user_rebate_log
+            WHERE rc_id = #{id}
+              AND gmt_create_ydmstr = CURDATE()) b
+    </select>
+    <select id="selectTotalIncomeYH" resultType="java.util.Map">
+        SELECT a.rc_id,IFNULL(SUM(a.rc_amount), 0) AS income,
+		IFNULL(
+		 SUM(
+		  CASE WHEN a.gmt_create_ydmstr = CURDATE() THEN a.rc_amount ELSE 0 end 
+		)
+		,0) as dayTotalIncome 
+		from sys_user_rebate_log a 
+		where a.rc_id in (
+		                 <foreach collection="list" index="index" item="id" separator="," >
+                          #{id}
+                         </foreach>
+                         )
+		GROUP BY a.rc_id
+    </select>
+
+    <select id="selectDayTotalIncome" resultType="java.math.BigDecimal">
+        SELECT IFNULL(SUM(rc_amount), 0)
+        FROM sys_user_rebate_log
+        WHERE rc_id = #{id}
+          AND gmt_create_ydmstr = CURDATE()
+    </select>
+
+    <select id="selectTwoTotalIncome" resultType="java.math.BigDecimal">
+        SELECT
+        IFNULL( SUM( rc_amount ), 0 )
+        FROM
+        sys_user_rebate_log
+        WHERE
+        rc_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectDayTwoTotalIncome" resultType="java.math.BigDecimal">
+        SELECT
+        IFNULL( SUM( rc_amount ), 0 )
+        FROM
+        sys_user_rebate_log
+        WHERE
+        rc_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND gmt_create_ydmstr = CURDATE()
+    </select>
+    
+    <select id="selectTwoTotalIncomeAndDayYH" resultType="java.util.Map">
+	    SELECT IFNULL(SUM(a.rc_amount), 0) AS income,
+			IFNULL(
+			 SUM(
+			  CASE WHEN a.gmt_create_ydmstr = CURDATE() THEN a.rc_amount ELSE 0 end 
+			)
+			,0) as dayTotalIncome 
+			from sys_user_rebate_log a 
+			where a.rc_id in (
+				  <foreach collection="list" index="index" item="id" separator=",">
+			            #{id}
+			      </foreach>
+			 ) 
+    </select>
+
+    <select id="selectUserById" resultMap="SysUserDtoMap">
+        SELECT
+        t1.id,
+        t1.nickname,
+        t1.phone,
+        t1.created,
+        IFNULL(t1.rebate_rate,0) as rebate_rate,
+        t1.agency_id
+        FROM
+        `user` t1
+        WHERE
+        t1.agency_id = #{id}
+        AND t1.is_delete = 0
+        AND t1.`status` = 1
+        <if test="nickName != null and '' != nickName">
+            AND t1.nickname like CONCAT('%',#{nickName},'%')
+        </if>
+        GROUP BY
+        t1.id
+        ORDER BY
+        t1.created DESC
+    </select>
+
+    <select id="selectSelfUser" resultType="java.lang.String">
+        SELECT id
+        FROM `user`
+        WHERE agency_id = #{id}
+          AND is_delete = 0
+          AND `status` = 1
+    </select>
+    
+    <select id="selectSelfUserYH" resultType="java.util.Map">
+        SELECT id,agency_id
+        FROM `user`
+        WHERE agency_id in (
+            <foreach collection="list" index="index" item="id" separator=",">
+              #{id}
+            </foreach>
+        )
+          AND is_delete = 0
+          AND `status` = 1
+    </select>
+
+    <select id="selectSelfUserGrams" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT COUNT( DISTINCT id ) num1 FROM out_game_ogl_bill WHERE user_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t1
+        JOIN ( SELECT COUNT( DISTINCT id ) num2 FROM user_game_log WHERE start_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t2
+        JOIN ( SELECT COUNT( DISTINCT id ) num3 FROM user_game_log WHERE rec_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ) AS t3
+    </select>
+
+    <select id="selectDaySelfUserGrams" resultType="java.lang.Integer">
+        SELECT
+        t1.num1 + t2.num2 + t3.num3
+        FROM
+        ( SELECT COUNT( DISTINCT id ) num1 FROM out_game_ogl_bill WHERE user_id in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(gmt_create_ydmstr,'%Y-%m-%d') = CURDATE()) AS t1
+        JOIN ( SELECT COUNT( DISTINCT id ) num2 FROM user_game_log WHERE start_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()) AS t2
+        JOIN ( SELECT COUNT( DISTINCT id ) num3 FROM user_game_log WHERE rec_uid in
+        <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and DATE_FORMAT(start_time,'%Y-%m-%d') = CURDATE()) AS t3
+    </select>
+
+    <select id="selectSysUserByMap" resultMap="sysUserMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        <where>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="isDelete != null ">
+                AND is_delete = #{isDelete}
+            </if>
+            <if test="accountAndNickName != null and '' != accountAndNickName">
+                AND (account like CONCAT('%',#{accountAndNickName},'%') or
+                nickname like CONCAT('%',#{accountAndNickName},'%') )
+            </if>
+            AND type = 1
+        </where>
+        order by created desc
+    </select>
+
+    <select id="selectAllUserInfo" resultMap="MoreResultMap">
+        SELECT
+        t1.id,
+        t1.nickname,
+        t1.phone,
+        t1.created,
+        IFNULL(t1.rebate_rate,0) as rebate_rate,
+        t1.agency_id,
+        t2.nickname as belongTwoAgentId
+        FROM
+        user t1
+        left join sys_user t2
+        on t1.agency_id = t2.id
+        <where>
+            <if test="status != null ">
+                AND t1.status = #{status}
+            </if>
+            <if test="isDelete != null ">
+                AND t1.is_delete = #{isDelete}
+            </if>
+            <if test="nickName != null and '' != nickName">
+                AND t1.nickname like CONCAT('%',#{nickName},'%')
+            </if>
+        </where>
+        ORDER BY
+        t1.id DESC
+    </select>
+
+    <select id="selectUserGrams" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT COUNT(DISTINCT id) num1 FROM out_game_ogl_bill WHERE user_id = #{id}) AS t1
+                 JOIN (SELECT COUNT(DISTINCT id) num2 FROM user_game_log WHERE start_uid = #{id}) AS t2
+                 JOIN (SELECT COUNT(DISTINCT id) num3 FROM user_game_log WHERE rec_uid = #{id}) AS t3
+    </select>
+
+    <select id="selectDayUserGrams" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT COUNT(DISTINCT id) num1
+              FROM out_game_ogl_bill
+              WHERE user_id = #{id}
+                and gmt_create_ydmstr =
+                    CURDATE()) AS t1
+                 JOIN (SELECT COUNT(DISTINCT id) num2
+                       FROM user_game_log
+                       WHERE start_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()) AS t2
+                 JOIN (SELECT COUNT(DISTINCT id) num3
+                       FROM user_game_log
+                       WHERE rec_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()) AS t3
+    </select>
+
+    <select id="selectGrams" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT IFNULL(SUM(consume), 0) num1 FROM out_game_ogl_bill WHERE user_id = #{id}) AS t1
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num2 FROM user_game_log WHERE start_uid = #{id}) AS t2
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num3 FROM user_game_log WHERE rec_uid = #{id}) AS t3
+    </select>
+
+    <select id="selectDayGrams" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT IFNULL(SUM(consume), 0) num1
+              FROM out_game_ogl_bill
+              WHERE user_id = #{id}
+                and gmt_create_ydmstr =
+                    CURDATE()) AS t1
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num2
+                       FROM user_game_log
+                       WHERE start_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()) AS t2
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num3
+                       FROM user_game_log
+                       WHERE rec_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()) AS t3
+    </select>
+
+    <select id="selectByPhone" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM sys_user
+        WHERE phone = #{phone} LIMIT 1
+    </select>
+
+    <select id="selectInfo" resultType="java.util.Map">
+        SELECT t1.id,
+               t1.nickname,
+               t1.account,
+               CASE
+                   t1.type
+                   WHEN 1 THEN
+                       "행정관"
+                   WHEN 2 THEN
+                       "총판"
+                   ELSE "매장"
+                   END        AS typeName,
+               t1.invite_code AS inviteCode,
+               t1.rebate_rate AS rebateRate,
+               DATE_FORMAT(t1.created, '%Y-%m-%d %H:%i:%s') AS created,
+               t2.nickname    AS agentName
+        FROM sys_user t1
+                 LEFT JOIN sys_user t2 ON t1.agency_id = t2.id
+        WHERE t1.id = #{id}
+    </select>
+
+    <select id="selectByInviteCode" resultMap="sysUserMap">
+        select
+        <include refid="_fields"/>
+        from
+        <include refid="_table"/>
+        where
+        invite_code = #{sb}
+    </select>
+
+    <select id="selectTotalAmount" resultType="java.math.BigDecimal">
+        SELECT IFNULL(SUM(rc_amount), 0) as num1
+        FROM sys_user_rebate_log
+        WHERE rc_id = #{id}
+          and txstatus = 0
+    </select>
+
+    <select id="selectData" resultType="java.util.Map">
+        SELECT t1.admin + t2.one + t3.two + t4.userNum AS allNum,
+               t1.admin,
+               t2.one,
+               t3.two,
+               t4.userNum
+        FROM (SELECT IFNULL(SUM(rc_amount), 0) AS admin FROM sys_user_rebate_log WHERE type = 'pl') t1
+                 JOIN (SELECT IFNULL(SUM(rc_amount), 0) AS one FROM sys_user_rebate_log WHERE type = 'd1') t2
+                 JOIN (SELECT IFNULL(SUM(rc_amount), 0) AS two FROM sys_user_rebate_log WHERE type = 'd2') t3
+                 JOIN (SELECT IFNULL(SUM(rc_amount), 0) AS userNum FROM sys_user_rebate_log WHERE type = 'user') t4
+    </select>
+
+    <select id="selectDayAdd" resultType="java.lang.Integer">
+        SELECT IFNULL(COUNT(1), 0) AS dayNum
+        FROM `user`
+        WHERE DATE_FORMAT(created, '%Y-%m-%d') = CURDATE()
+    </select>
+
+    <select id="selectMonthAddNum" resultType="java.lang.Integer">
+        SELECT
+        IFNULL( COUNT( 1 ), 0 ) AS num
+        FROM
+        `user`
+        <where>
+            <if test="start != null">
+                AND created &gt;= #{start}
+            </if>
+            <if test="end != null">
+                AND created &lt;= #{end}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectTwoAgentInfo" resultMap="sysUserMap">
+        SELECT
+        id,
+        type,
+        nickname,
+        phone,
+        rebate_rate,
+        invite_code,
+        created,
+        status
+        FROM
+        <include refid="_table"/>
+        <where>
+            type = 3
+            AND agency_id = #{id}
+            AND is_delete = 0
+        </where>
+        order by created desc
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

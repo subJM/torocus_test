@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserLevelMapper">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserLevel" id="userLevelMap">
+        <result property="id" column="id"/>
+        <result property="uid" column="uid"/>
+        <result property="inviterUid" column="inviter_uid"/>
+        <result property="isAgent" column="is_agent"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+    </resultMap>
+
+    <sql id="_table">
+        user_level
+	</sql>
+
+    <sql id="_fields">
+        id,uid,inviter_uid,is_agent,created,modifyed
+	</sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userLevelMap">
+        SELECT
+        *
+        from <include refid="_table"/>
+        <where>
+                        <if test="id != null ">
+				AND id = #{id}
+			</if>
+                        <if test="uid != null ">
+				AND uid = #{uid}
+			</if>
+                        <if test="inviterUid != null ">
+				AND inviter_uid = #{inviterUid}
+			</if>
+                        <if test="isAgent != null ">
+				AND is_agent = #{isAgent}
+			</if>
+                        <if test="created != null ">
+				AND created = #{created}
+			</if>
+                        <if test="modifyed != null ">
+				AND modifyed = #{modifyed}
+			</if>
+                    </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserLevel">
+        INSERT INTO <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                    <if test="id != null ">
+				id,
+			</if>
+                    <if test="uid != null ">
+				uid,
+			</if>
+                    <if test="inviterUid != null ">
+				inviter_uid,
+			</if>
+                    <if test="isAgent != null ">
+				is_agent,
+			</if>
+                    <if test="created != null ">
+				created,
+			</if>
+                    <if test="modifyed != null ">
+				modifyed,
+			</if>
+                </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+                    <if test="id != null ">
+				#{id},
+			</if>
+                    <if test="uid != null ">
+				#{uid},
+			</if>
+                    <if test="inviterUid != null ">
+				#{inviterUid},
+			</if>
+                    <if test="isAgent != null ">
+				#{isAgent},
+			</if>
+                    <if test="created != null ">
+				#{created},
+			</if>
+                    <if test="modifyed != null ">
+				#{modifyed},
+			</if>
+                </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.UserLevel">
+        UPDATE <include refid="_table"/>
+        <set>
+                    <if test="id != null ">
+				id = #{id},
+			</if>
+                    <if test="uid != null ">
+				uid = #{uid},
+			</if>
+                    <if test="inviterUid != null ">
+				inviter_uid = #{inviterUid},
+			</if>
+                    <if test="isAgent != null ">
+				is_agent = #{isAgent},
+			</if>
+                    <if test="created != null ">
+				created = #{created},
+			</if>
+                    <if test="modifyed != null ">
+				modifyed = #{modifyed},
+			</if>
+                </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="userLevelMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

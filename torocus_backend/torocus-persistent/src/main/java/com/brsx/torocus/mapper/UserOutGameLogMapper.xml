@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserOutGameLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserOutGameLog" id="userOutgameLog">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="gameSn" column="game_sn"/>
+        <result property="gmtType" column="gmt_type"/>
+        <result property="coinBalance" column="coin_balance"/>
+        <result property="coinAmount" column="coin_amount"/>
+        <result property="coinForward" column="coin_forward"/>
+        <result property="logNumber" column="log_number"/>
+        <result property="gameAmount" column="game_amount"/>
+        <result property="createtime" column="createtime"/>
+    </resultMap>
+
+    <sql id="_table">
+        user_out_game_log
+    </sql>
+
+    <sql id="_fields">
+        id
+        ,user_id,game_sn,gmt_type,coin_balance,coin_amount,game_amount,coin_forward,log_number,createtime
+    </sql>
+
+    <select id="selectByUserId" parameterType="java.util.Map" resultMap="userOutgameLog">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="userId != null ">
+                AND user_id = #{userId}
+            </if>
+        </where>
+        ORDER BY createtime DESC
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.UserOutGameLog">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="userId != null ">
+                user_id,
+            </if>
+            <if test="gameSn != null ">
+                game_sn,
+            </if>
+            <if test="gmtType != null ">
+                gmt_type,
+            </if>
+            <if test="coinBalance != null ">
+                coin_balance,
+            </if>
+            <if test="coinAmount != null ">
+                coin_amount,
+            </if>
+            <if test="gameAmount != null ">
+                game_amount,
+            </if>
+            <if test="coinForward != null ">
+                coin_forward,
+            </if>
+            <if test="logNumber != null ">
+                log_number,
+            </if>
+            <if test="createtime != null ">
+                createtime,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="userId != null ">
+                #{userId},
+            </if>
+            <if test="gameSn != null ">
+                #{gameSn},
+            </if>
+            <if test="gmtType != null ">
+                #{gmtType},
+            </if>
+            <if test="coinBalance != null ">
+                #{coinBalance},
+            </if>
+            <if test="coinAmount != null ">
+                #{coinAmount},
+            </if>
+            <if test="gameAmount != null ">
+                #{gameAmount},
+            </if>
+            <if test="coinForward != null ">
+                #{coinForward},
+            </if>
+            <if test="logNumber != null ">
+                #{logNumber},
+            </if>
+            <if test="createtime != null ">
+                #{createtime},
+            </if>
+        </trim>
+    </insert>
+
+</mapper>

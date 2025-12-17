@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#80000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginLeft="@dimen/dp_30"
+        android:layout_marginRight="@dimen/dp_30"
+        android:orientation="vertical"
+        android:background="@drawable/dialog_update_bg"
+        android:elevation="24dp">
+
+        <!-- 상단: 아이콘 영역 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="@dimen/dp_32"
+            android:paddingBottom="@dimen/dp_16">
+
+            <!-- 업데이트 아이콘 (원형 배경) -->
+            <LinearLayout
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/update_icon_bg"
+                android:gravity="center"
+                android:layout_marginBottom="@dimen/dp_16">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⬇"
+                    android:textSize="32sp"
+                    android:textColor="#00A8FF" />
+            </LinearLayout>
+
+            <!-- 제목 -->
+            <TextView
+                android:id="@+id/dialog_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1F2937"
+                android:gravity="center"
+                android:paddingLeft="@dimen/dp_24"
+                android:paddingRight="@dimen/dp_24" />
+        </LinearLayout>
+
+        <!-- 중간: 버전 정보 및 내용 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/dp_24"
+            android:paddingRight="@dimen/dp_24"
+            android:paddingBottom="@dimen/dp_24">
+
+            <!-- 업데이트 내용 -->
+            <TextView
+                android:id="@+id/dialog_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="15sp"
+                android:textColor="#4B5563"
+                android:lineSpacingExtra="4dp"
+                android:gravity="left"
+                android:paddingTop="@dimen/dp_8"
+                android:paddingBottom="@dimen/dp_8" />
+
+            <!-- 구분선 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/dp_16"
+                android:layout_marginBottom="@dimen/dp_16"
+                android:background="#E5E7EB" />
+        </LinearLayout>
+
+        <!-- 하단: 버튼 영역 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/dp_24"
+            android:paddingRight="@dimen/dp_24"
+            android:paddingBottom="@dimen/dp_24"
+            android:gravity="center">
+
+            <!-- 취소 버튼 -->
+            <TextView
+                android:id="@+id/dialog_cancel"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginRight="@dimen/dp_8"
+                android:background="@drawable/update_cancel_btn_bg"
+                android:gravity="center"
+                android:text="@string/cancel"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#6B7280" />
+
+            <!-- 업데이트 버튼 (주요) -->
+            <TextView
+                android:id="@+id/dialog_sure"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="@dimen/dp_8"
+                android:background="@drawable/update_btn_bg"
+                android:gravity="center"
+                android:text="@string/update_now"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

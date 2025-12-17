@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.SysUserApplyMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.SysUserApply" id="sysUserApplyMap">
+        <result property="id" column="id"/>
+        <result property="sysUserId" column="sys_user_id"/>
+        <result property="applyType" column="apply_type"/>
+        <result property="applyPhone" column="apply_phone"/>
+        <result property="applyNickname" column="apply_nickname"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="operator" column="operator"/>
+        <result property="operatorName" column="operator_name"/>
+        <result property="auditOperator" column="audit_operator"/>
+        <result property="auditOperatorName" column="audit_operator_name"/>
+        <result property="auditRemark" column="audit_remark"/>
+        <result property="auditTime" column="audit_time"/>
+        <result property="status" column="status"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtModified" column="gmt_modified"/>
+    </resultMap>
+
+    <sql id="_table">
+        sys_user_apply
+    </sql>
+
+    <sql id="_fields">
+        id,sys_user_id,apply_type,apply_phone,apply_nickname,rebate_rate,operator,operator_name,audit_operator,audit_operator_name,audit_remark,audit_time,status,gmt_create,gmt_modified
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="sysUserApplyMap">
+        SELECT
+        *
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="sysUserId != null ">
+                AND sys_user_id = #{sysUserId}
+            </if>
+            <if test="applyType != null ">
+                AND apply_type = #{applyType}
+            </if>
+            <if test="applyPhone != null ">
+                AND apply_phone = #{applyPhone}
+            </if>
+            <if test="applyNickname != null ">
+                AND apply_nickname = #{applyNickname}
+            </if>
+            <if test="rebateRate != null ">
+                AND rebate_rate = #{rebateRate}
+            </if>
+            <if test="operator != null ">
+                AND operator = #{operator}
+            </if>
+            <if test="operatorName != null ">
+                AND operator_name = #{operatorName}
+            </if>
+            <if test="auditOperator != null ">
+                AND audit_operator = #{auditOperator}
+            </if>
+            <if test="auditOperatorName != null ">
+                AND audit_operator_name = #{auditOperatorName}
+            </if>
+            <if test="auditRemark != null ">
+                AND audit_remark = #{auditRemark}
+            </if>
+            <if test="auditTime != null ">
+                AND audit_time = #{auditTime}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="gmtCreate != null ">
+                AND gmt_create = #{gmtCreate}
+            </if>
+            <if test="gmtModified != null ">
+                AND gmt_modified = #{gmtModified}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.SysUserApply" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="sysUserId != null ">
+                sys_user_id,
+            </if>
+            <if test="applyType != null ">
+                apply_type,
+            </if>
+            <if test="applyPhone != null ">
+                apply_phone,
+            </if>
+            <if test="applyNickname != null ">
+                apply_nickname,
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate,
+            </if>
+            <if test="operator != null ">
+                operator,
+            </if>
+            <if test="operatorName != null ">
+                operator_name,
+            </if>
+            <if test="auditOperator != null ">
+                audit_operator,
+            </if>
+            <if test="auditOperatorName != null ">
+                audit_operator_name,
+            </if>
+            <if test="auditRemark != null ">
+                audit_remark,
+            </if>
+            <if test="auditTime != null ">
+                audit_time,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create,
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="sysUserId != null ">
+                #{sysUserId},
+            </if>
+            <if test="applyType != null ">
+                #{applyType},
+            </if>
+            <if test="applyPhone != null ">
+                #{applyPhone},
+            </if>
+            <if test="applyNickname != null ">
+                #{applyNickname},
+            </if>
+            <if test="rebateRate != null ">
+                #{rebateRate},
+            </if>
+            <if test="operator != null ">
+                #{operator},
+            </if>
+            <if test="operatorName != null ">
+                #{operatorName},
+            </if>
+            <if test="auditOperator != null ">
+                #{auditOperator},
+            </if>
+            <if test="auditOperatorName != null ">
+                #{auditOperatorName},
+            </if>
+            <if test="auditRemark != null ">
+                #{auditRemark},
+            </if>
+            <if test="auditTime != null ">
+                #{auditTime},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="gmtCreate != null ">
+                #{gmtCreate},
+            </if>
+            <if test="gmtModified != null ">
+                #{gmtModified},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.SysUserApply">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="sysUserId != null ">
+                sys_user_id = #{sysUserId},
+            </if>
+            <if test="applyType != null ">
+                apply_type = #{applyType},
+            </if>
+            <if test="applyPhone != null ">
+                apply_phone = #{applyPhone},
+            </if>
+            <if test="applyNickname != null ">
+                apply_nickname = #{applyNickname},
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate = #{rebateRate},
+            </if>
+            <if test="operator != null ">
+                operator = #{operator},
+            </if>
+            <if test="operatorName != null ">
+                operator_name = #{operatorName},
+            </if>
+            <if test="auditOperator != null ">
+                audit_operator = #{auditOperator},
+            </if>
+            <if test="auditOperatorName != null ">
+                audit_operator_name = #{auditOperatorName},
+            </if>
+            <if test="auditRemark != null ">
+                audit_remark = #{auditRemark},
+            </if>
+            <if test="auditTime != null ">
+                audit_time = #{auditTime},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="gmtCreate != null ">
+                gmt_create = #{gmtCreate},
+            </if>
+            <if test="gmtModified != null ">
+                gmt_modified = #{gmtModified},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="sysUserApplyMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectApplyByName" resultMap="sysUserApplyMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        <where>
+            <if test="nickName != null and '' != nickName">
+                and (apply_nickname like CONCAT('%',#{nickName},'%') or
+                apply_phone like CONCAT('%',#{nickName},'%'))
+            </if>
+        </where>
+        order by gmt_create desc
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+</mapper>

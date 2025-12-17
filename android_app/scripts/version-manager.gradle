@@ -1,0 +1,65 @@
+/**
+ * Version Manager Gradle Script
+ * Automatically increments version on each release build
+ */
+
+def versionPropertiesFile = file('../version.properties')
+def versionProperties = new Properties()
+
+// Load existing version properties or create defaults
+if (versionPropertiesFile.exists()) {
+    versionPropertiesFile.withInputStream { stream ->
+        versionProperties.load(stream)
+    }
+} else {
+    versionProperties['VERSION_NAME'] = '1.0.0'
+    versionProperties['VERSION_CODE'] = '1'
+}
+
+def versionName = versionProperties['VERSION_NAME'] ?: '1.0.0'
+def versionCode = (versionProperties['VERSION_CODE'] ?: '1').toInteger()
+
+// Increment version only for release builds
+android.applicationVariants.all { variant ->
+    if (variant.buildType.name == 'release') {
+        variant.assembleProvider.configure {
+            doFirst {
+                // Parse version name (e.g., "1.0.0")
+                def versionParts = versionName.split('\\.')
+                def major = versionParts[0].toInteger()
+                def minor = versionParts[1].toInteger()
+                def patch = versionParts[2].toInteger()
+                
+                // Increment patch version
+                patch++
+                versionCode++
+                
+                // Update version name
+                versionName = "${major}.${minor}.${patch}"
+                
+                // Save updated version
+                versionProperties['VERSION_NAME'] = versionName
+                versionProperties['VERSION_CODE'] = versionCode.toString()
+                
+                versionPropertiesFile.withWriter { writer ->
+                    versionProperties.store(writer, 'Version Management Properties - Auto-generated')
+                }
+                
+                println "=========================================="
+                println "Version Updated:"
+                println "  Version Name: ${versionName}"
+                println "  Version Code: ${versionCode}"
+                println "=========================================="
+            }
+        }
+    }
+}
+
+// Apply version to defaultConfig
+android {
+    defaultConfig {
+        versionName versionName
+        versionCode versionCode
+    }
+}
+

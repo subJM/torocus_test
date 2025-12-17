@@ -1,0 +1,1005 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+    
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refreshLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                
+                <!-- ============================================ -->
+                <!-- Total Assets Card (OKX Style) -->
+                <!-- ============================================ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginTop="@dimen/dp_24"
+                    android:layout_marginBottom="@dimen/dp_16"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="vertical"
+                    android:padding="@dimen/dp_20">
+                    
+                    <!-- Header: Title and Today Change -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/total_asset"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_18"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_4"
+                                android:text="Portfolio Value"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="end">
+                            
+                            <TextView
+                                android:id="@+id/tv_portfolio_change"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_portfolio_change_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_2"
+                                android:text="+$0.00"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_13" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    
+                    <!-- Total Value (Large) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dp_16"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        
+                        <TextView
+                            android:id="@+id/total"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="$0.00"
+                            android:textColor="#FFFFFF"
+                            android:textSize="36sp"
+                            android:textStyle="bold" />
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:text="@string/total_portfolio_value"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                    
+                    <!-- Action Buttons: Deposit, Withdraw, Transfer, History -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dp_20"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/okx_wallet_button_green"
+                                android:src="@drawable/ic_wallet_deposit"
+                                android:scaleType="centerInside"
+                                android:padding="@dimen/dp_12" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_8"
+                                android:text="@string/deposit"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/okx_wallet_button_yellow"
+                                android:src="@drawable/ic_wallet_withdraw"
+                                android:scaleType="centerInside"
+                                android:padding="@dimen/dp_12" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_8"
+                                android:text="@string/withdraw"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/okx_wallet_button_blue"
+                                android:src="@drawable/ic_wallet_transfer"
+                                android:scaleType="centerInside"
+                                android:padding="@dimen/dp_12" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_8"
+                                android:text="@string/wallet_swap"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/okx_wallet_button_green"
+                                android:src="@drawable/ic_wallet_history"
+                                android:scaleType="centerInside"
+                                android:padding="@dimen/dp_12" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_8"
+                                android:text="@string/wallet_history"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- ============================================ -->
+                <!-- Allocation Section (OKX Style) -->
+                <!-- ============================================ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_16"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="vertical"
+                    android:padding="@dimen/dp_16">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Allocation"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/font_16"
+                        android:textStyle="bold" />
+                    
+                    <!-- Progress Bar (Horizontal) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="@dimen/dp_12"
+                        android:orientation="horizontal"
+                        android:background="@color/divider">
+                        
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.4"
+                            android:background="#2196F3" />
+                        
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.3"
+                            android:background="#FFC107" />
+                        
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.3"
+                            android:background="#4CAF50" />
+                    </LinearLayout>
+                    
+                    <!-- Categories -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dp_12"
+                        android:orientation="horizontal">
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:background="#2196F3"
+                                android:layout_marginRight="@dimen/dp_8" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Funding"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:background="#FFC107"
+                                android:layout_marginRight="@dimen/dp_8" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Trading"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:background="#4CAF50"
+                                android:layout_marginRight="@dimen/dp_8" />
+                            
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Earn"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- ============================================ -->
+                <!-- Assets Section -->
+                <!-- ============================================ -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginTop="@dimen/dp_8"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:text="@string/my_bit"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/font_18"
+                    android:textStyle="bold" />
+                
+                <!-- Cash Subsection -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_8"
+                    android:text="Cash"
+                                android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/font_14" />
+                
+                <!-- USDT (TRC20) -->
+                <LinearLayout
+                    android:id="@+id/usdt_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_usdt"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_usdt_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="USDT"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_usdt_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$1.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_usdt_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_usdt_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_usdt_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                                android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- Crypto Subsection -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginTop="@dimen/dp_8"
+                    android:layout_marginBottom="@dimen/dp_8"
+                    android:text="Crypto"
+                                android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/font_14" />
+                
+                <!-- CNM (BSC BEP-20) -->
+                <!-- CNM (BSC BEP-20) -->
+                <LinearLayout
+                    android:id="@+id/cnm_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_cnm"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_cnm_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="CNM"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_cnm_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$0.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_cnm_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_cnm_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_cnm_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- BNB -->
+                <LinearLayout
+                    android:id="@+id/bnb_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_bnb"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_bnb_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="BNB"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_bnb_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$0.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_bnb_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_bnb_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_bnb_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                                android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- TRX -->
+                <LinearLayout
+                    android:id="@+id/trx_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_trx"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_trx_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="TRX"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_trx_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$0.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_trx_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_trx_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_trx_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                                android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- ETH -->
+                <LinearLayout
+                    android:id="@+id/eth_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_eth"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_eth_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ETH"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_eth_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$0.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_eth_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_eth_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_eth_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                                android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- BTC -->
+                <LinearLayout
+                    android:id="@+id/btc_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_btc"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_btc_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="BTC"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_btc_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$0.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_btc_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_btc_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_btc_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                                android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- SOL -->
+                <LinearLayout
+                    android:id="@+id/sol_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_16"
+                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@drawable/light_card_bg"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_16">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_coin_sol"
+                        android:background="@drawable/circular_logo_bg" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_sol_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SOL"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_16"
+                                android:textStyle="bold" />
+                            
+                            <TextView
+                                android:id="@+id/tv_sol_price"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="$0.00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/font_14" />
+                        </LinearLayout>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_4"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:id="@+id/tv_sol_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.000000"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/font_14" />
+                            
+                            <TextView
+                                android:id="@+id/tv_sol_change"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+0.00%"
+                                android:textColor="#4CAF50"
+                                android:textSize="@dimen/font_12" />
+                        </LinearLayout>
+                        
+                        <TextView
+                            android:id="@+id/tv_sol_rmb"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_2"
+                            android:text="≈$0.00"
+                                android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/font_12" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <!-- Bottom Padding -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp_24" />
+            </LinearLayout>
+        </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

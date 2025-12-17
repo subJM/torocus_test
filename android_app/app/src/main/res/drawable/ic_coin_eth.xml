@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ethereum Logo - Purple/Indigo theme -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    
+    <!-- Background Circle -->
+    <path
+        android:fillColor="#627EEA"
+        android:pathData="M24,24m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0"/>
+    
+    <!-- ETH Diamond Top -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.8"
+        android:pathData="M24,10L24,22.5L33,24.5L24,10Z"/>
+    
+    <!-- ETH Diamond Left -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.6"
+        android:pathData="M24,10L15,24.5L24,22.5L24,10Z"/>
+    
+    <!-- ETH Diamond Bottom -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.8"
+        android:pathData="M24,38L24,27L33,25.5L24,38Z"/>
+    
+    <!-- ETH Diamond Right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.6"
+        android:pathData="M24,38L15,25.5L24,27L24,38Z"/>
+</vector>

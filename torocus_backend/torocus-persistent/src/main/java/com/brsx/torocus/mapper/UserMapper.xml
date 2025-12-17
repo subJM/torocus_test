@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.User" id="userMap">
+        <result property="id" column="id"/>
+        <result property="headimgurl" column="headimgurl"/>
+        <result property="nickName" column="nickname"/>
+        <result property="sex" column="sex"/>
+        <result property="age" column="age"/>
+        <result property="realName" column="real_name"/>
+        <result property="regIp" column="reg_ip"/>
+        <result property="lastLoginIp" column="last_login_ip"/>
+        <result property="lastLoginTime" column="last_login_time"/>
+        <result property="status" column="status"/>
+        <result property="source" column="source"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="inviteCode" column="invite_code"/>
+        <result property="agencyId" column="agency_id"/>
+        <result property="isDelete" column="is_delete"/>
+        <result property="password" column="password"/>
+        <result property="payPassword" column="pay_password"/>
+        <result property="created" column="created"/>
+        <result property="modifyed" column="modifyed"/>
+        <result property="signature" column="signature"/>
+        <result property="bitstatus" column="bitstatus"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="inviteId" column="invite_id"/>
+        <result property="torocusOutLimits" column="torocus_out_limits"/>
+    </resultMap>
+    <resultMap id="UserWalletDtoMap" type="com.brsx.torocus.dto.UserWalletDto" extends="userMap">
+        <result property="balance" column="balance"/>
+        <result property="bitUsdtErc20" column="bit_usdt_erc20"/>
+        <result property="bitTorocusTrc20" column="bit_torocus_trc20"/>
+        <result property="bitTorocusErc20" column="bit_torocus_erc20"/>
+        <!-- bit_trx, bit_bnb 등은 user_wallet 테이블에 있으므로 user 테이블 조회 시 제외 -->
+        <result property="bitTrx" column="bit_trx"/>
+        <result property="bitEth" column="bit_eth"/>
+        <result property="bitBtc" column="bit_btc"/>
+        <result property="bitBnb" column="bit_bnb"/>
+        <result property="bitSol" column="bit_sol"/>
+        <result property="bitTorocusTrc20Addr" column="bit_torocus_trc20_addr"/>
+        <result property="bitTorocusErc20Addr" column="bit_torocus_erc20_addr"/>
+        <result property="bitTrxAddr" column="bit_trx_addr"/>
+        <result property="bitEthAddr" column="bit_eth_addr"/>
+        <result property="bitBtcAddr" column="bit_btc_addr"/>
+        <result property="bitBnbAddr" column="bit_bnb_addr"/>
+        <result property="bitSolAddr" column="bit_sol_addr"/>
+        <result property="bitUsdtErc20Addr" column="bit_usdt_erc20_addr"/>
+        <result property="totalOutAmount" column="totalOutAmount"/>
+    </resultMap>
+    <resultMap id="ExportUserDtoMap" type="com.brsx.torocus.dto.ExportUserDto">
+        <result property="id" column="id"/>
+        <result property="nickName" column="nickname"/>
+        <result property="phone" column="phone"/>
+        <result property="created" column="created"/>
+        <result property="email" column="email"/>
+        <result property="bitUsdtErc20" column="bit_usdt_erc20"/>
+        <result property="bitTorocusTrc20" column="bit_torocus_trc20"/>
+        <result property="bitTrx" column="bit_trx"/>
+        <result property="bitEth" column="bit_eth"/>
+        <result property="bitBtc" column="bit_btc"/>
+        <result property="bitBnb" column="bit_bnb"/>
+        <result property="bitSol" column="bit_sol"/>
+        <result property="bitTorocusTrc20Addr" column="bit_torocus_trc20_addr"/>
+        <result property="bitTrxAddr" column="bit_trx_addr"/>
+        <result property="bitEthAddr" column="bit_eth_addr"/>
+        <result property="bitBtcAddr" column="bit_btc_addr"/>
+        <result property="bitBnbAddr" column="bit_bnb_addr"/>
+        <result property="bitSolAddr" column="bit_sol_addr"/>
+        <result property="bitUsdtErc20Addr" column="bit_usdt_erc20_addr"/>
+    </resultMap>
+
+    <resultMap id="MoreResultMap" type="com.brsx.torocus.dto.SysUserDto">
+        <id property="id" column="id"/>
+        <result property="phone" column="phone"/>
+        <result property="nickName" column="nickname"/>
+        <result property="rebateRate" column="rebate_rate"/>
+        <result property="agencyId" column="agency_id"/>
+        <result property="created" column="created"/>
+        <association property="belongOneAgentId" select="selectBelongOneAgentName" javaType="java.lang.String" column="agency_id"/>
+        <association property="belongHeadOfficeId" select="selectBelongHeadOfficeName" javaType="java.lang.String" column="agency_id"/>
+        <association property="totalGames" select="selectTotalGames" javaType="java.lang.Integer" column="id"/>
+        <association property="dayUserGames" select="selectDayUserGames" javaType="java.lang.Integer" column="id"/>
+        <association property="totalConsume" select="selectTotalConsume" javaType="java.lang.Integer" column="id"/>
+        <association property="dayConsume" select="selectDayConsume" javaType="java.lang.Integer" column="id"/>
+    </resultMap>
+
+    <select id="selectBelongOneAgentName" resultType="java.lang.String">
+        select t1.nickname
+        from sys_user t1
+                 join (select agency_id from sys_user where id = #{agency_id}) t2 on t1.id = t2.agency_id limit 1
+    </select>
+    <select id="selectBelongHeadOfficeName" resultType="java.lang.String">
+        select a.nickname
+        from sys_user a
+                 join
+             (select t1.agency_id
+              from sys_user t1
+                       join (select agency_id from sys_user where id = #{agency_id}) t2 on t1.id = t2.agency_id limit 1) b
+             on a.id = b.agency_id
+    </select>
+    <select id="selectTotalGames" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT COUNT(id) num1 FROM out_game_ogl_bill WHERE user_id = #{id}) AS t1
+                 JOIN (SELECT COUNT(id) num2 FROM user_game_log WHERE start_uid = #{id}) AS t2
+                 JOIN (SELECT COUNT(id) num3 FROM user_game_log WHERE rec_uid = #{id}) AS t3
+    </select>
+    <select id="selectDayUserGames" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT COUNT(id) num1
+              FROM out_game_ogl_bill
+              WHERE user_id = #{id}
+                and DATE_FORMAT(gmt_create_ydmstr, '%Y-%m-%d') = CURDATE()) AS t1
+                 JOIN (SELECT COUNT(id) num2
+                       FROM user_game_log
+                       WHERE start_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()) AS t2
+                 JOIN (SELECT COUNT(id) num3
+                       FROM user_game_log
+                       WHERE rec_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()) AS t3
+    </select>
+    <select id="selectTotalConsume" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT IFNULL(SUM(consume), 0) num1
+              FROM out_game_ogl_bill
+              WHERE user_id = #{id}
+             ) AS t1
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num2
+                       FROM user_game_log
+                       WHERE start_uid = #{id}
+        ) AS t2
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num3
+                       FROM user_game_log
+                       WHERE rec_uid = #{id}
+        ) AS t3
+    </select>
+    <select id="selectDayConsume" resultType="java.lang.Integer">
+        SELECT t1.num1 + t2.num2 + t3.num3
+        FROM (SELECT IFNULL(SUM(consume), 0) num1
+              FROM out_game_ogl_bill
+              WHERE user_id = #{id}
+                and gmt_create_ydmstr = CURDATE()
+             ) AS t1
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num2
+                       FROM user_game_log
+                       WHERE start_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()
+        ) AS t2
+                 JOIN (SELECT IFNULL(SUM(deposit_amount), 0) num3
+                       FROM user_game_log
+                       WHERE rec_uid = #{id}
+                         and DATE_FORMAT(start_time, '%Y-%m-%d') = CURDATE()
+        ) AS t3
+    </select>
+
+    <sql id="_table">
+        user
+    </sql>
+
+    <sql id="_fields">
+        id
+        ,headimgurl,nickname,sex,age,real_name,reg_ip,last_login_ip,last_login_time,status,
+        source,phone,email,invite_code,is_delete,password,pay_password,created,modifyed,signature,bitstatus,agency_id,rebate_rate,invite_id,
+        torocus_out_limits
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="userMap">
+        SELECT
+        id, headimgurl, nickname, sex, age, real_name, reg_ip, last_login_ip, last_login_time,
+        status, source, phone, email, invite_code, agency_id, is_delete, password, pay_password,
+        created, modifyed, signature, bitstatus, rebate_rate, invite_id, torocus_out_limits
+        from
+        <include refid="_table"/>
+        <where>
+            <if test="id != null ">
+                AND id = #{id}
+            </if>
+            <if test="headimgurl != null ">
+                AND headimgurl = #{headimgurl}
+            </if>
+            <if test="nickName != null ">
+                AND nickname = #{nickName}
+            </if>
+            <if test="sex != null ">
+                AND sex = #{sex}
+            </if>
+            <if test="age != null ">
+                AND age = #{age}
+            </if>
+            <if test="realName != null ">
+                AND real_name = #{realName}
+            </if>
+            <if test="regIp != null ">
+                AND reg_ip = #{regIp}
+            </if>
+            <if test="lastLoginIp != null ">
+                AND last_login_ip = #{lastLoginIp}
+            </if>
+            <if test="lastLoginTime != null ">
+                AND last_login_time = #{lastLoginTime}
+            </if>
+            <if test="status != null ">
+                AND status = #{status}
+            </if>
+            <if test="source != null ">
+                AND source = #{source}
+            </if>
+            <if test="phone != null ">
+                AND phone = CAST(#{phone} AS UNSIGNED)
+            </if>
+            <if test="email != null ">
+                AND email = #{email}
+            </if>
+            <if test="inviteCode != null ">
+                AND invite_code = #{inviteCode}
+            </if>
+            <if test="isDelete != null ">
+                AND is_delete = #{isDelete}
+            </if>
+            <if test="password != null ">
+                AND password = #{password}
+            </if>
+            <if test="payPassword != null ">
+                AND pay_password = #{payPassword}
+            </if>
+            <if test="created != null ">
+                AND created = #{created}
+            </if>
+            <if test="modifyed != null ">
+                AND modifyed = #{modifyed}
+            </if>
+            <if test="signature != null ">
+                AND signature = #{signature}
+            </if>
+            <if test="bitstatus != null ">
+                AND bitstatus = #{bitstatus}
+            </if>
+            <if test="agencyId != null ">
+                AND agency_id = #{agencyId}
+            </if>
+            <if test="rebateRate != null ">
+                AND rebate_rate = #{rebateRate}
+            </if>
+            <if test="inviteId != null ">
+                AND invite_id = #{inviteId}
+            </if>
+            <if test="torocusOutLimits != null ">
+                AND torocus_out_limits = #{torocusOutLimits}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.User" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="headimgurl != null ">
+                headimgurl,
+            </if>
+            <if test="nickName != null ">
+                nickname,
+            </if>
+            <if test="sex != null ">
+                sex,
+            </if>
+            <if test="age != null ">
+                age,
+            </if>
+            <if test="realName != null ">
+                real_name,
+            </if>
+            <if test="regIp != null ">
+                reg_ip,
+            </if>
+            <if test="lastLoginIp != null ">
+                last_login_ip,
+            </if>
+            <if test="lastLoginTime != null ">
+                last_login_time,
+            </if>
+            <if test="status != null ">
+                status,
+            </if>
+            <if test="source != null ">
+                source,
+            </if>
+            <if test="phone != null ">
+                phone,
+            </if>
+            <if test="email != null ">
+                email,
+            </if>
+            <if test="inviteCode != null ">
+                invite_code,
+            </if>
+            <if test="isDelete != null ">
+                is_delete,
+            </if>
+            <if test="password != null ">
+                password,
+            </if>
+            <if test="payPassword != null ">
+                pay_password,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="modifyed != null ">
+                modifyed,
+            </if>
+            <if test="signature != null ">
+                signature,
+            </if>
+            <if test="bitstatus != null ">
+                bitstatus,
+            </if>
+            <if test="agencyId != null ">
+                agency_id,
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate,
+            </if>
+            <if test="inviteId != null ">
+                invite_id,
+            </if>
+            <if test="torocusOutLimits != null ">
+                torocus_out_limits,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="headimgurl != null ">
+                #{headimgurl},
+            </if>
+            <if test="nickName != null ">
+                #{nickName},
+            </if>
+            <if test="sex != null ">
+                #{sex},
+            </if>
+            <if test="age != null ">
+                #{age},
+            </if>
+            <if test="realName != null ">
+                #{realName},
+            </if>
+            <if test="regIp != null ">
+                #{regIp},
+            </if>
+            <if test="lastLoginIp != null ">
+                #{lastLoginIp},
+            </if>
+            <if test="lastLoginTime != null ">
+                #{lastLoginTime},
+            </if>
+            <if test="status != null ">
+                #{status},
+            </if>
+            <if test="source != null ">
+                #{source},
+            </if>
+            <if test="phone != null ">
+                #{phone},
+            </if>
+            <if test="email != null ">
+                #{email},
+            </if>
+            <if test="inviteCode != null ">
+                #{inviteCode},
+            </if>
+            <if test="isDelete != null ">
+                #{isDelete},
+            </if>
+            <if test="password != null ">
+                #{password},
+            </if>
+            <if test="payPassword != null ">
+                #{payPassword},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="modifyed != null ">
+                #{modifyed},
+            </if>
+            <if test="signature != null ">
+                #{signature},
+            </if>
+            <if test="bitstatus != null ">
+                #{bitstatus},
+            </if>
+            <if test="agencyId != null ">
+                #{agencyId},
+            </if>
+            <if test="rebateRate != null ">
+                #{rebateRate},
+            </if>
+            <if test="inviteId != null ">
+                #{inviteId},
+            </if>
+            <if test="torocusOutLimits != null ">
+                #{torocusOutLimits},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.User">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="headimgurl != null ">
+                headimgurl = #{headimgurl},
+            </if>
+            <if test="nickName != null ">
+                nickname = #{nickName},
+            </if>
+            <if test="sex != null">
+                sex = #{sex},
+            </if>
+            <if test="sex == -1">
+                sex = null,
+            </if>
+            <if test="age != null">
+                age = #{age},
+            </if>
+            <if test="age == -1">
+                age = null,
+            </if>
+            <if test="realName != null ">
+                real_name = #{realName},
+            </if>
+            <if test="regIp != null ">
+                reg_ip = #{regIp},
+            </if>
+            <if test="lastLoginIp != null ">
+                last_login_ip = #{lastLoginIp},
+            </if>
+            <if test="lastLoginTime != null ">
+                last_login_time = #{lastLoginTime},
+            </if>
+            <if test="status != null ">
+                status = #{status},
+            </if>
+            <if test="source != null ">
+                source = #{source},
+            </if>
+            <if test="phone != null ">
+                phone = #{phone},
+            </if>
+            <if test="email != null ">
+                email = #{email},
+            </if>
+            <if test="inviteCode != null ">
+                invite_code = #{inviteCode},
+            </if>
+            <if test="isDelete != null ">
+                is_delete = #{isDelete},
+            </if>
+            <if test="password != null ">
+                password = #{password},
+            </if>
+            <if test="payPassword != null ">
+                pay_password = #{payPassword},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="modifyed != null ">
+                modifyed = #{modifyed},
+            </if>
+            <if test="signature != null ">
+                signature = #{signature},
+            </if>
+            <if test="bitstatus != null ">
+                bitstatus = #{bitstatus},
+            </if>
+            <if test="agencyId != null ">
+                agency_id = #{agencyId},
+            </if>
+            <if test="rebateRate != null ">
+                rebate_rate = #{rebateRate},
+            </if>
+            <if test="inviteId != null ">
+                invite_id = #{inviteId},
+            </if>
+            <if test="torocusOutLimits != null ">
+                torocus_out_limits = #{torocusOutLimits},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateBitStatus">
+        UPDATE `user`
+        SET bitstatus = #{bitStatus}
+    </update>
+
+    <select id="selectById" resultMap="userMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+    <select id="getByIdAndPhone" resultMap="userMap">
+        select
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        <where>
+            <if test="idAndPhone!=null and ''!=idAndPhone">
+                and (id=#{idAndPhone} or
+                phone=#{idAndPhone})
+            </if>
+        </where>
+
+    </select>
+    <select id="getByPhoneAndEmail" resultMap="userMap">
+        select
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        <where>
+            <if test="phoneAndEmail!=null and ''!=phoneAndEmail">
+                and( phone=#{phoneAndEmail} or
+                email=#{phoneAndEmail})
+            </if>
+        </where>
+    </select>
+    <select id="getByPhone" resultMap="userMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where phone = CAST(#{phone} AS UNSIGNED)
+
+    </select>
+    <select id="selectByIdAndPhoneAndNickName" resultMap="UserWalletDtoMap">
+        SELECT
+        t1.id,
+        t1.phone,
+        t1.email,
+        t1.nickname,
+        t1.created,
+        t1.sex,
+        t1.age,
+        t2.balance,
+        t1.`status`,
+        t1.bitstatus,
+        t1.invite_id,
+        t1.torocus_out_limits,
+        t2.bit_usdt_erc20,
+        t2.bit_torocus_trc20 as bit_torocus_trc20,
+        t2.bit_torocus_erc20 as bit_torocus_erc20,
+        t2.bit_trx,
+        t2.bit_eth,
+        t2.bit_btc,
+        t2.bit_bnb,
+        t2.bit_sol,
+        t2.bit_torocus_trc20_addr,
+        t2.bit_torocus_erc20_addr,
+        t2.bit_trx_addr,
+        t2.bit_eth_addr,
+        t2.bit_btc_addr,
+        t2.bit_bnb_addr,
+        t2.bit_sol_addr,
+        t2.bit_usdt_erc20_addr,
+        ( SELECT IFNULL( SUM( bit_amount ), 0 ) FROM user_wallet_bitts_log WHERE from_uid = t1.id AND inout_type = 2 AND bit_name = 'TOROCUS_TRC20' )
+        AS totalOutAmount
+        FROM
+        `user` t1
+        LEFT JOIN user_wallet t2 ON t2.uid = t1.id
+        <where>
+            and t1.is_delete= 0
+            <if test="idAndPhoneAndNickName != null and '' != idAndPhoneAndNickName">
+                and (t1.id=#{idAndPhoneAndNickName} or
+                t1.phone like CONCAT('%',#{idAndPhoneAndNickName},'%') or
+                t1.nickname like CONCAT('%',#{idAndPhoneAndNickName},'%'))
+            </if>
+            <if test="virtualAddress != null and '' != virtualAddress">
+                and (t2.bit_torocus_trc20_addr = #{virtualAddress} or
+                t2.bit_trx_addr = #{virtualAddress} or
+                t2.bit_eth_addr = #{virtualAddress} or
+                t2.bit_btc_addr = #{virtualAddress} or
+                t2.bit_bnb_addr = #{virtualAddress} or
+                t2.bit_sol_addr = #{virtualAddress} or
+                t2.bit_usdt_erc20_addr = #{virtualAddress}
+                )
+            </if>
+            <if test="bitstatus != null and '' != bitstatus">
+                and t1.bitstatus = #{bitstatus}
+            </if>
+        </where>
+        order by t1.created desc
+    </select>
+    <select id="selectByNickName" resultMap="userMap">
+        SELECT
+        <include refid="_fields"/>
+        from
+        <include refid="_table"/>
+        where
+        nickname like CONCAT('%',#{nickName},'%'))
+    </select>
+    <select id="selectByEmail" resultMap="userMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where email = #{email}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+
+    <select id="getByPhoneList" resultMap="userMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where phone in (
+        <foreach collection="phones" item="phone" separator=",">#{phone}</foreach>
+        )
+    </select>
+    <select id="exportUser" resultMap="ExportUserDtoMap">
+        SELECT
+        t1.id,
+        t1.phone,
+        t1.email,
+        t1.nickname,
+        t1.created,
+        t2.bit_usdt_erc20,
+        t2.bit_torocus_trc20,
+        t2.bit_trx,
+        t2.bit_eth,
+        t2.bit_btc,
+        t2.bit_bnb,
+        t2.bit_sol,
+        t2.bit_torocus_trc20_addr,
+        t2.bit_trx_addr,
+        t2.bit_eth_addr,
+        t2.bit_btc_addr,
+        t2.bit_bnb_addr,
+        t2.bit_sol_addr,
+        t2.bit_usdt_erc20_addr
+        FROM
+        `user` t1
+        LEFT JOIN user_wallet t2 ON t2.uid = t1.id
+        <where>
+            and t1.is_delete= 0
+            <if test="idAndPhoneAndNickName != null and '' != idAndPhoneAndNickName">
+                and (t1.id=#{idAndPhoneAndNickName} or
+                t1.phone like CONCAT('%',#{idAndPhoneAndNickName},'%') or
+                t1.nickname like CONCAT('%',#{idAndPhoneAndNickName},'%'))
+            </if>
+            <if test="virtualAddress != null and '' != virtualAddress">
+                and (t2.bit_torocus_trc20_addr = #{virtualAddress} or
+                t2.bit_trx_addr = #{virtualAddress} or
+                t2.bit_eth_addr = #{virtualAddress} or
+                t2.bit_btc_addr = #{virtualAddress} or
+                t2.bit_bnb_addr = #{virtualAddress} or
+                t2.bit_sol_addr = #{virtualAddress} or
+                t2.bit_usdt_erc20_addr = #{virtualAddress}
+                )
+            </if>
+        </where>
+        order by t1.created desc
+    </select>
+    <select id="selectAllByPhone" resultMap="userMap">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where phone like CONCAT('%',#{phone},'%')
+    </select>
+
+    <select id="selectByInviteCode" resultMap="userMap">
+        select
+        <include refid="_fields"/>
+        from
+        <include refid="_table"/>
+        where
+        invite_code = #{sb}
+    </select>
+
+    <update id="updateInviteCode" parameterType="java.util.Map">
+        UPDATE
+        <include refid="_table"/>
+        SET invite_code = #{inviteCode},
+            modifyed = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="getUsers" resultMap="userMap">
+        select
+        <include refid="_fields"/>
+        from
+        <include refid="_table"/>
+        where
+        invite_code is null
+    </select>
+
+    <select id="selectUserListById" resultMap="MoreResultMap">
+        SELECT
+        t1.id,
+        t1.nickname,
+        t1.phone,
+        t1.created,
+        IFNULL(t1.rebate_rate,0) as rebate_rate,
+        t1.agency_id,
+        t2.nickname as belongTwoAgentId
+        FROM
+        user t1
+        left join sys_user t2 on t1.agency_id = t2.id
+        WHERE
+        t1.agency_id = #{id}
+        AND t1.is_delete = 0
+        AND t1.status = 1
+        <if test="nickName != null and '' != nickName">
+            AND t1.nickname like CONCAT('%',#{nickName},'%')
+        </if>
+        ORDER BY
+        t1.created DESC
+    </select>
+    
+    <update id="updateStatus" parameterType="java.lang.Integer">
+        UPDATE `user` SET status = #{status} ,modifyed = now() 
+    </update>
+</mapper>

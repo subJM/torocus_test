@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.FeeConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.brsx.torocus.model.FeeConfig">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="coin_type" jdbcType="VARCHAR" property="coinType" />
+        <result column="fee_type" jdbcType="VARCHAR" property="feeType" />
+        <result column="fixed_fee" jdbcType="DECIMAL" property="fixedFee" />
+        <result column="rate_fee" jdbcType="DECIMAL" property="rateFee" />
+        <result column="min_fee" jdbcType="DECIMAL" property="minFee" />
+        <result column="max_fee" jdbcType="DECIMAL" property="maxFee" />
+        <result column="gas_refill_amount" jdbcType="DECIMAL" property="gasRefillAmount" />
+        <result column="gas_min_threshold" jdbcType="DECIMAL" property="gasMinThreshold" />
+        <result column="enabled" jdbcType="INTEGER" property="enabled" />
+        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+        <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, coin_type, fee_type, fixed_fee, rate_fee, min_fee, max_fee, 
+        gas_refill_amount, gas_min_threshold, enabled, created_at, updated_at
+    </sql>
+
+    <!-- 코인 타입별 조회 -->
+    <select id="selectByCoinType" parameterType="string" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM fee_config
+        WHERE coin_type = #{coinType,jdbcType=VARCHAR}
+        AND enabled = 1
+    </select>
+
+    <!-- 업데이트 -->
+    <update id="updateByPrimaryKey" parameterType="com.brsx.torocus.model.FeeConfig">
+        UPDATE fee_config
+        <set>
+            <if test="feeType != null">
+                fee_type = #{feeType,jdbcType=VARCHAR},
+            </if>
+            <if test="fixedFee != null">
+                fixed_fee = #{fixedFee,jdbcType=DECIMAL},
+            </if>
+            <if test="rateFee != null">
+                rate_fee = #{rateFee,jdbcType=DECIMAL},
+            </if>
+            <if test="minFee != null">
+                min_fee = #{minFee,jdbcType=DECIMAL},
+            </if>
+            <if test="maxFee != null">
+                max_fee = #{maxFee,jdbcType=DECIMAL},
+            </if>
+            <if test="gasRefillAmount != null">
+                gas_refill_amount = #{gasRefillAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="gasMinThreshold != null">
+                gas_min_threshold = #{gasMinThreshold,jdbcType=DECIMAL},
+            </if>
+            <if test="enabled != null">
+                enabled = #{enabled,jdbcType=INTEGER},
+            </if>
+        </set>
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <!-- 삽입 -->
+    <insert id="insert" parameterType="com.brsx.torocus.model.FeeConfig" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO fee_config (
+            coin_type, fee_type, fixed_fee, rate_fee, min_fee, max_fee,
+            gas_refill_amount, gas_min_threshold, enabled
+        ) VALUES (
+            #{coinType,jdbcType=VARCHAR},
+            #{feeType,jdbcType=VARCHAR},
+            #{fixedFee,jdbcType=DECIMAL},
+            #{rateFee,jdbcType=DECIMAL},
+            #{minFee,jdbcType=DECIMAL},
+            #{maxFee,jdbcType=DECIMAL},
+            #{gasRefillAmount,jdbcType=DECIMAL},
+            #{gasMinThreshold,jdbcType=DECIMAL},
+            #{enabled,jdbcType=INTEGER}
+        )
+    </insert>
+
+</mapper>
+

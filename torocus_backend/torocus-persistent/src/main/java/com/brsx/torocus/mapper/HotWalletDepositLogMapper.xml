@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.HotWalletDepositLogMapper">
+
+    <resultMap id="DepositLogResult" type="com.brsx.torocus.model.HotWalletDepositLog">
+        <id column="id" property="id"/>
+        <result column="coin_type" property="coinType"/>
+        <result column="tx_hash" property="txHash"/>
+        <result column="from_address" property="fromAddress"/>
+        <result column="to_address" property="toAddress"/>
+        <result column="amount" property="amount"/>
+        <result column="block_number" property="blockNumber"/>
+        <result column="user_id" property="userId"/>
+        <result column="status" property="status"/>
+        <result column="memo" property="memo"/>
+        <result column="raw_payload" property="rawPayload"/>
+        <result column="created" property="created"/>
+        <result column="updated" property="updated"/>
+    </resultMap>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="DepositLogResult">
+        SELECT * FROM hot_wallet_deposit_log WHERE id = #{id}
+    </select>
+
+    <select id="selectByCoinAndHash" resultMap="DepositLogResult">
+        SELECT * FROM hot_wallet_deposit_log
+        WHERE coin_type = #{coinType}
+          AND tx_hash = #{txHash}
+        LIMIT 1
+    </select>
+
+    <select id="selectPending" resultMap="DepositLogResult">
+        SELECT * FROM hot_wallet_deposit_log
+        WHERE status IN ('pending','matched')
+        ORDER BY created ASC
+    </select>
+
+    <insert id="insert" parameterType="com.brsx.torocus.model.HotWalletDepositLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO hot_wallet_deposit_log
+        (coin_type, tx_hash, from_address, to_address, amount, block_number, user_id, status, memo, raw_payload, created, updated)
+        VALUES
+        (#{coinType}, #{txHash}, #{fromAddress}, #{toAddress}, #{amount}, #{blockNumber}, #{userId}, #{status}, #{memo}, #{rawPayload}, NOW(), NOW())
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.HotWalletDepositLog">
+        UPDATE hot_wallet_deposit_log
+        <set>
+            <if test="coinType != null">coin_type = #{coinType},</if>
+            <if test="txHash != null">tx_hash = #{txHash},</if>
+            <if test="fromAddress != null">from_address = #{fromAddress},</if>
+            <if test="toAddress != null">to_address = #{toAddress},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="blockNumber != null">block_number = #{blockNumber},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="memo != null">memo = #{memo},</if>
+            <if test="rawPayload != null">raw_payload = #{rawPayload},</if>
+            updated = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
+

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.brsx.torocus.mapper.WithdrawalTransactionMapper">
+
+    <resultMap id="BaseResultMap" type="com.brsx.torocus.model.WithdrawalTransaction">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="user_id" jdbcType="BIGINT" property="userId" />
+        <result column="coin_type" jdbcType="VARCHAR" property="coinType" />
+        <result column="amount" jdbcType="DECIMAL" property="amount" />
+        <result column="fee" jdbcType="DECIMAL" property="fee" />
+        <result column="net_amount" jdbcType="DECIMAL" property="netAmount" />
+        <result column="from_address" jdbcType="VARCHAR" property="fromAddress" />
+        <result column="to_address" jdbcType="VARCHAR" property="toAddress" />
+        <result column="tx_hash" jdbcType="VARCHAR" property="txHash" />
+        <result column="status" jdbcType="VARCHAR" property="status" />
+        <result column="confirmations" jdbcType="INTEGER" property="confirmations" />
+        <result column="required_confirmations" jdbcType="INTEGER" property="requiredConfirmations" />
+        <result column="error_message" jdbcType="VARCHAR" property="errorMessage" />
+        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+        <result column="confirmed_at" jdbcType="TIMESTAMP" property="confirmedAt" />
+        <result column="admin_approved_by" jdbcType="BIGINT" property="adminApprovedBy" />
+        <result column="approved_at" jdbcType="TIMESTAMP" property="approvedAt" />
+        <result column="rejected_by" jdbcType="BIGINT" property="rejectedBy" />
+        <result column="rejected_at" jdbcType="TIMESTAMP" property="rejectedAt" />
+        <result column="rejection_reason" jdbcType="VARCHAR" property="rejectionReason" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, coin_type, amount, fee, net_amount, from_address, to_address, tx_hash,
+        status, confirmations, required_confirmations, error_message, created_at, confirmed_at,
+        admin_approved_by, approved_at, rejected_by, rejected_at, rejection_reason
+    </sql>
+
+    <!-- 삽입 -->
+    <insert id="insert" parameterType="com.brsx.torocus.model.WithdrawalTransaction" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO withdrawal_transaction (
+            user_id, coin_type, amount, fee, net_amount, from_address, to_address, tx_hash,
+            status, confirmations, required_confirmations, admin_approved_by, approved_at,
+            rejected_by, rejected_at, rejection_reason
+        ) VALUES (
+            #{userId,jdbcType=BIGINT},
+            #{coinType,jdbcType=VARCHAR},
+            #{amount,jdbcType=DECIMAL},
+            #{fee,jdbcType=DECIMAL},
+            #{netAmount,jdbcType=DECIMAL},
+            #{fromAddress,jdbcType=VARCHAR},
+            #{toAddress,jdbcType=VARCHAR},
+            #{txHash,jdbcType=VARCHAR},
+            #{status,jdbcType=VARCHAR},
+            #{confirmations,jdbcType=INTEGER},
+            #{requiredConfirmations,jdbcType=INTEGER},
+            #{adminApprovedBy,jdbcType=BIGINT},
+            #{approvedAt,jdbcType=TIMESTAMP},
+            #{rejectedBy,jdbcType=BIGINT},
+            #{rejectedAt,jdbcType=TIMESTAMP},
+            #{rejectionReason,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <!-- 상태별 조회 -->
+    <select id="selectByStatus" parameterType="string" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM withdrawal_transaction
+        WHERE status = #{status,jdbcType=VARCHAR}
+        ORDER BY created_at ASC
+    </select>
+
+    <!-- PK 조회 -->
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM withdrawal_transaction
+        WHERE id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <!-- 업데이트 -->
+    <update id="updateByPrimaryKey" parameterType="com.brsx.torocus.model.WithdrawalTransaction">
+        UPDATE withdrawal_transaction
+        <set>
+            <if test="confirmations != null">
+                confirmations = #{confirmations,jdbcType=INTEGER},
+            </if>
+            <if test="status != null">
+                status = #{status,jdbcType=VARCHAR},
+            </if>
+            <if test="confirmedAt != null">
+                confirmed_at = #{confirmedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="errorMessage != null">
+                error_message = #{errorMessage,jdbcType=VARCHAR},
+            </if>
+            <if test="adminApprovedBy != null">
+                admin_approved_by = #{adminApprovedBy,jdbcType=BIGINT},
+            </if>
+            <if test="approvedAt != null">
+                approved_at = #{approvedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="rejectedBy != null">
+                rejected_by = #{rejectedBy,jdbcType=BIGINT},
+            </if>
+            <if test="rejectedAt != null">
+                rejected_at = #{rejectedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="rejectionReason != null">
+                rejection_reason = #{rejectionReason,jdbcType=VARCHAR},
+            </if>
+        </set>
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+</mapper>
+

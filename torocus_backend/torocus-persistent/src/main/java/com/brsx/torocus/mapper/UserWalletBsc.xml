@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.UserWalletBsc">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.UserWallet" id="userWalletMap">
+        <result property="id" column="id"/>
+        <result property="uid" column="uid"/>
+        <result property="balance" column="balance"/>
+        <result property="frozenAmount" column="frozen_amount"/>
+        <result property="created" column="created"/>
+        <result property="modified" column="modified"/>
+        <result property="version" column="version"/>
+        <result property="bitEth" column="bit_eth"/>
+        <result property="bitBtc" column="bit_btc"/>
+        <result property="bitEthAddr" column="bit_eth_addr"/>
+        <result property="bitBtcAddr" column="bit_btc_addr"/>
+        <result property="bitUsdtErc20" column="bit_usdt_erc20"/>
+        <result property="bitUsdtErc20Addr" column="bit_usdt_erc20_addr"/>
+        <result property="bitXrp" column="bit_xrp"/>
+        <result property="bitXrpAddr" column="bit_xrp_addr"/>
+        <result property="gameBalance" column="game_balance"/>
+        <result property="rebateBalance" column="rebate_balance"/>
+        <result property="bitTorocusTrc20" column="bit_torocus_trc20"/>
+        <result property="bitTorocusTrc20Addr" column="bit_torocus_trc20_addr"/>
+		<result property="bitTorocusErc20" column="bit_torocus_erc20"/>
+		<result property="bitTorocusErc20Addr" column="bit_torocus_erc20_addr"/>
+    </resultMap>
+
+	<select id="selectByAddress" resultMap="userWalletMap">
+		select * from user_wallet where bit_torocus_erc20_addr = #{address}
+	</select>
+
+    <select id="selectByAddressTrc20" resultMap="userWalletMap">
+        select * from user_wallet where bit_torocus_trc20_addr = #{address}
+    </select>
+
+	<update id="updateWallet">
+		update user_wallet set bit_torocus_erc20 = bit_torocus_erc20 + #{amount}, modified = now() where id = #{id}
+	</update>
+
+	<insert id="insertBscWalletLog">
+		insert into user_wallet_bsc_log(`hash`, `to`, `from`, block_number, amount, create_time)values (#{hash}, #{to} , #{from}, #{blockNumber}, #{amount}, now());
+	</insert>
+
+    <insert id="insertEvcWalletLog">
+        insert into user_wallet_evc_log(`hash`, `to`, `from`, block_number, amount, create_time)values (#{hash}, #{to} , #{from}, #{blockNumber}, #{amount}, now());
+    </insert>
+
+    <select id="selectBscWalletByHash" resultType="java.lang.Integer">
+		select count(*)
+		from user_wallet_bsc_log where `hash` = #{hash}
+	</select>
+
+    <select id="selectEvcWalletByHash" resultType="java.lang.Integer">
+        select count(*)
+        from user_wallet_evc_log where `hash` = #{hash}
+    </select>
+    <select id="bscBlockNumber" resultType="java.math.BigInteger">
+        select block_number from user_wallet_bsc_log order by id desc limit 1
+    </select>
+</mapper>

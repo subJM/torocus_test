@@ -1,0 +1,141 @@
+server:
+  port: 9001
+
+logging:
+  level:
+    root: info
+    com.brsx.torocus: debug
+
+swagger:
+  enabled: false
+
+jdbc:
+  driver: com.mysql.cj.jdbc.Driver
+  url: jdbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:torocus}?useSSL=false&useUnicode=true&characterEncoding=UTF-8&serverTimezone=GMT%2B8&allowMultiQueries=true&rewriteBatchedStatements=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048
+  username: ${DB_USER:torocus_prod}
+  password: ${DB_PASSWORD:Prod_Secure_Password_2024}
+  filters: stat
+  maxActive: 50
+  initialSize: 10
+  maxWait: 30000
+  minIdle: 10
+  timeBetweenEvictionRunsMillis: 30000
+  minEvictableIdleTimeMillis: 600000
+  testWhileIdle: true
+  testOnBorrow: false
+  testOnReturn: false
+  poolPreparedStatements: true
+  maxOpenPreparedStatements: 50
+  validationQuery: SELECT 1
+
+spring:
+  main:
+    allow-circular-references: true
+  cache:
+    ehcache:
+      config: classpath:ehcache-docker.xml
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  messages:
+    basename: i18n/message
+  redis:
+    host: ${REDIS_HOST:redis}
+    port: ${REDIS_PORT:6379}
+    database: 2
+    password: ${REDIS_PASSWORD:feiyu123}
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 30
+        max-idle: 10
+        min-idle: 5
+        max-wait: 5000ms
+
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+    shutdown:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    web:
+      base-path: /actuator
+      exposure:
+        include: health,shutdown
+  metrics:
+    enable:
+      system: false
+      jvm: false
+      process: false
+      tomcat: false
+      hikaricp: true
+      jdbc: true
+
+file:
+  dir: ${FILE_UPLOAD_PATH:/app/data/uploads}
+
+pagehelper:
+  helperDialect: mysql
+  reasonable: false
+  supportMethodsArguments: true
+  params: count=countSql
+
+tencent:
+  sms:
+    appid: ${TENCENT_SMS_APPID:1400299467}
+    appkey: ${TENCENT_SMS_APPKEY:5f1a49229026ad61a320587bb2a37522}
+    nationcode: 86
+    defaultsign: 达革玛特
+    template:
+      defaultId: 505526
+      forgetId: 513322
+      paypwdId: 520210
+
+wx:
+  pay:
+    domain: api.mch.weixin.qq.com
+    appid: wx2f358fda456025d9
+    secretkey: torocus111223344F123flflFLfl8546522
+    mch_id: 1595599361
+    notify_url: http://localhost:9001/openapi/wechat/paysuccess/notify
+
+aliyun:
+  sms:
+    domain: dysmsapi.aliyuncs.com
+    accessKeyId: ${ALIYUN_ACCESS_KEY_ID:}
+    accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    signName: 油主人
+    regionId: cn-hangzhou
+    template:
+      code: SMS_192305145
+
+alipay:
+  notify_url: http://localhost:9001/openapi/alipay/paysuccess/notify
+
+jpush:
+  domain: https://api.verification.jpush.cn/v1/web/loginTokenVerify
+  accessKey: 8d6f54850c551a7ae2007ed9
+  accessKeySecret: 09c138f10cb58ababb8241f1
+
+# FCM
+fcm:
+  server:
+    key: ${FCM_SERVER_KEY:}

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.brsx.torocus.mapper.CommOperateLogMapper">
+
+    <!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.brsx.torocus.model.CommOperateLog" id="commOperateLogMap">
+        <result property="id" column="id"/>
+        <result property="operator" column="operator"/>
+        <result property="operatorFrom" column="operator_from"/>
+        <result property="ip" column="ip"/>
+        <result property="api" column="api"/>
+        <result property="params" column="params"/>
+        <result property="created" column="created"/>
+    </resultMap>
+    
+    <sql id="_table">
+        comm_operate_log
+    </sql>
+
+    <sql id="_fields">
+        id,operator,operator_from,ip,api,params,created
+    </sql>
+
+    <select id="selectByMap" parameterType="java.util.Map" resultMap="commOperateLogMap">
+        SELECT <include refid="_fields"/> FROM  <include refid="_table"/>
+        <where>
+            <if test="operator != null ">
+                AND operator = #{operator}
+            </if>
+            <if test="dayStartTime != null ">
+                AND created &gt;= #{dayStartTime}
+            </if>
+            <if test="dayEndTime != null ">
+                AND created &lt;= #{dayEndTime}
+            </if>
+            <if test="operatorFrom != null ">
+                AND operator_from = #{operatorFrom}
+            </if>
+        </where>
+    </select>
+
+    <insert id="create" parameterType="com.brsx.torocus.model.CommOperateLog">
+        INSERT INTO
+        <include refid="_table"/>
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                id,
+            </if>
+            <if test="operator != null ">
+                operator,
+            </if>
+            <if test="ip != null ">
+                ip,
+            </if>
+            <if test="api != null ">
+                api,
+            </if>
+            <if test="params != null ">
+                params,
+            </if>
+            <if test="created != null ">
+                created,
+            </if>
+            <if test="operatorFrom != null ">
+                operator_from,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                #{id},
+            </if>
+            <if test="operator != null ">
+                #{operator},
+            </if>
+            <if test="ip != null ">
+                #{ip},
+            </if>
+            <if test="api != null ">
+                #{api},
+            </if>
+            <if test="params != null ">
+                #{params},
+            </if>
+            <if test="created != null ">
+                #{created},
+            </if>
+            <if test="operatorFrom != null ">
+                #{operatorFrom},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.brsx.torocus.model.CommOperateLog">
+        UPDATE
+        <include refid="_table"/>
+        <set>
+            <if test="id != null ">
+                id = #{id},
+            </if>
+            <if test="operator != null ">
+                operator = #{operator},
+            </if>
+            <if test="ip != null ">
+                ip = #{ip},
+            </if>
+            <if test="api != null ">
+                api = #{api},
+            </if>
+            <if test="params != null ">
+                params = #{params},
+            </if>
+            <if test="created != null ">
+                created = #{created},
+            </if>
+            <if test="operatorFrom != null ">
+                operator_from = #{operatorFrom},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="commOperateLogMap" parameterType="java.lang.String">
+        SELECT
+        <include refid="_fields"/>
+        FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM
+        <include refid="_table"/>
+        where id = #{id}
+    </delete>
+    
+</mapper>
